@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de" data-game="petty">
+<head>
+<meta charset="utf-8">
+  <!-- three.js früh laden (gleiche URL wie im Import von render3d.js) -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="petty.pageTitle">Petty – brettspiele.fun</title>
+  <meta name="description" content="Petty: ein gemeines Partyspiel mit Abstimmung, Ärger-Karten und Schnick-Schnack-Schnuck-Brunnen. 3–5 Spieler, kein Account nötig." />
+  <link rel="canonical" href="https://brettspiele.fun/games/petty/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="brettspiele.fun" />
+  <meta property="og:title" content="Petty – brettspiele.fun" />
+  <meta property="og:description" content="Ärgere mit Stil. Wer zuerst keine Karten mehr hat, gewinnt." />
+  <meta property="og:url" content="https://brettspiele.fun/games/petty/" />
+  <meta property="og:image" content="https://brettspiele.fun/games/petty/button.svg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Petty – brettspiele.fun" />
+  <meta name="twitter:image" content="https://brettspiele.fun/games/petty/button.svg" />
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+<!-- Schriften: selbst gehostet / System-Fallback. Google Fonts sind unter der
+     strengen CSP von /testing/ gesperrt (font-src/style-src 'self') — nicht einbinden. -->
+
+<script src="../../assets/runtime-config.js"></script>
+<script src="../../assets/i18n/de.js"></script><script src="../../assets/i18n/en.js"></script><script src="../../assets/i18n/fr.js"></script><script src="../../assets/i18n/es.js"></script><script src="../../assets/i18n/it.js"></script><script src="../../assets/i18n/ru.js"></script><script src="../../assets/i18n/zh.js"></script><script src="../../assets/i18n/ja.js"></script>
+<!-- Spieleigene Übersetzungen. -->
+<script src="i18n/de.js?v=20261029"></script><script src="i18n/en.js?v=20261029"></script><script src="i18n/fr.js?v=20261029"></script><script src="i18n/es.js?v=20261029"></script><script src="i18n/it.js?v=20261029"></script><script src="i18n/ru.js?v=20261029"></script><script src="i18n/zh.js?v=20261029"></script><script src="i18n/ja.js?v=20261029"></script>
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="../../assets/auth.js"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+
+<link rel="stylesheet" href="./styles.css?v=20261110-no3d">
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+<link rel="stylesheet" href="../../assets/menu/klapp.css?v=20261017r11">
+<link rel="stylesheet" href="../../assets/tisch3d/ansicht.css?v=20261018-unten">
+<link rel="stylesheet" href="../../assets/tisch3d/karten-hand.css?v=20261019">
+</head>
+<body>
+
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<div class="app">
+  <header class="top petty-top">
+    <div class="brand"><div class="logo">😈</div>
+      <div><h1 data-i18n="petty.title">Petty</h1><div class="subtitle" data-i18n="petty.subtitle">Ärgere mit Stil.</div></div>
+    </div>
+    <div id="klappLeiste" class="klapp-host"></div>
+  </header>
+
+  <!-- MENÜ / LOBBY (gemeinsame Bibliothek, Rahmen „szene") -->
+  <section id="menu" class="petty-menu"></section>
+
+  <!-- SPIELBILDSCHIRM -->
+  <section id="gameScreen" class="petty-screen hidden">
+    <div class="table-wrap"><canvas id="table3d" aria-hidden="true"></canvas>
+      <!-- Aktionstext direkt unter den gelegten Karten (Tischmitte) -->
+      <div id="tableLog" class="petty-tablelog hidden"></div>
+      <button type="button" class="petty-fs" id="fsBtn" aria-pressed="false" title="Vollbild" data-i18n-title="petty.fullscreen" aria-label="Vollbild" data-i18n-aria="petty.fullscreen">⛶</button>
+    </div>
+    <div id="playersList" class="list"></div>
+    <div id="banner" class="petty-banner"></div>
+    <div id="actionBar" class="petty-actions"></div>
+    <div id="verlauf" class="petty-verlauf"></div>
+
+    <!-- In die Ausklapp-Leiste (Regel 11) -->
+    <div class="petty-side-raum">
+      <h2 data-i18n="petty.room">Raum</h2>
+      <p class="petty-room-code"><strong id="roomOut">—</strong></p>
+      <p class="muted" data-i18n="petty.menuSub">Abstimmen, ärgern, SSSB-Brunnen.</p>
+    </div>
+  </section>
+
+  <div class="petty-credits" data-game-credits></div>
+</div>
+
+<!-- Site-Bausteine -->
+<script src="../../assets/sounds/sound.js"></script>
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<!-- Lizenz-Footer liest game.json vom ABSOLUTEN Live-Pfad /games/petty/game.json.
+     Vor dem ersten Deploy gibt es den noch nicht (404). Diesen einen Request auf die
+     relative Datei umbiegen — live dieselbe Datei, also unschädlich. (game-credits.js
+     ist eine geteilte, hier nicht editierbare Bibliothek.) -->
+<script>(function(){var o=window.fetch;if(!o)return;window.fetch=function(u,i){try{if(typeof u==='string'&&/\/games\/petty\/game\.json(\?|$)/.test(u))u='game.json';}catch(e){}return o.call(this,u,i);};})();</script>
+<script src="../../assets/game-credits.js?v=20261014"></script>
+<!-- Gemeinsamer 3D-Tisch -->
+<script src="../../assets/tisch3d/tisch3d.js?v=20261128-sitzen" data-figuren="charaktere"></script>
+<!-- Mehrspieler-Paket (Regel 10) -->
+<script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+<script src="../../assets/menu/menu.js?v=20261128-figuren"></script>
+<script src="../../assets/menu/raum.js?v=20261026"></script>
+<!-- Kartenhand + Verhalten -->
+<script src="../../assets/tisch3d/karten-ziehen.js?v=20261019"></script>
+<script src="../../assets/tisch3d/karten-anim.js?v=20261014"></script>
+<script src="../../assets/tisch3d/karten.js?v=20261017"></script>
+<script src="../../assets/tisch3d/karten-hand.js?v=20261019"></script>
+<!-- Vollbild + Ausklapp-Leiste + Spielansicht -->
+<script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+<script src="../../assets/menu/klapp.js?v=20261017r11"></script>
+<script src="../../assets/tisch3d/ansicht.js?v=20261017r12c"></script>
+<!-- Petty: game.js bündelt Regel-Engine (cards+rules+bots) + Oberfläche (glue.js)
+     via tools/build.js — der Testing-Server liefert nur bekannte Dateinamen aus. -->
+<script src="./game.js?v=20261029b"></script>
+<!-- 3D-Darstellung (ES-Modul) -->
+<script type="module" src="./render3d.js?v=20261110-no3d"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Rally Revuelo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2330"/>
+      <stop offset="1" stop-color="#12161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="800" rx="48" fill="url(#sky)"/>
+
+  <!-- Strecke: geschwungene Fahrbahn -->
+  <path d="M70 470 C 150 300, 490 300, 570 470" fill="none" stroke="#2b3340" stroke-width="120" stroke-linecap="round"/>
+  <path d="M70 470 C 150 300, 490 300, 570 470" fill="none" stroke="#3a4452" stroke-width="6" stroke-dasharray="4 26" stroke-linecap="round"/>
+
+  <!-- Kart (Draufsicht), Pixel-Blöcke -->
+  <g transform="translate(320 400)">
+    <!-- Reifen -->
+    <rect x="-96" y="-70" width="46" height="40" rx="8" fill="#0c0f14"/>
+    <rect x="50"  y="-70" width="46" height="40" rx="8" fill="#0c0f14"/>
+    <rect x="-96" y="30"  width="46" height="40" rx="8" fill="#0c0f14"/>
+    <rect x="50"  y="30"  width="46" height="40" rx="8" fill="#0c0f14"/>
+    <!-- Karosserie -->
+    <rect x="-64" y="-92" width="128" height="184" rx="26" fill="#ff5a3c"/>
+    <rect x="-64" y="-92" width="128" height="184" rx="26" fill="none" stroke="#c53b23" stroke-width="6"/>
+    <!-- Front-Spoiler -->
+    <rect x="-72" y="-104" width="144" height="26" rx="10" fill="#ffb26b"/>
+    <!-- Cockpit -->
+    <rect x="-40" y="-24" width="80" height="80" rx="16" fill="#141a24"/>
+    <!-- Helm -->
+    <circle cx="0" cy="16" r="30" fill="#4fd1c5"/>
+    <rect x="-30" y="6" width="60" height="16" rx="6" fill="#0c0f14"/>
+    <!-- Heck-Streifen -->
+    <rect x="-64" y="70" width="128" height="16" fill="#ffb26b"/>
+  </g>
+
+  <!-- Zielflagge (Pixel-Karo) -->
+  <g transform="translate(452 250)">
+    <rect x="0" y="0" width="96" height="64" fill="#e6edf3"/>
+    <g fill="#141a24">
+      <rect x="0"  y="0"  width="24" height="16"/><rect x="48" y="0"  width="24" height="16"/>
+      <rect x="24" y="16" width="24" height="16"/><rect x="72" y="16" width="24" height="16"/>
+      <rect x="0"  y="32" width="24" height="16"/><rect x="48" y="32" width="24" height="16"/>
+      <rect x="24" y="48" width="24" height="16"/><rect x="72" y="48" width="24" height="16"/>
+    </g>
+  </g>
+
+  <text x="320" y="640" text-anchor="middle" font-family="system-ui, sans-serif"
+        font-size="70" font-weight="800" fill="#ff5a3c">RALLY</text>
+  <text x="320" y="712" text-anchor="middle" font-family="system-ui, sans-serif"
+        font-size="70" font-weight="800" fill="#e6edf3">REVUELO</text>
+</svg>

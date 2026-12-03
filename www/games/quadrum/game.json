@@ -1,0 +1,100 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Quadrum",
+    "en": "Quadrum",
+    "fr": "Quadrum",
+    "es": "Quadrum",
+    "it": "Quadrum",
+    "ru": "Quadrum",
+    "zh": "Quadrum",
+    "ja": "Quadrum"
+  },
+  "subtitle": {
+    "de": "Sudoku in 3D und 4D",
+    "en": "Sudoku in 3D and 4D"
+  },
+  "description": {
+    "de": "Ein Logikrätsel im schwebenden Würfel: Jedes Symbol genau einmal in jeder Reihe – in alle Richtungen. Drehen, Ebenen durchblättern, Röntgenblick. Jedes Rätsel eindeutig und ohne Raten lösbar.",
+    "en": "A logic puzzle inside a floating cube: every symbol exactly once in every row – in every direction. Rotate, flip through layers, use x-ray vision. Every puzzle has a unique solution and needs no guessing."
+  },
+  "players": {
+    "de": "1–4 Spieler",
+    "en": "1–4 players"
+  },
+  "minutes": "5–30",
+  "category": {
+    "de": "Logik",
+    "en": "Logic"
+  },
+  "tags": [
+    "sudoku",
+    "logik",
+    "3d",
+    "solo",
+    "rätsel"
+  ],
+  "image": "button.svg",
+  "accent": "#3ad1e6",
+  "theme": "quadrum",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=extra0]"
+      },
+      {
+        "wait": 800
+      },
+      {
+        "click": ".bfm-fenster .bfm-knoepfe .primaer"
+      },
+      {
+        "wait": 3500
+      }
+    ]
+  ],
+  "models": [
+    "meeple-01-zauberer-stand",
+    "meeple-02-roboter-stand",
+    "meeple-03-pirat-stand",
+    "meeple-04-astronaut-stand",
+    "meeple-05-koch-stand",
+    "meeple-06-ninja-stand",
+    "meeple-07-wikinger-stand",
+    "meeple-08-ritter-stand",
+    "meeple-09-cowgirl-stand",
+    "meeple-10-alien-stand",
+    "meeple-11-detektiv-stand",
+    "meeple-12-taucher-stand",
+    "meeple-13-koenigin-stand",
+    "meeple-14-rockstar-stand",
+    "meeple-15-feuerwehr-stand",
+    "meeple-16-yeti-stand",
+    "meeple-17-pharao-stand",
+    "meeple-18-pilot-stand",
+    "meeple-19-vampir-stand",
+    "meeple-20-superheldin-stand"
+  ]
+}

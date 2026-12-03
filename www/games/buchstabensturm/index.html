@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de" data-game="buchstabensturm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="slf.pageTitle">Buchstabensturm – brettspiele.fun</title>
+  <meta name="description" content="Der Klassiker mit eigener Kategorieauswahl, verrückten Feldern, Raumcode und automatischer Rundenauswertung. 2+ Spieler." />
+  <link rel="canonical" href="https://brettspiele.fun/games/buchstabensturm/" />
+  <!--hreflang:auto-->
+  <link rel="alternate" hreflang="de" href="https://brettspiele.fun/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="en" href="https://brettspiele.fun/en/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="fr" href="https://brettspiele.fun/fr/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="es" href="https://brettspiele.fun/es/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="it" href="https://brettspiele.fun/it/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="ru" href="https://brettspiele.fun/ru/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="zh" href="https://brettspiele.fun/zh/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="ja" href="https://brettspiele.fun/ja/games/buchstabensturm/" />
+  <link rel="alternate" hreflang="x-default" href="https://brettspiele.fun/games/buchstabensturm/" />
+  <!--/hreflang:auto-->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="brettspiele.fun" />
+  <meta property="og:title" content="Buchstabensturm – brettspiele.fun" />
+  <meta property="og:description" content="Der Klassiker mit eigener Kategorieauswahl, verrückten Feldern, Raumcode und automatischer Rundenauswertung." />
+  <meta property="og:url" content="https://brettspiele.fun/games/buchstabensturm/" />
+  <meta property="og:image" content="https://brettspiele.fun/games/buchstabensturm/wallpaper.png" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Buchstabensturm – brettspiele.fun" />
+  <meta name="twitter:description" content="Der Klassiker mit eigener Kategorieauswahl, verrückten Feldern, Raumcode und automatischer Rundenauswertung." />
+  <meta name="twitter:image" content="https://brettspiele.fun/games/buchstabensturm/wallpaper.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Buchstabensturm", "description": "Der Klassiker mit eigener Kategorieauswahl, verrückten Feldern, Raumcode und automatischer Rundenauswertung.", "url": "https://brettspiele.fun/games/buchstabensturm/", "image": "https://brettspiele.fun/games/buchstabensturm/wallpaper.png", "genre": "Wortspiel", "playMode": "MultiPlayer", "applicationCategory": "Game", "operatingSystem": "Any (Web Browser)", "inLanguage": ["de", "en", "fr", "es", "it", "ru", "zh", "ja"]}</script>
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/core.css?v=20260904-selfhost" />
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script src="../../assets/runtime-config.js?v=20260905-donation-on"></script>
+<script src="../../assets/i18n/de.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/en.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/fr.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/es.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/it.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/ru.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/zh.js?v=20261130-abstimmen"></script><script src="../../assets/i18n/ja.js?v=20261130-abstimmen"></script>
+<script src="i18n/de.js?v=20261130-abstimmen"></script><script src="i18n/en.js?v=20261130-abstimmen"></script><script src="i18n/fr.js?v=20261130-abstimmen"></script><script src="i18n/es.js?v=20261130-abstimmen"></script><script src="i18n/it.js?v=20261130-abstimmen"></script><script src="i18n/ru.js?v=20261130-abstimmen"></script><script src="i18n/zh.js?v=20261130-abstimmen"></script><script src="i18n/ja.js?v=20261130-abstimmen"></script>
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js?v=20260824-i18n-gaps"></script>
+<script src="../../assets/auth.js?v=20260904-oauth-link"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+<link rel="stylesheet" href="./styles.css?v=20261130-abstimmen">
+<link rel="stylesheet" href="../../assets/menu/klapp.css?v=20261017r11">
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+  <link rel="stylesheet" href="../../assets/gamepad.css?v=20260824-pad" />
+</head>
+<body>
+
+<!-- Fixed site chrome -->
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<!-- ===== LOBBY SCREEN (phase: menu | lobby) ===== -->
+<div id="lobbyScreen" class="slf-screen">
+  <div class="slf-inner">
+
+    <div class="slf-brand-hero">
+      <img class="slf-logo-img" src="./button.svg" alt="" aria-hidden="true">
+      <span class="slf-eyebrow" data-i18n="slf.eyebrow">Wortspiel · 2–8 Spieler</span>
+      <h1>Buchstaben<em>sturm.</em></h1>
+      <!-- Produktname oben, Gattungsbezeichnung darunter — bitte so lassen. -->
+      <p class="muted" data-i18n-html="slf.intro">Der Klassiker <strong>Stadt&nbsp;· Land&nbsp;· Fluss</strong> — digital, mit Raumcode und automatischer Auswertung.</p>
+      <p class="muted" data-i18n="slf.subtitle">Kategorien, Buchstaben, Panik — jetzt mit Raumcode und automatischer Auswertung.</p>
+    </div>
+
+    <!-- Menü + Lobby: gemeinsame Menü-Bibliothek ../../assets/menu/ (BFMenu, siehe game.js) -->
+    <div id="menu" class="lu-menu"></div>
+    <!-- Kategorien: eigener Baustein, wird in die Lobby gehängt (nur der Host bearbeitet) -->
+    <div id="catBox" class="cat-box">
+      <div id="catEditor"></div>
+      <div class="grid2" style="margin-top:10px">
+        <button class="secondary" id="addCatBtn" data-i18n="slf.classic">🏛 Klassisch</button>
+        <button class="secondary" id="randomCatsBtn" data-i18n="slf.random">Verrückt</button>
+      </div>
+    </div>
+  </div><!-- /slf-inner -->
+</div><!-- /lobbyScreen -->
+
+<!-- ===== GAME SCREEN (phase: playing | review | ended) ===== -->
+<div id="gameScreen" class="slf-screen hidden">
+  <!-- Regel 11: Ausklapp-Leiste (../../assets/menu/klapp.js), gefüllt in game.js; die Uhr steht hier, solange die Spielerliste eingeklappt ist -->
+  <div class="bs-leiste"><div id="klappLeiste" class="klapp-host"></div><span class="pill bs-runde" id="roundMini" hidden></span><span class="timer bs-uhr" id="timerMini" aria-live="off"></span></div>
+  <div class="layout">
+
+    <!-- Left: room info -->
+    <aside class="card">
+      <div class="pad">
+        <div class="section-title">
+          <h2 data-i18n="slf.room">Raum</h2>
+          <span class="pill"><strong id="gameRoomOut">—</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: stage -->
+    <main class="card">
+      <div class="pad">
+        <div id="stage" class="center">
+          <div>
+            <div class="big" data-i18n-html="slf.titleWords">Stadt<br>Land<br>Fluss</div>
+            <p class="muted" data-i18n="slf.hero">Raum erstellen oder per Code beitreten.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: players + timer -->
+    <aside class="card rightbar">
+      <div class="pad">
+        <div class="section-title">
+          <h2 data-i18n="slf.players">Spieler</h2>
+          <span class="timer" id="timerOut">—</span>
+        </div>
+        <div id="playersList" class="list"></div>
+      </div>
+    </aside>
+
+  </div>
+</div><!-- /gameScreen -->
+
+<!-- ===== REVIEW SCREEN (phase: review) ===== -->
+<div id="reviewScreen" class="slf-screen hidden">
+  <div id="reviewContent"></div>
+</div>
+
+<button id="endGameBtn" class="danger" style="display:none;position:fixed;bottom:72px;left:16px;z-index:40;width:auto;padding:10px 16px" data-i18n="slf.endGame">Spiel beenden</button>
+<div class="toast" id="toast"></div>
+
+<!-- Custom in-game confirm dialog (replaces native confirm() popups) -->
+
+<script src="../../assets/sounds/sound.js?v=20260615-diceroll"></script>
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+<script src="../../assets/netz.js?v=20261016y"></script><script src="../../assets/menu/klapp.js?v=20261017r11"></script><script src="./game.js?v=20261130-abstimmen"></script>
+  <script src="../../assets/gamepad.js?v=20260824-pad"></script>
+</body>
+</html>

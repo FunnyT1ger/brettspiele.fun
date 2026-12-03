@@ -1,0 +1,66 @@
+{
+ "_info": "Wellenaufbau. Lebenspunkte einer Welle = basisHp * hpWachstum^(Welle-1). Ab der genannten Welle gelten die Gewichte in mischung.",
+ "basisHp": 75,
+ "hpWachstum": 1.12,
+ "anzahl": {
+  "basis": 12,
+  "proWelle": 1.2,
+  "max": 48
+ },
+ "bossAlle": 5,
+ "bossBegleiter": 0.35,
+ "bosse": [
+  "steinkoloss",
+  "nebelfuerstin",
+  "schwarmmutter",
+  "verschlinger"
+ ],
+ "bossWachstum": 1.0,
+ "mischung": [
+  {
+   "ab": 1,
+   "typen": {
+    "laeufer": 1
+   }
+  },
+  {
+   "ab": 3,
+   "typen": {
+    "laeufer": 0.7,
+    "flitzer": 0.3
+   }
+  },
+  {
+   "ab": 6,
+   "typen": {
+    "laeufer": 0.5,
+    "flitzer": 0.25,
+    "panzer": 0.25
+   }
+  },
+  {
+   "ab": 9,
+   "typen": {
+    "laeufer": 0.4,
+    "flitzer": 0.2,
+    "panzer": 0.2,
+    "irrlicht": 0.2
+   }
+  },
+  {
+   "ab": 16,
+   "typen": {
+    "laeufer": 0.3,
+    "flitzer": 0.25,
+    "panzer": 0.3,
+    "irrlicht": 0.15
+   }
+  }
+ ],
+ "einstieg": [
+  0.6,
+  0.8,
+  0.9,
+  1.0
+ ]
+}

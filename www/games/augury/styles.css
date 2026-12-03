@@ -1,0 +1,115 @@
+/* Augury — eigene Stile. Spielansicht (Kopfzeile, randloser Tisch, Kärtchen, Leiste
+   darunter) kommt aus ../../assets/tisch3d/ansicht.css, die Hand aus karten-hand.css,
+   Menüs aus ../../assets/menu/. Hier nur Augury-Eigenes. */
+:root {
+  --au-gold: #e9c46a;
+  --au-nacht: #10142e;
+  --bfa-akzent: #e9c46a;
+  --bfa-szene: #0e0605;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text, #e8eaf0);
+  background: radial-gradient(ellipse at 50% 0%, #1d2350 0%, #0b0d1c 70%);
+  overflow: hidden;
+}
+:root[data-theme="light"] body { color: #1a1c22; background: radial-gradient(ellipse at 50% 0%, #f7f1df 0%, #e6e0d0 70%); }
+.hidden { display: none !important; }
+.muted { opacity: .72; }
+
+/* Regel 3/7: .app ist genau das Fenster, Zonen der Site-Knöpfe bleiben frei */
+.app {
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 16px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.au-menu { flex: 1; min-height: 0; overflow: auto; width: min(640px, 100%); margin: 0 auto; }
+.app > .au-top { display: none; }               /* Kopfzeile nur im Spiel (BFAnsicht) */
+.au-top .logo img { width: 30px; height: 30px; display: block; border-radius: 7px; }
+.au-ablage { display: none; }
+
+/* ----- Spiel ----- */
+.au-spiel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.au-tisch { position: relative; flex: 1; min-height: 240px; overflow: hidden; background: var(--bfa-szene); }
+.au-tisch canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.au-fs { width: 36px; height: 36px; padding: 0; border-radius: 10px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid currentColor; font-size: 16px; line-height: 1; }
+
+/* Kärtchen der Spieler (BFAnsicht hängt #spielerListe über den Tisch) */
+.au-spieler .row1 { display: flex; justify-content: space-between; gap: 8px; }
+.au-punkte { font-weight: 800; color: var(--au-gold); }
+.au-geber { color: var(--au-gold); margin-right: 4px; font-size: .8em; }
+.au-stand { font-variant-numeric: tabular-nums; }
+.au-stand.au-genau { color: #7ad36b; font-weight: 700; }
+.au-stand.au-drueber { color: #ff8a7a; font-weight: 700; }
+
+/* Info oben (Runde, Kartenzahl, Trumpf) */
+.au-info { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; pointer-events: none; }
+.au-info .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
+  font-size: 13px; background: rgba(10, 12, 30, .72); color: #f4ece0; border: 1px solid rgba(233, 196, 106, .3); }
+.au-trumpf { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; padding: 0 6px 0 2px; border-radius: 999px;
+  background: var(--tf, #444); color: #fff; }
+.au-trumpf.au-kein { background: #555; padding: 0 8px; font-weight: 600; }
+.au-sym { width: 18px; height: 18px; vertical-align: middle; }
+
+/* Leiste unter dem Tisch */
+.au-status { margin: 0; text-align: center; font-size: 14px; color: var(--bfa-gedaempft, #b9a990); }
+.au-aktionen { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.au-aktionen[hidden] { display: none !important; }
+.au-bids { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 720px; }
+.au-bid, .au-omen, .au-play {
+  min-width: 44px; min-height: 42px; padding: 8px 14px; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 700;
+  background: var(--au-gold); color: #241a05; border: 1px solid rgba(0,0,0,.2);
+}
+.au-bid:disabled { background: #555; color: #aaa; cursor: not-allowed; text-decoration: line-through; }
+.au-omen.ghost { background: transparent; color: var(--bfa-text, #f4ece0); border-color: var(--au-gold); }
+
+/* Hand: Kartengesicht ist ein Bild (karten/gesicht.js, gleich wie im 3D-Tisch) */
+.bf-hk.au-hk { background: transparent; border: 0; border-radius: calc(var(--cw) * .09); }
+.bf-hk.au-hk img { width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.au-tisch .bf-hand { --bf-hk-unten: 6px; }
+
+/* Rundenwertung über dem Tisch */
+.au-wertung {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6;
+  width: min(460px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
+  background: rgba(14, 16, 38, .94); color: #f4ece0; border: 1px solid rgba(233, 196, 106, .45);
+  border-radius: 14px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,.5); text-align: center;
+}
+.au-wertung[hidden] { display: none; }
+.au-wertung h3 { margin: 0 0 8px; color: var(--au-gold); font-family: Georgia, serif; }
+.au-wertung .au-play { margin-top: 10px; }
+.au-tab { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.au-tab th, .au-tab td { padding: 4px 6px; border-bottom: 1px solid rgba(233, 196, 106, .18); text-align: center; }
+.au-tab td:first-child, .au-tab th:first-child { text-align: left; }
+.au-tab tr.me td { font-weight: 700; }
+.au-tab .plus { color: #7ad36b; }
+.au-tab .minus { color: #ff8a7a; }
+.au-tab small { opacity: .7; font-weight: 400; }
+.au-blatt-box { min-width: min(560px, 86vw); overflow-x: auto; }
+
+/* Regeln / Raum (Ausklapp-Fenster) */
+.au-regeln { max-width: 620px; line-height: 1.45; }
+.au-regeln h2 { margin-top: 0; font-family: Georgia, serif; }
+.au-regeln h3 { margin: 14px 0 4px; font-size: 1rem; }
+.au-regeln ul { margin: 0; padding-left: 20px; }
+.au-raum button { padding: 8px 12px; border-radius: 10px; cursor: pointer; font: inherit; }
+
+/* Toast */
+.au-toast {
+  position: fixed; left: 50%; top: calc(var(--bf-chrome-oben, 70px) + 56px); z-index: 70; transform: translate(-50%, -10px);
+  background: rgba(14, 16, 38, .95); color: #fff; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(233,196,106,.4);
+  opacity: 0; pointer-events: none; transition: .2s; max-width: calc(100% - 32px); text-align: center;
+}
+.au-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Vollbild (BFVollbild): Kopfzeile bleibt nur mit Werkzeugen */
+body.fullscreen .app { padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+
+@media (max-width: 680px) {
+  .au-info .pill { font-size: 12px; padding: 2px 8px; }
+  .au-bid, .au-omen, .au-play { min-width: 40px; padding: 6px 10px; }
+}
+.au-tab .au-bereit { color: #35d07f; font-weight: 700; }

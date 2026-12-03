@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Los!","rev":1792000000019,"sfx":{"wave":"triangle","freq":660,"freqEnd":660,"attack":0.004,"hold":0.1,"decay":0.3,"vibDepth":0,"vibRate":8,"jump":7,"jumpAt":0.08,"noise":0,"lowpass":8000,"lowpassEnd":8000,"repeat":1,"repeatGap":0.12,"echo":0.15,"echoTime":0.1,"volume":0.55}}

@@ -1,0 +1,173 @@
+{
+  "title": "Augury",
+  "subtitle": {
+    "de": "Stichspiel der Vorzeichen",
+    "en": "A trick-taking game of omens",
+    "fr": "Un jeu de plis des présages",
+    "es": "Un juego de bazas de presagios",
+    "it": "Un gioco di prese dei presagi",
+    "ru": "Взяточная игра предзнаменований",
+    "zh": "预兆主题的吃墩纸牌游戏",
+    "ja": "予兆のトリックテイキングゲーム"
+  },
+  "description": {
+    "de": "Stichspiel am 3D-Tisch: Sag voraus, wie viele Stiche du machst – nicht mehr, nicht weniger. Mit Sehern, Nebel und Omen, online mit Freunden oder gegen KI, 3–6 Spieler.",
+    "en": "Trick-taking at a 3D table: predict exactly how many tricks you will take — no more, no less. With Seers, Mist and Omens, online with friends or against bots, 3–6 players.",
+    "fr": "Jeu de plis sur une table 3D : prédis exactement combien de plis tu feras — ni plus, ni moins. Avec Voyants, Brume et Présages, en ligne entre amis ou contre des bots, 3 à 6 joueurs.",
+    "es": "Juego de bazas en una mesa 3D: predice exactamente cuántas bazas harás — ni más, ni menos. Con Videntes, Niebla y Presagios, online con amigos o contra bots, de 3 a 6 jugadores.",
+    "it": "Gioco di prese su un tavolo 3D: prevedi esattamente quante prese farai — né di più, né di meno. Con Veggenti, Nebbia e Presagi, online con gli amici o contro i bot, 3–6 giocatori.",
+    "ru": "Взяточная игра за 3D-столом: предскажи точно, сколько взяток возьмёшь, — ни больше, ни меньше. С Провидцами, Туманом и Знамениями, онлайн с друзьями или против ботов, 3–6 игроков.",
+    "zh": "3D牌桌上的吃墩游戏:准确预言你会赢几墩——不多也不少。有先知、迷雾和预兆牌,可与好友在线对战或对战机器人,3–6名玩家。",
+    "ja": "3Dテーブルのトリックテイキング:取れるトリック数をぴったり予言しよう——多くても少なくてもダメ。予言者・霧・前兆カード入り、友達とオンライン対戦またはボット相手に、3〜6人。"
+  },
+  "players": {
+    "de": "3–6 Spieler",
+    "en": "3–6 players",
+    "fr": "3–6 joueurs",
+    "es": "3–6 jugadores",
+    "it": "3–6 giocatori",
+    "ru": "3–6 игроков",
+    "zh": "3–6 名玩家",
+    "ja": "3〜6人"
+  },
+  "minutes": "30–60 min",
+  "category": {
+    "de": "Karten",
+    "en": "Cards",
+    "fr": "Cartes",
+    "es": "Cartas",
+    "it": "Carte",
+    "ru": "Карты",
+    "zh": "卡牌",
+    "ja": "カード"
+  },
+  "tags": [
+    {
+      "de": "Vorhersage",
+      "en": "Bidding",
+      "fr": "Annonces",
+      "es": "Apuestas",
+      "it": "Dichiarazioni",
+      "ru": "Заказ взяток",
+      "zh": "叫墩",
+      "ja": "ビッド"
+    },
+    {
+      "de": "Online-Räume",
+      "en": "Online rooms",
+      "fr": "Salles en ligne",
+      "es": "Salas online",
+      "it": "Stanze online",
+      "ru": "Онлайн-комнаты",
+      "zh": "在线房间",
+      "ja": "オンラインルーム"
+    },
+    {
+      "de": "Bots",
+      "en": "Bots",
+      "fr": "Bots",
+      "es": "Bots",
+      "it": "Bot",
+      "ru": "Боты",
+      "zh": "机器人",
+      "ja": "ボット"
+    },
+    {
+      "de": "3D-Tisch",
+      "en": "3D table",
+      "fr": "Table 3D",
+      "es": "Mesa 3D",
+      "it": "Tavolo 3D",
+      "ru": "3D-стол",
+      "zh": "3D牌桌",
+      "ja": "3Dテーブル"
+    }
+  ],
+  "image": "games/augury/button.svg",
+  "accent": "#e9c46a",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "comingSoon": false,
+  "models": [
+    "meeple-02-roboter",
+    "meeple-03-pirat",
+    "meeple-04-astronaut",
+    "meeple-05-koch",
+    "meeple-06-ninja",
+    "meeple-07-wikinger",
+    "meeple-08-ritter",
+    "meeple-09-cowgirl",
+    "meeple-10-alien",
+    "meeple-11-detektiv",
+    "meeple-12-taucher",
+    "meeple-13-koenigin",
+    "meeple-14-rockstar",
+    "meeple-15-feuerwehr",
+    "meeple-16-yeti",
+    "meeple-17-pharao",
+    "meeple-18-pilot",
+    "meeple-19-vampir",
+    "meeple-20-superheldin",
+    "meeple-02-roboter-stand",
+    "meeple-03-pirat-stand",
+    "meeple-04-astronaut-stand",
+    "meeple-05-koch-stand",
+    "meeple-06-ninja-stand",
+    "meeple-07-wikinger-stand",
+    "meeple-08-ritter-stand",
+    "meeple-09-cowgirl-stand",
+    "meeple-10-alien-stand",
+    "meeple-11-detektiv-stand",
+    "meeple-12-taucher-stand",
+    "meeple-13-koenigin-stand",
+    "meeple-14-rockstar-stand",
+    "meeple-15-feuerwehr-stand",
+    "meeple-16-yeti-stand",
+    "meeple-17-pharao-stand",
+    "meeple-18-pilot-stand",
+    "meeple-19-vampir-stand",
+    "meeple-20-superheldin-stand",
+    "seat-01-holzstuhl",
+    "seat-02-thron",
+    "seat-03-technik",
+    "seat-04-fass",
+    "seat-05-hocker",
+    "seat-06-baumstumpf"
+  ],
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 6000
+      }
+    ]
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Sixth Straw",
+    "en": "Sixth Straw",
+    "fr": "Sixth Straw",
+    "es": "Sixth Straw",
+    "it": "Sixth Straw",
+    "ru": "Sixth Straw",
+    "zh": "Sixth Straw",
+    "ja": "Sixth Straw"
+  },
+  "subtitle": {
+    "de": "Zahlenreihen in einer 3D-Welt",
+    "en": "Number rows in a 3D world"
+  },
+  "description": {
+    "de": "Alle wählen geheim eine Figur – aufsteigend stellen sich Pinguine & Co. in vier Reihen an. Wer die sechste anstellt, nimmt die Reihe als Strafpunkte. 2–16 Spieler, online oder gegen Bots.",
+    "en": "Everyone secretly picks a figure – penguins & co. line up in four rows in ascending order. Whoever adds the sixth takes the row as penalty points. 2–16 players, online or against bots."
+  },
+  "players": {
+    "de": "2–16 Spieler",
+    "en": "2–16 players"
+  },
+  "minutes": "20–40",
+  "category": "Community",
+  "tags": [
+    "3D",
+    "Bots",
+    "Online"
+  ],
+  "image": "button.svg",
+  "accent": "#7cc8ff",
+  "theme": "sixth-straw",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3000
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 5000
+      }
+    ]
+  ],
+  "models": [
+    "meeple-01-zauberer-stand",
+    "meeple-02-roboter-stand",
+    "meeple-03-pirat-stand",
+    "meeple-04-astronaut-stand",
+    "meeple-05-koch-stand",
+    "meeple-06-ninja-stand",
+    "meeple-07-wikinger-stand",
+    "meeple-08-ritter-stand",
+    "meeple-09-cowgirl-stand",
+    "meeple-10-alien-stand",
+    "meeple-11-detektiv-stand",
+    "meeple-12-taucher-stand",
+    "meeple-13-koenigin-stand",
+    "meeple-14-rockstar-stand",
+    "meeple-15-feuerwehr-stand",
+    "meeple-16-yeti-stand",
+    "meeple-17-pharao-stand",
+    "meeple-18-pilot-stand",
+    "meeple-19-vampir-stand",
+    "meeple-20-superheldin-stand"
+  ]
+}

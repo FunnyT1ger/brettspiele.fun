@@ -1,0 +1,90 @@
+/* Eigene Hand als HTML-Fächer über dem Tisch (BFKartenHand, karten-hand.js).
+   Look und Verhalten aus Durak/Hellhound. Das Kartengesicht (Inhalt, Farben)
+   gestaltet das Spiel über eigene Klassen; hier nur Form, Fächer und Zustände.
+
+   Stellschrauben (am .bf-hand oder höher setzen):
+     --cw            Kartenbreite (Höhe = 1,4 × Breite)
+     --bf-hk-karte   Grundfarbe der Karte
+     --bf-hk-text    Schriftfarbe
+     --bf-hk-ok      Rand spielbarer Karten
+     --bf-hk-sel     Rand der gewählten Karte
+     --bf-hk-ziel    Rand des Geists über einem Ziel
+     --bf-hk-unten   Abstand der Hand zum unteren Tischrand */
+.bf-hand {
+  --n: 6;
+  --cw: clamp(52px, 13vw, 84px);
+  position: absolute; left: 0; right: 0; bottom: var(--bf-hk-unten, 8px); z-index: 4;
+  display: flex; justify-content: center; align-items: flex-end;
+  padding: 18px 10px 0; max-width: 100%; box-sizing: border-box;
+  pointer-events: none;   /* nur die Karten fangen Zeiger, der Tisch daneben bleibt drehbar */
+}
+.bf-hand[hidden] { display: none; }
+.bf-hk {
+  position: relative; flex: 0 0 auto; box-sizing: border-box;
+  width: var(--cw); height: calc(var(--cw) * 1.4); padding: 0; border-radius: 8px;
+  background: var(--bf-hk-karte, #fbf7ee); color: var(--bf-hk-text, #1c2430);
+  border: 1px solid rgba(0, 0, 0, .25); box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+  margin-left: calc(var(--cw) * -0.38 - max(0px, (var(--n) - 7) * 1.6px));
+  transform: translateY(var(--lift, 0px)) rotate(var(--rot, 0deg)); transform-origin: 50% 120%;
+  transition: transform .15s ease, box-shadow .15s ease;
+  font: inherit; cursor: pointer; pointer-events: auto; overflow: hidden;
+  /* Karten fangen den Finger selbst ab (kein Scrollen/Zoomen beim Ziehen). */
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.bf-hk:first-child { margin-left: 0; }
+@media (hover: hover) {
+  .bf-hk:hover { border-color: var(--bf-hk-sel, #ffc23a); transform: translateY(calc(var(--lift, 0px) - 8px)) rotate(var(--rot, 0deg)); z-index: 1; }
+}
+.bf-hk.ok { box-shadow: 0 0 0 2px var(--bf-hk-ok, #5ec8a6), 0 6px 16px rgba(0, 0, 0, .45); }
+.bf-hk.aus { filter: brightness(.72) saturate(.8); }
+.bf-hk.sel { transform: translateY(calc(var(--lift, 0px) - 22px)) rotate(var(--rot, 0deg));
+  box-shadow: 0 0 0 3px var(--bf-hk-sel, #ffc23a), 0 12px 24px rgba(0, 0, 0, .5); z-index: 2; }
+.bf-hk.dragging { opacity: .25; }
+.bf-hk.ghost { position: fixed; left: 0; top: 0; margin: 0; z-index: 60; pointer-events: none; transition: none; opacity: .95;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, .55); }
+.bf-hk.ghost.can-drop { box-shadow: 0 0 0 3px var(--bf-hk-ziel, #ffc23a), 0 18px 36px rgba(0, 0, 0, .55); }
+.bf-hk.incoming { visibility: hidden; }
+.bf-hk.landed { animation: bfHkLand .35s ease-out; }
+.bf-hk-flug { position: fixed; z-index: 60; margin: 0 !important; pointer-events: none; transition: none; transform-origin: 50% 50%; }
+@keyframes bfHkLand { 0% { filter: brightness(1.6); } 100% { filter: none; } }
+body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
+/* Zurücklegen: Lücke an der Einfügestelle (sortieren von Hand). */
+.bf-hk.platz-links { margin-right: calc(var(--cw) * .35); }
+
+/* ----- Großansicht (BFKartenHand vergroessern) ----- */
+.bf-hk-lupe {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; box-sizing: border-box;
+  background: rgba(8, 10, 16, .72); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  animation: bfLupeEin .14s ease-out;
+}
+.bf-hk-lupe.bf-lupe-aus { animation: bfLupeAus .14s ease-in forwards; }
+.bf-hk-lupe-innen { display: flex; flex-direction: column; align-items: center; gap: 18px; max-height: 100%; }
+.bf-hk-lupe .bf-hk-gross {
+  --cw: min(72vw, calc(var(--bf-hoehe, 100vh) * 0.52));
+  position: static; margin: 0 !important; flex: 0 0 auto; cursor: default;
+  transform: none; transition: none; overflow: hidden;
+  border-radius: 14px; border: 1px solid rgba(0, 0, 0, .3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  font-size: clamp(18px, 4.6vh, 34px);                 /* em-basierte Kartengesichter wachsen mit */
+  animation: bfLupeKarte .2s cubic-bezier(.2, .9, .3, 1.15);
+}
+.bf-hk-lupe .bf-hk-gross:hover { transform: none; }
+.bf-hk-lupe-knoepfe { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.bf-hk-lupe-knoepfe button {
+  font: inherit; font-weight: 600; padding: 11px 22px; border-radius: 999px; border: 0;
+  cursor: pointer; line-height: 1.1; touch-action: manipulation;
+}
+.bf-hk-lupe-spielen { background: var(--bf-hk-ok, #5ec8a6); color: #06221a; }
+.bf-hk-lupe-spielen:hover { filter: brightness(1.08); }
+.bf-hk-lupe-zu { background: rgba(255, 255, 255, .14); color: #fff; }
+.bf-hk-lupe-zu:hover { background: rgba(255, 255, 255, .24); }
+@keyframes bfLupeEin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bfLupeAus { to { opacity: 0; } }
+@keyframes bfLupeKarte { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-hk { transition: none; }
+  .bf-hk-lupe, .bf-hk-lupe .bf-hk-gross { animation: none; }
+}

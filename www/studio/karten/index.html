@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Karten-Editor – brettspiele.fun</title>
+<script>try{var m=localStorage.getItem('brettspiele.themeMode')||'auto';var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+  :root{--bg:#0f1420;--panel:#182131;--panel2:#1f2a3d;--line:rgba(255,255,255,.12);--text:#eef2f8;--muted:#93a0b4;--gold:#d4a84f;--green:#57d68d;--red:#ff6b6b;--chip:rgba(255,255,255,.07);--sea:#16202f;--ink:#0b0f16}
+  :root[data-theme="light"]{--bg:#eef1f6;--panel:#fff;--panel2:#f3f5f9;--line:rgba(0,0,0,.12);--text:#141a24;--muted:#5a6675;--gold:#a9812f;--green:#1e9e5a;--red:#c53434;--chip:rgba(0,0,0,.05);--sea:#cfdbe8;--ink:#1a2230}
+  /* Aufklapplisten zeichnet der Browser selbst: ohne diese Angaben blieben sie
+     im dunklen Design weiß mit heller Schrift – die nicht gewählten Einträge
+     wären nicht zu lesen. */
+  :root{color-scheme:dark}
+  :root[data-theme="light"]{color-scheme:light}
+  select option,select optgroup{background:var(--panel);color:var(--text)}
+  *{box-sizing:border-box}
+  html,body{height:100%;overscroll-behavior:none}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  [hidden]{display:none!important}
+  .gate{margin:auto;max-width:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
+  .gate a{color:var(--gold)}
+  header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header .title{font-weight:800;color:var(--gold);white-space:nowrap;max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+  header select{background:var(--chip);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:7px 10px;min-width:140px}
+  header .spacer{flex:1}
+  .btn{font:700 13px/1 system-ui;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{filter:brightness(1.12)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn.primary{background:rgba(212,168,79,.18);border-color:rgba(212,168,79,.45);color:var(--gold)}
+  .btn.on{background:var(--panel);border-color:var(--green);color:var(--green)}
+  .btn.small{padding:6px 9px;font-size:12px}
+  .btn.danger:hover{background:rgba(255,107,107,.18);border-color:var(--red);color:var(--red)}
+  a.back{color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap}
+  main{flex:1;display:flex;min-height:0;position:relative}
+  #stage{flex:1;min-width:0;position:relative;background:var(--sea)}
+  #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+  #map path.region{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;fill-opacity:.86}
+  #map path.region:hover{fill-opacity:1}
+  #map path.region.sel{stroke:var(--gold);stroke-width:3;fill-opacity:1}
+  #map path.region.from{stroke:var(--green);stroke-width:3}
+  #map path.region.near{stroke:#fff;stroke-width:2}
+  #map line.link{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.7}
+  #map line.link.hot{stroke:var(--gold);stroke-width:2.5;opacity:1}
+  #map line.link.oneway{stroke:var(--red);stroke-dasharray:5 4;opacity:1}
+  #map text{pointer-events:none;text-anchor:middle;dominant-baseline:middle;fill:var(--ink);paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:.25em;font-weight:700}
+  #map text.mark{stroke:none}
+  #map .handle{fill:#fff;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:grab}
+  #map .handle.mid{fill:var(--gold);opacity:.55}
+  #map .handle.mid:hover{opacity:1}
+  #map .handle.center{fill:var(--green)}
+  #map polyline.draft{fill:rgba(212,168,79,.25);stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+  .tools{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
+  .zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+  .tools .btn,.zoom .btn{background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .help{position:absolute;left:10px;bottom:10px;right:150px;color:var(--text);font-size:12px;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px;width:fit-content;max-width:calc(100% - 170px);opacity:.92}
+  .side{width:290px;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:18px;flex:none}
+  .side h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .hint{color:var(--muted);font-size:12px;margin:6px 0 0}
+  .field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .field label{font-size:12px;color:var(--muted)}
+  .field input[type=text],.field input[type=number],.field select{background:var(--chip);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:7px 9px;width:100%;min-width:0}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .checks{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+  .checks label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px}
+  .chip.oneway{border-color:var(--red)}
+  .chip button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 4px}
+  .chip button:hover{color:var(--red)}
+  .conts{display:flex;flex-direction:column;gap:6px}
+  .cont{display:grid;grid-template-columns:26px 1fr 52px 26px;gap:5px;align-items:center}
+  .cont input[type=color]{width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+  .cont input[type=text],.cont input[type=number]{background:var(--chip);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;font-size:13px;padding:5px 7px;width:100%;min-width:0}
+  .cont button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--muted);cursor:pointer;padding:0}
+  .cont button:disabled{opacity:.35;cursor:not-allowed}
+  .cont .n{grid-column:2/-1;font-size:11px;color:var(--muted);margin-top:-3px}
+  #map.tracing path.region{fill-opacity:.38}
+  #map.tracing path.region.sel{fill-opacity:.6}
+  #map image{pointer-events:none}
+  #map:focus{outline:none}
+  #backBox input[type=number]{background:var(--chip);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:6px 7px;width:100%;min-width:0}
+  #backBox input[type=range],#tolerance{accent-color:var(--gold)}
+  .modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal .card{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .modal h2{margin:0 0 12px;font-size:18px}
+  .modal .opt{display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer}
+  .modal .opt input{margin-top:4px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .drawer-btn{display:none}
+  @media (max-width:860px){
+    header .title{display:none}
+    .drawer-btn{display:inline-flex}
+    .side{position:absolute;top:0;bottom:0;right:0;z-index:20;width:min(300px,88vw);box-shadow:0 0 40px rgba(0,0,0,.5);display:none}
+    .side.open{display:flex}
+    .help{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <h2 id="gateTitle">🔒 Kein Zugriff</h2>
+  <p id="gateMsg"></p>
+  <p style="margin-top:12px"><a href="../">Zur Studio-Auswahl</a> · <a href="/">Zur Startseite</a></p>
+</div>
+
+<header id="bar" hidden>
+  <a class="back" href="../">← Spiele</a>
+  <span class="title" id="gameTitle"></span>
+  <select id="mapSelect" aria-label="Karte"></select>
+  <button class="btn small" id="btnNewMap" type="button" title="Leere Karte oder Kopie der offenen Karte anlegen">＋ Neue Karte</button>
+  <button class="btn small" id="btnUndo" type="button" title="Rückgängig (Strg+Z)">↶</button>
+  <button class="btn small" id="btnRedo" type="button" title="Wiederholen (Strg+Y)">↷</button>
+  <button class="btn primary" id="btnSave" type="button" title="In der Testumgebung speichern (Strg+S)" disabled>💾 Speichern</button>
+  <span class="spacer"></span>
+  <a class="btn small" id="playLink" href="#" target="_blank" rel="noopener" title="Das Spiel mit dieser Karte in der Testumgebung öffnen">▶ Im Spiel ansehen</a>
+  <a class="btn small" id="modelLink" href="../3d/">🧊 3D-Modelle</a>
+  <a class="btn small" id="codeLink" href="/code/" title="Dieses Spiel im Terminal bearbeiten">⌨ Terminal</a>
+  <button class="btn small drawer-btn" id="btnSide" type="button">⚙ Gebiet</button>
+</header>
+
+<main id="app" hidden>
+  <section id="stage">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Karte">
+      <g id="gBack"></g><g id="gRegions"></g><g id="gLinks"></g><g id="gLabels"></g><g id="gDraft"></g><g id="gHandles"></g>
+    </svg>
+    <div class="tools">
+      <button class="btn small on" data-mode="select" type="button" title="Gebiet anklicken und rechts ändern (1)">☝ Auswählen</button>
+      <button class="btn small" data-mode="link" type="button" title="Nachbarschaften setzen: erst ein Gebiet, dann die Nachbarn anklicken (2)">🔗 Verbindungen</button>
+      <button class="btn small" data-mode="shape" type="button" title="Umriss ändern: Ecken ziehen, einfügen, löschen (3)">✎ Umriss</button>
+      <button class="btn small" data-mode="draw" type="button" title="Neues Gebiet zeichnen: Ecken nacheinander anklicken (4)">✚ Neues Gebiet</button>
+      <button class="btn small" data-mode="wand" id="btnWand" type="button" title="Fläche im Vorlagen-Bild anklicken – sie wird ein Gebiet (5). Braucht ein hochgeladenes Bild." disabled>🪄 Aus Bild</button>
+      <label class="btn small" id="wandTol" hidden title="Wie unterschiedlich Farben sein dürfen, um noch zur selben Fläche zu zählen">Toleranz <input type="range" id="tolerance" min="6" max="140" value="40" style="width:90px"></label>
+      <label class="btn small" title="Beim Ziehen einer Ecke die deckungsgleichen Ecken der Nachbargebiete mitnehmen"><input type="checkbox" id="chkShared" checked> Grenzen zusammenhalten</label>
+    </div>
+    <div class="help" id="help"></div>
+    <div class="zoom">
+      <button class="btn small" id="zoomOut" type="button" title="Verkleinern">−</button>
+      <button class="btn small" id="zoomFit" type="button" title="Ganze Karte zeigen">⌂</button>
+      <button class="btn small" id="zoomIn" type="button" title="Vergrößern">＋</button>
+    </div>
+  </section>
+
+  <aside class="side" id="side">
+    <div id="regionBox" hidden>
+      <h3>Gebiet <span id="regionId" style="text-transform:none;letter-spacing:0"></span></h3>
+      <div class="field"><label for="rName">Name</label><input type="text" id="rName" maxlength="60"></div>
+      <div class="field"><label for="rCont">Gehört zu</label><select id="rCont"></select></div>
+      <div class="checks">
+        <label id="lblCastle"><input type="checkbox" id="rCastle"> 🏰 Burg</label>
+        <label id="lblHarbor"><input type="checkbox" id="rHarbor"> ⚓ Hafen</label>
+      </div>
+      <div class="field" id="fCapital"><label for="rCapital">★ Hauptstadt von</label><select id="rCapital"></select></div>
+      <div class="field"><label>Nachbarn</label><div class="chips" id="rNeighbors"></div>
+        <p class="hint">Hinzufügen im Modus „🔗 Verbindungen“: dieses Gebiet und dann den Nachbarn anklicken.</p></div>
+      <div class="row">
+        <button class="btn small" id="btnShape" type="button">✎ Umriss ändern</button>
+        <button class="btn small danger" id="btnDelete" type="button">🗑 Gebiet löschen</button>
+      </div>
+      <div id="convertBox" hidden>
+        <p class="hint">Dieser Umriss besteht aus Kurven. Zum Bearbeiten wird er in Eckpunkte umgewandelt – die Form bleibt praktisch gleich.</p>
+        <button class="btn small" id="btnConvert" type="button">In Eckpunkte umwandeln</button>
+      </div>
+    </div>
+    <p class="hint" id="noRegion" data-keep>Klicke ein Gebiet an, um Name, Zugehörigkeit, Burg, Hafen und Nachbarn zu ändern.</p>
+
+    <div>
+      <h3 id="contTitle">Reiche</h3>
+      <div class="conts" id="conts"></div>
+      <button class="btn small" id="btnAddCont" type="button" style="margin-top:8px">＋ Neues Reich</button>
+      <p class="hint">Farbe · Name · Bonus für den Besitz aller Gebiete. Löschen geht nur, wenn kein Gebiet mehr dazugehört.</p>
+    </div>
+
+    <div>
+      <h3>Bild als Vorlage</h3>
+      <button class="btn small" id="btnBackdrop" type="button">🖼 Bild hochladen</button>
+      <input type="file" id="fileBackdrop" accept="image/png,image/jpeg,image/webp" hidden>
+      <div id="backBox" hidden style="margin-top:10px">
+        <div class="checks"><label><input type="checkbox" id="backShow" checked> Bild anzeigen</label></div>
+        <div class="field"><label for="backOpacity">Deckkraft</label><input type="range" id="backOpacity" min="10" max="100" value="70"></div>
+        <div class="field"><label>Lage: links · oben · Breite</label>
+          <div class="row" style="flex-wrap:nowrap"><input type="number" id="backX" step="1" aria-label="links"><input type="number" id="backY" step="1" aria-label="oben"><input type="number" id="backW" step="1" min="1" aria-label="Breite"></div></div>
+        <div class="row">
+          <button class="btn small" id="backFit" type="button">An Karte anpassen</button>
+          <button class="btn small danger" id="backRemove" type="button">Bild entfernen</button>
+        </div>
+      </div>
+      <p class="hint">Eine Landkarte oder Skizze (PNG, JPEG, WebP) unter die Gebiete legen und nachzeichnen – oder mit „🪄 Aus Bild“ farbige Flächen per Klick als Gebiete übernehmen. Das Bild bleibt Arbeitsmaterial und geht nicht mit ins Spiel.</p>
+    </div>
+
+    <div>
+      <h3>Gut zu wissen</h3>
+      <p class="hint" style="margin-top:0">Gespeichert wird in der Testumgebung; live geht die Karte erst mit dem Deploy des Spiels im Terminal. Vor jedem Speichern wird die alte Fassung gesichert. Umbenannte Gebiete erscheinen in anderen Sprachen unter dem neuen Namen, bis sie dort übersetzt sind.</p>
+    </div>
+  </aside>
+</main>
+
+<div class="modal" id="newMap" hidden>
+  <div class="card">
+    <h2>Neue Karte</h2>
+    <div class="field"><label for="nmName">Name</label><input type="text" id="nmName" maxlength="60" placeholder="z.B. Inselreich" autocomplete="off"></div>
+    <label class="opt"><input type="radio" name="nmKind" id="nmEmpty" checked> <span>Leere Karte – Gebiete selbst zeichnen oder aus einem Bild übernehmen</span></label>
+    <label class="opt"><input type="radio" name="nmKind" id="nmCopy"> <span id="nmCopyLabel">Kopie der offenen Karte</span></label>
+    <p class="hint">Die Karte wird als eigene Datei im Spiel angelegt und eingebunden. Damit man sie in der Lobby des Spiels auswählen kann, braucht es danach noch einen Schritt im Terminal.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn" id="nmCancel" type="button">Abbrechen</button>
+      <button class="btn primary" id="nmCreate" type="button">Anlegen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./karten.js?v=20261007-terminal"></script>
+<script src="../infotip.js?v=20261021-info" defer></script>
+</body>
+</html>

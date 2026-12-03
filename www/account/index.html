@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de" data-page="legal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mein Konto — brettspiele.fun</title>
+  <meta name="description" content="Dein Konto auf brettspiele.fun: Zustimmungen zu Rechtstexten, Daten herunterladen, Konto löschen." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../assets/favicon.svg?v=20260618-dice-logo" type="image/svg+xml" />
+  <!-- Zwei Schriften tragen den sichtbaren Bereich: die Überschriften
+       (Instrument Serif) und der Fließtext (Geist). Nur die Latin-Dateien
+       vorladen — alle weiteren Subsets holt der Browser bedarfsweise über
+       unicode-range. crossorigin ist Pflicht, auch bei eigenen Dateien. -->
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/instrument-serif-normal-400-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geist-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/fonts/core.css?v=20260904-selfhost" />
+  <script>
+    (function(){
+      try {
+        var key = "brettspiele.themeMode";
+        var mode = localStorage.getItem(key) || "auto";
+        if (!["auto", "light", "dark"].includes(mode)) mode = "auto";
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = mode === "auto" ? (prefersDark ? "dark" : "light") : mode;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themeMode = mode;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.themeMode = "auto";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=20261111-dropdown3" />
+  <link rel="stylesheet" href="../assets/gamepad.css?v=20260824-pad" />
+  <style>
+    .legal{max-width:860px;margin:0 auto;padding:48px 0 72px}
+    .legal h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:0 0 10px}
+    .legal h2{font-size:clamp(18px,2.4vw,23px);letter-spacing:-.02em;margin:38px 0 10px}
+    .legal p,.legal li{line-height:1.6}
+    .legal .lead{color:var(--muted,#9ca3af);margin:0 0 8px}
+    .legal a{color:inherit}
+    .acc-box{border:1px solid var(--line,var(--hairline,rgba(255,255,255,.16)));border-radius:18px;padding:18px 20px;margin:14px 0;background:var(--paper-2,rgba(255,255,255,.05))}
+    .acc-warn{border-left:4px solid var(--accent,#f59e0b)}
+    .acc-grid{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+    .acc-grid dt{color:var(--muted,#9ca3af)}
+    .acc-grid dd{margin:0}
+    .acc-scroll{overflow-x:auto}
+    .acc-table{width:100%;border-collapse:collapse;font-size:14px}
+    .acc-table th,.acc-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,var(--hairline,rgba(255,255,255,.12)));vertical-align:top}
+    .acc-table th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#9ca3af)}
+    .acc-ok{color:var(--green,#22c55e);font-weight:700}
+    .acc-no{color:#ef4444;font-weight:700}
+    .acc-open{color:var(--accent,#f59e0b);font-weight:700}
+    .acc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .acc-btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid var(--line,var(--hairline,rgba(255,255,255,.16)));background:var(--paper-2,rgba(255,255,255,.08));color:inherit;text-decoration:none;display:inline-block}
+    .acc-btn.primary{background:var(--accent,#f59e0b);color:#111827;border-color:transparent}
+    .acc-btn.danger{background:rgba(239,68,68,.16);color:#ef4444;border-color:rgba(239,68,68,.4)}
+    .acc-btn[disabled]{opacity:.5;cursor:default}
+    .acc-input{font:inherit;width:min(360px,100%);padding:10px 12px;border-radius:12px;border:1px solid var(--line,var(--hairline,rgba(255,255,255,.16)));background:var(--paper-2,rgba(255,255,255,.06));color:inherit;display:block;margin:6px 0 12px}
+    .acc-msg{margin:8px 0 0;font-size:14px}
+    .acc-small{font-size:13px;color:var(--muted,#9ca3af)}
+    code.sha{font-size:12px}
+  </style>
+</head>
+<body>
+  <nav class="nav shell">
+    <a href="../" class="logo" data-i18n-aria="site.logo.aria" aria-label="Nicht noch eine Brettspielseite">
+      <img class="logo-mark" src="../assets/favicon.svg?v=20260618-dice-logo" alt="" aria-hidden="true">
+      <span>brettspiele<i>.</i>fun</span>
+    </a>
+    <button class="nav-menu-toggle" data-nav-toggle type="button" aria-label="Menü" aria-expanded="false" aria-controls="navActions">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <div class="nav-actions" id="navActions" data-nav-actions>
+      <select class="language-select" data-language-select aria-label="Sprache"></select>
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true">◐</span><span data-theme-label>Theme</span></button>
+      <a class="btn btn-primary" href="../#catalog" data-i18n="nav.play">Spielen</a>
+    </div>
+  </nav>
+
+  <main class="legal shell">
+    <p class="lead">Konto</p>
+    <h1>Mein Konto</h1>
+    <div id="accLoading" class="acc-box">Lade …</div>
+
+    <div id="accLogin" class="acc-box" hidden>
+      <p>Diese Seite zeigt dein Konto, deine Zustimmungen zu Rechtstexten und
+        deine gespeicherten Daten. Dafür musst du angemeldet sein.</p>
+      <div class="acc-btns"><button class="acc-btn primary" type="button" id="accLoginBtn">Anmelden</button></div>
+    </div>
+
+    <div id="accMain" hidden>
+      <section class="acc-box">
+        <dl class="acc-grid" id="accInfo"></dl>
+        <div class="acc-btns"><a class="acc-btn" href="2fa/">🔐 Zwei-Faktor-Anmeldung</a></div>
+      </section>
+
+      <h2 id="rechtstexte">Rechtstexte und Zustimmungen</h2>
+      <div id="accRestricted" class="acc-box acc-warn" hidden></div>
+      <p class="acc-small">Neue Fassungen der Nutzungsbedingungen und der
+        Beitrags- und Lizenzbedingungen gelten für dich erst, wenn du zustimmst.
+        Die Datenschutzerklärung ist eine Information — sie nimmst du nur zur
+        Kenntnis. Jede Antwort wird mit Zeitpunkt, Fassung und einer Prüfsumme
+        des Textes protokolliert (<a href="../nutzungsbedingungen/#aenderungen">Nutzungsbedingungen, Abschnitt 11</a>;
+        <a href="../datenschutz/#protokoll">Datenschutzerklärung, Abschnitt 5</a>).</p>
+      <div class="acc-scroll"><table class="acc-table">
+        <thead><tr><th>Text</th><th>Aktuelle Fassung</th><th>Dein Stand</th><th></th></tr></thead>
+        <tbody id="accDocs"></tbody>
+      </table></div>
+      <p class="acc-msg" id="accDocsMsg" role="status"></p>
+
+      <h2>Verlauf</h2>
+      <p class="acc-small" id="accRetention"></p>
+      <div class="acc-scroll"><table class="acc-table">
+        <thead><tr><th>Zeitpunkt</th><th>Was</th><th>Fassung</th><th>Antwort</th><th>Prüfsumme</th></tr></thead>
+        <tbody id="accHistory"></tbody>
+      </table></div>
+
+      <h2>Deine Daten</h2>
+      <section class="acc-box">
+        <p>Alles, was zu deinem Konto gespeichert ist — Kontodaten, Zustimmungen,
+          Errungenschaften, Freunde, Studio-Spiele, Projekte, Bewertungen und
+          Meldungen — als eine JSON-Datei (Art. 15 und 20 DSGVO). Geheimnisse wie
+          Passwort-Hash, 2FA-Schlüssel oder API-Schlüssel sind nicht enthalten;
+          die Datei nennt nur, dass sie gespeichert sind.</p>
+        <div class="acc-btns"><a class="acc-btn" href="/api/account/export" download>⬇ Daten herunterladen</a></div>
+      </section>
+
+      <h2 id="loeschen">Konto löschen</h2>
+      <section class="acc-box acc-warn">
+        <p>Das Löschen lässt sich nicht rückgängig machen. Entfernt werden dein
+          Konto, alle Anmeldungen, Errungenschaften, Freundschaften und
+          gespeicherten Studio-Spiele sowie Freigaben für fremde Spiele. Spiele,
+          die du im Code-Editor besitzt, verlieren ihren Besitzer; sie bleiben
+          online, bis die Administration über sie entscheidet — wer sie vorher
+          entfernen möchte, archiviert oder löscht sie im Code-Editor.</p>
+        <p>Bleibt erhalten: das Protokoll deiner Zustimmungen als Nachweis, bis drei
+          Jahre nach der Löschung; bereits unter einer offenen Lizenz
+          veröffentlichte Spiele im Quellcode-Repository.</p>
+        <label for="accConfirm">Zur Bestätigung deinen Benutzernamen eintippen</label>
+        <input class="acc-input" id="accConfirm" autocomplete="off" spellcheck="false" />
+        <div id="accPwWrap" hidden>
+          <label for="accPw">Passwort</label>
+          <input class="acc-input" id="accPw" type="password" autocomplete="current-password" />
+        </div>
+        <div class="acc-btns"><button class="acc-btn danger" type="button" id="accDelete" disabled>Konto endgültig löschen</button></div>
+        <p class="acc-msg" id="accDeleteMsg" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell foot"><span data-i18n="site.footer.left">© 2026 Nicht noch eine Brettspielseite</span><span class="foot-legal"><a href="../impressum/" data-i18n="site.footer.legal">Impressum</a> · <a href="../datenschutz/" data-i18n="site.footer.privacy">Datenschutz</a> · <a href="../nutzungsbedingungen/" data-i18n="site.footer.terms">Nutzungsbedingungen</a> · <a href="../melden/" data-i18n="site.footer.report">Inhalt melden</a></span><span data-i18n="site.footer.right">Keine Lootboxen · kein Tagesquest-Terror · nur Spieltische</span></div>
+  </footer>
+  <script src="../assets/runtime-config.js?v=20260910-legal"></script>
+  <script src="../assets/i18n/de.js?v=20261018-laedt"></script><script src="../assets/i18n/en.js?v=20261018-laedt"></script><script src="../assets/i18n/fr.js?v=20261018-laedt"></script><script src="../assets/i18n/es.js?v=20261018-laedt"></script><script src="../assets/i18n/it.js?v=20261018-laedt"></script><script src="../assets/i18n/ru.js?v=20261018-laedt"></script><script src="../assets/i18n/zh.js?v=20261018-laedt"></script><script src="../assets/i18n/ja.js?v=20261018-laedt"></script><script src="../assets/i18n.js?v=20260910-legal"></script>
+  <script src="../assets/auth.js?v=20260915-legal"></script>
+  <script src="../assets/consent.js?v=20261017-unten"></script>
+  <script src="../assets/gamepad.js?v=20260824-pad"></script>
+  <script src="./account.js?v=20260915-legal"></script>
+</body>
+</html>

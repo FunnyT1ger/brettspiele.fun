@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Rakete","rev":1792000000100,"sfx":{"wave":"sawtooth","freq":180,"freqEnd":900,"attack":0.01,"hold":0.15,"decay":0.55,"vibDepth":0,"vibRate":8,"jump":0,"jumpAt":0.08,"noise":0.55,"lowpass":1200,"lowpassEnd":5000,"repeat":1,"repeatGap":0.12,"echo":0.12,"echoTime":0.12,"volume":0.45}}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de" data-game="knubbelrush">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title data-i18n="kr.pageTitle">Knubbel Rush – brettspiele.fun</title>
+<meta name="description" content="Knubbel Rush: 3D-Party-Hindernislauf in einer riesigen Spielzeug- und Küchenwelt. Rennen, springen, hechten, rempeln.">
+<link rel="canonical" href="https://brettspiele.fun/games/knubbelrush/">
+<!-- hreflang-Block fügt der Build (tools/generate_catalog.py) automatisch ein. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brettspiele.fun">
+<meta property="og:title" content="Knubbel Rush – brettspiele.fun">
+<meta property="og:description" content="3D-Party-Hindernislauf in einer riesigen Spielzeug- und Küchenwelt.">
+<meta property="og:url" content="https://brettspiele.fun/games/knubbelrush/">
+<meta property="og:image" content="https://brettspiele.fun/games/knubbelrush/button.svg">
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+
+<!-- Frühes Theme-Setzen, damit kein Hell/Dunkel-Flackern entsteht (Site-Konvention). -->
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+<!-- three.js r164 selbst gehostet; das Spiel (src/main.js) ist ein ES-Modul und importiert es direkt. -->
+<link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js">
+
+<!-- Geteilte Site-Bausteine. -->
+<script src="../../assets/runtime-config.js?v=20261127"></script>
+<script src="../../assets/i18n/de.js?v=20261127"></script><script src="../../assets/i18n/en.js?v=20261127"></script><script src="../../assets/i18n/fr.js?v=20261127"></script><script src="../../assets/i18n/es.js?v=20261127"></script><script src="../../assets/i18n/it.js?v=20261127"></script><script src="../../assets/i18n/ru.js?v=20261127"></script><script src="../../assets/i18n/zh.js?v=20261127"></script><script src="../../assets/i18n/ja.js?v=20261127"></script>
+<!-- Spieleigene Übersetzungen. -->
+<script src="i18n/de.js?v=20261130-pad"></script><script src="i18n/en.js?v=20261130-pad"></script><script src="i18n/fr.js?v=20261130-pad"></script><script src="i18n/es.js?v=20261130-pad"></script><script src="i18n/it.js?v=20261130-pad"></script><script src="i18n/ru.js?v=20261130-pad"></script><script src="i18n/zh.js?v=20261130-pad"></script><script src="i18n/ja.js?v=20261130-pad"></script>
+<script src="../../assets/menu/i18n.js?v=20261124-bots"></script>
+<script src="../../assets/i18n.js?v=20261127"></script>
+<script src="../../assets/auth.js?v=20261127"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261124-bots">
+<link rel="stylesheet" href="./styles.css?v=20261130-pad3">
+</head>
+<body>
+
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<!-- 3D-Bühne: füllt immer das ganze Fenster (auch hinter dem Menü). -->
+<canvas id="krCanvas" class="kr-canvas" aria-label="Knubbel Rush"></canvas>
+
+<!-- HUD im Spiel (Abstände über --bf-chrome-oben/-unten → Site-Knöpfe bleiben frei) -->
+<div id="krHud" class="kr-hud" hidden>
+  <div class="kr-hudbar">
+    <span class="kr-pill kr-round"></span>
+    <span class="kr-pill kr-status"></span>
+    <span class="kr-pill kr-time"><b class="kr-timer">0:00.0</b></span>
+    <span class="kr-pill kr-fps">— fps</span>
+  </div>
+  <p class="kr-keys" data-i18n="kr.keys">WASD laufen · Maus Kamera · Linksklick Schlag · Leertaste springen · Rechtsklick/Shift/C Hechtsprung · E Rempler</p>
+</div>
+<div id="krCenter" class="kr-center" aria-live="polite"></div>
+<div id="krToast" class="kr-toast" aria-live="polite"></div>
+<!-- Controller-Anzeige im Menü (main.js padBadge) -->
+<div id="krPad" class="kr-padbadge" aria-live="polite" hidden></div>
+<!-- Karten: Ansage vor jedem Minispiel, Ergebnis danach, Siegerehrung -->
+<div id="krCard" class="kr-card" hidden></div>
+<!-- Zuschauerleiste (nach dem Ausscheiden / im Ziel) -->
+<div id="krSpec" class="kr-spec" hidden>
+  <button type="button" data-spec="prev" aria-label="◀">◀</button>
+  <span><span class="kr-k" data-i18n="kr.watching">Du schaust zu:</span> <b class="kr-specname"></b></span>
+  <button type="button" data-spec="next" aria-label="▶">▶</button>
+  <button type="button" data-spec="fast" class="kr-fast" data-i18n="kr.fast">⏩ Schneller</button>
+  <span class="kr-throwhint" data-i18n="kr.throwHint">🍅 Klick: Gemüse werfen</span>
+</div>
+
+<!-- Touch-Steuerung (nur Touch-Geräte): links Stick, rechts Knopf-Raute wie am Controller, rechts wischen = Kamera -->
+<div id="krTouch" class="kr-touch" hidden>
+  <div class="kr-pad"></div>
+  <div class="kr-stick"><div class="kr-knob"></div></div>
+  <button type="button" class="kr-pause" data-act="pause" aria-label="Pause" data-i18n-aria-label="kr.pause">⏸</button>
+  <div class="kr-btns">
+    <button type="button" class="kr-btn kr-b-y" data-act="bump" aria-label="Rempler" data-i18n-aria-label="kr.bump"><i>💥</i><small data-i18n="kr.bump">Rempler</small></button>
+    <button type="button" class="kr-btn kr-b-x" data-act="punch" aria-label="Schlag" data-i18n-aria-label="kr.punch"><i>👊</i><small data-i18n="kr.punch">Schlag</small></button>
+    <button type="button" class="kr-btn kr-b-b" data-act="dive" aria-label="Hechtsprung" data-i18n-aria-label="kr.dive"><i>🐟</i><small data-i18n="kr.dive">Hechtsprung</small></button>
+    <button type="button" class="kr-btn kr-b-a big" data-act="jump" aria-label="Springen" data-i18n-aria-label="kr.jump"><i>⤒</i><small data-i18n="kr.jump">Springen</small></button>
+  </div>
+</div>
+
+<!-- Hauptmenü / Lobby / Ergebnis: gemeinsame Bibliothek (BFRaum, Rahmen „szene“) -->
+<section id="menu" class="kr-menu"></section>
+
+<div class="kr-credits" data-game-credits></div>
+
+<script src="../../assets/sounds/sound.js?v=20261127"></script>
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<script src="../../assets/game-credits.js?v=20261014"></script>
+<!-- Mehrspieler-Paket (Regel 10): Netz + Menüs. -->
+<script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+<script src="../../assets/menu/menu.js?v=20261124-bots"></script>
+<script src="../../assets/menu/raum.js?v=20261127"></script>
+<script src="../../assets/menu/gamepad.js?v=20261130b"></script>
+<script src="../../assets/sounds/studio-sound.js?v=20261130"></script>
+<script type="module" src="./src/main.js?v=202611302354"></script>
+</body>
+</html>

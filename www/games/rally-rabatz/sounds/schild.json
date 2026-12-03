@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Schild an","rev":1792000000013,"sfx":{"wave":"sine","freq":560,"freqEnd":1120,"attack":0.01,"hold":0.12,"decay":0.5,"vibDepth":3,"vibRate":9,"jump":0,"jumpAt":0.08,"noise":0,"lowpass":9000,"lowpassEnd":9000,"repeat":1,"repeatGap":0.12,"echo":0.28,"echoTime":0.13,"volume":0.45}}

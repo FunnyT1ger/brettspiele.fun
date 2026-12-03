@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Aegis">
+  <defs>
+    <radialGradient id="hg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#3a6fc4"/>
+      <stop offset="0.55" stop-color="#16285a"/>
+      <stop offset="1" stop-color="#0a1230"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b8"/>
+      <stop offset="0.45" stop-color="#f2c14e"/>
+      <stop offset="1" stop-color="#a8701a"/>
+    </linearGradient>
+    <radialGradient id="innen" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#3f6fb8"/>
+      <stop offset="1" stop-color="#14254f"/>
+    </radialGradient>
+    <radialGradient id="glanz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe7a0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#hg)"/>
+  <circle cx="128" cy="112" r="104" fill="url(#glanz)"/>
+  <!-- Wolken -->
+  <g fill="#dfeaff" opacity="0.22">
+    <ellipse cx="52" cy="214" rx="46" ry="14"/><ellipse cx="200" cy="220" rx="52" ry="15"/><ellipse cx="128" cy="232" rx="60" ry="12"/>
+  </g>
+  <!-- Schild -->
+  <circle cx="128" cy="110" r="80" fill="url(#gold)"/>
+  <circle cx="128" cy="110" r="80" fill="none" stroke="#5a3a0a" stroke-width="3" opacity="0.5"/>
+  <circle cx="128" cy="110" r="64" fill="url(#innen)"/>
+  <circle cx="128" cy="110" r="64" fill="none" stroke="#fff3c4" stroke-width="2" opacity="0.6"/>
+  <g fill="#fff3c4">
+    <circle cx="128" cy="37" r="4"/><circle cx="128" cy="183" r="4"/><circle cx="55" cy="110" r="4"/><circle cx="201" cy="110" r="4"/>
+    <circle cx="76" cy="58" r="3.5"/><circle cx="180" cy="58" r="3.5"/><circle cx="76" cy="162" r="3.5"/><circle cx="180" cy="162" r="3.5"/>
+  </g>
+  <!-- Blitze -->
+  <path d="M138 58 L104 112 L126 112 L112 162 L154 100 L132 100 L148 58 Z" fill="url(#gold)" stroke="#5a3a0a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="128" cy="110" r="10" fill="#fff6d6" opacity="0.85"/>
+  <!-- Schriftzug -->
+  <text x="128" y="226" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', Georgia, serif" font-weight="800" font-size="40" letter-spacing="7" fill="url(#gold)" stroke="#2a1a05" stroke-width="1.2">AEGIS</text>
+</svg>

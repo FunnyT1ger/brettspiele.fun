@@ -1,0 +1,58 @@
+{
+  "comingSoon": true,
+  "title": {
+    "de": "Petty", "en": "Petty", "fr": "Petty", "es": "Petty",
+    "it": "Petty", "ru": "Petty", "zh": "Petty", "ja": "Petty"
+  },
+  "subtitle": {
+    "de": "Ärgere mit Stil – wer zuerst keine Karten mehr hat, gewinnt.",
+    "en": "Annoy with style – first to empty their hand wins.",
+    "fr": "Embête avec style – le premier sans cartes gagne.",
+    "es": "Fastidia con estilo – gana quien se quede sin cartas primero.",
+    "it": "Infastidisci con stile – vince chi resta senza carte per primo.",
+    "ru": "Вреди со вкусом — побеждает тот, кто первым избавится от карт.",
+    "zh": "优雅地使坏——最先出完手牌的人获胜。",
+    "ja": "上品に邪魔しよう。最初に手札をなくした人が勝ち。"
+  },
+  "description": {
+    "de": "Ein gemeines Partyspiel: Stimmt ab, wer das Opfer der Runde wird, spielt Ärger-Karten aus und duelliert euch per Schnick-Schnack-Schnuck-Brunnen. Für 3–5 Spieler, 10–15 Minuten.",
+    "en": "A petty party game: vote for the round's victim, play annoy cards and settle duels with rock-paper-scissors-well. For 3–5 players, 10–15 minutes.",
+    "fr": "Un jeu de fête mesquin : votez pour la victime, jouez des cartes et réglez les duels au pierre-feuille-ciseaux-puits. 3–5 joueurs.",
+    "es": "Un juego de fiesta mezquino: vota por la víctima, juega cartas y resuelve duelos con piedra-papel-tijera-pozo. 3–5 jugadores.",
+    "it": "Un party game dispettoso: vota la vittima, gioca carte e risolvi i duelli con sasso-carta-forbici-pozzo. 3–5 giocatori.",
+    "ru": "Мелочная вечериночная игра: голосуйте за жертву, играйте карты и решайте дуэли в камень-ножницы-бумага-колодец. 3–5 игроков.",
+    "zh": "刻薄的派对游戏：投票选出本轮受害者，打出使坏牌，用石头剪刀布加水井决斗。3–5 人。",
+    "ja": "意地悪パーティーゲーム：犠牲者を投票で決め、妨害カードを出し、グー・チョキ・パー・井戸で決闘。3〜5人。"
+  },
+  "players": {
+    "de": "3–5 Spieler", "en": "3–5 players", "fr": "3–5 joueurs", "es": "3–5 jugadores",
+    "it": "3–5 giocatori", "ru": "3–5 игроков", "zh": "3–5 名玩家", "ja": "3〜5人"
+  },
+  "minutes": "10–15 min",
+  "category": "Party",
+  "tags": ["party", "take-that", "bluff", "cards"],
+  "image": "button.svg",
+  "accent": "#c94f7c",
+  "theme": "petty",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "FunnyT1ger",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "models": [
+    "meeple-01-zauberer", "meeple-02-roboter", "meeple-03-pirat", "meeple-04-astronaut",
+    "meeple-05-koch", "meeple-06-ninja", "meeple-07-wikinger", "meeple-08-ritter",
+    "meeple-09-cowgirl", "meeple-10-alien", "meeple-11-detektiv", "meeple-12-taucher",
+    "meeple-13-koenigin", "meeple-14-rockstar", "meeple-15-feuerwehr", "meeple-16-yeti",
+    "meeple-17-pharao", "meeple-18-pilot", "meeple-19-vampir", "meeple-20-superheldin",
+    "seat-01-holzstuhl", "seat-02-thron", "seat-03-technik", "seat-04-fass",
+    "seat-05-hocker", "seat-06-baumstumpf"
+  ],
+  "chromeCheck": [
+    [ { "wait": 2500 }, { "click": "[data-bfm=erstellen]" }, { "wait": 3000 } ],
+    [ { "wait": 2500 }, { "click": "[data-bfm=erstellen]" }, { "wait": 7500 }, { "click": "[data-bfm=los]" }, { "wait": 4000 } ]
+  ]
+}

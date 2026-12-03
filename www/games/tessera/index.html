@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de" data-game="tessera">
+<head>
+<meta charset="utf-8">
+  <!-- three.js sofort mitladen (Wartezeit am Handy), gleiche URL wie im Import von tisch3d/three-global.js -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="tes.pageTitle">Tessera – brettspiele.fun</title>
+<meta name="description" content="Tessera – Plättchen-Legespiel in einer echten 3D-Welt: Lege Plättchen an, lass eine Welt wachsen – Inseln, Weltraumkolonie, Märchenwald oder Unterwasserreich – und setze deine Figuren auf Siedlungen, Wege und Wahrzeichen. 2–6 Spieler, online oder gegen Bots.">
+<link rel="canonical" href="https://brettspiele.fun/games/tessera/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="brettspiele.fun">
+<meta property="og:title" content="Tessera – brettspiele.fun">
+<meta property="og:description" content="Plättchen-Legespiel in einer 3D-Welt für 2–6 Spieler.">
+<meta property="og:url" content="https://brettspiele.fun/games/tessera/">
+<meta property="og:image" content="https://brettspiele.fun/games/tessera/button.svg">
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+<script src="../../assets/runtime-config.js?v=20261001"></script>
+<script src="../../assets/i18n/de.js?v=20261018-laedt"></script><script src="../../assets/i18n/en.js?v=20261018-laedt"></script><script src="../../assets/i18n/fr.js?v=20261018-laedt"></script><script src="../../assets/i18n/es.js?v=20261018-laedt"></script><script src="../../assets/i18n/it.js?v=20261018-laedt"></script><script src="../../assets/i18n/ru.js?v=20261018-laedt"></script><script src="../../assets/i18n/zh.js?v=20261018-laedt"></script><script src="../../assets/i18n/ja.js?v=20261018-laedt"></script>
+<script src="i18n/de.js?v=20261111b"></script><script src="i18n/en.js?v=20261111b"></script><script src="i18n/fr.js?v=20261111b"></script><script src="i18n/es.js?v=20261111b"></script><script src="i18n/it.js?v=20261111b"></script><script src="i18n/ru.js?v=20261111b"></script><script src="i18n/zh.js?v=20261111b"></script><script src="i18n/ja.js?v=20261111b"></script>
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js?v=20261001"></script>
+<script src="../../assets/auth.js?v=20261001"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+<link rel="stylesheet" href="../../assets/menu/klapp.css?v=20261017r11">
+<link rel="stylesheet" href="./styles.css?v=20261111a">
+</head>
+<body>
+
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<!-- Die 3D-Welt füllt das ganze Fenster (Regel 4). Kein Tisch: die Plättchen SIND die Landschaft.
+     Alles zum Lesen/Antippen liegt in .app, also in der freien Fläche zwischen den Site-Knöpfen. -->
+<canvas id="welt3d" aria-label="3D-Spielwelt"></canvas>
+
+<div class="app">
+  <!-- Menü / Lobby / Ergebnis: gemeinsame Bibliothek (BFRaum, assets/menu/) -->
+  <section id="menu" class="tes-menu"></section>
+  <div class="tes-credits" data-game-credits></div>
+
+  <!-- Spiel: Bedienelemente über der Welt -->
+  <section id="spiel" class="tes-spiel hidden">
+    <div class="tes-oben">
+      <div class="tes-zeile">
+        <div class="tes-titel"><img src="./button.svg" alt=""><span data-i18n="tes.title">Tessera</span></div>
+        <div id="info" class="tes-info"></div>
+        <div id="klappLeiste" class="klapp-host"></div>
+        <button type="button" class="tes-rund" id="fsBtn" aria-pressed="false" title="Vollbild" data-i18n-title="tes.fullscreen" aria-label="Vollbild" data-i18n-aria="tes.fullscreen">⛶</button>
+      </div>
+      <div id="spielerListe" class="tes-spieler"></div>
+    </div>
+    <div class="tes-mitte"><div id="endKarte" class="tes-endkarte" role="status" aria-live="polite" hidden></div></div>
+    <div class="tes-unten">
+      <div class="tes-kamera">
+        <button type="button" class="tes-rund" id="zentrumBtn" title="Ganze Welt zeigen" data-i18n-title="tes.btn.center" aria-label="Ganze Welt zeigen" data-i18n-aria="tes.btn.center">🎯</button>
+        <button type="button" class="tes-rund" id="gebieteBtn" aria-pressed="false" title="Gebietsansicht" data-i18n-title="tes.btn.areas" aria-label="Gebietsansicht" data-i18n-aria="tes.btn.areas">🗺</button>
+      </div>
+      <div class="tes-leiste">
+        <div id="tipp" class="tes-tipp" role="note" hidden></div>
+        <p id="status" class="tes-status" aria-live="polite"></p>
+        <div id="aktionen" class="tes-aktionen" hidden></div>
+      </div>
+    </div>
+  </section>
+  <p id="ohne3d" class="tes-ohne3d" hidden data-i18n="tes.no3d">Die 3D-Welt kann auf diesem Gerät nicht starten (WebGL fehlt). Bitte Seite neu laden oder einen anderen Browser versuchen.</p>
+
+  <!-- Inhalte der Ausklapp-Leiste (Regel 11) -->
+  <div class="tes-ablage">
+    <div id="punkteBox"></div>
+    <div id="stapelBox"></div>
+    <div id="regelnHuelle" class="tes-regeln"><div id="legendeBox"></div><div id="regelnBox"></div>
+      <button type="button" id="tippReset" class="tes-knopf" data-i18n="tes.tip.reset">💡 Tipps wieder zeigen</button></div>
+    <div id="raumBox" class="tes-raum">
+      <p><span data-i18n="tes.room">Raum</span> <strong id="raumOut">—</strong></p>
+      <button type="button" id="inviteBtn" class="tes-knopf" data-i18n="tes.invite">🔗 Einladungslink kopieren</button>
+    </div>
+  </div>
+</div>
+<div class="tes-toast" id="toast" role="status"></div>
+
+<script src="../../assets/sounds/sound.js?v=20261001"></script>
+<script src="../../assets/sounds/studio-sound.js?v=20261110"></script>
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<!-- Lizenz-Footer nur auf der Live-Seite: auf /testing/ holt game-credits.js die Live-game.json (404, solange Tessera nicht deployt ist) -->
+<script>if (!/^\/testing\//.test(location.pathname)) document.write('<script src="../../assets/game-credits.js?v=20261014"><\/script>');</script>
+<script src="../../assets/tisch3d/tisch3d.js?v=20261026-augur"></script>
+<script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+<script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+<script src="../../assets/menu/raum.js?v=20261110b"></script>
+<script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+<script src="../../assets/menu/klapp.js?v=20261017r11"></script>
+<!-- Spiel: Plättchen (Daten) → Regeln → Skins → 3D-Welt + Steuerung (nach three.js) -->
+<script src="./plaettchen.js?v=20261110a"></script>
+<script src="./logik.js?v=20261111a"></script>
+<script src="./skins/insel.js?v=20261110u"></script>
+<script src="./skins/weltraum.js?v=20261110u"></script>
+<script src="./skins/wald.js?v=20261110u"></script>
+<script src="./skins/meer.js?v=20261110u"></script>
+<script type="module" src="../../assets/tisch3d/three-global.js?v=20261018-nachladen" data-danach="welt3d.js?v=20261111a game.js?v=20261111b"></script>
+</body>
+</html>

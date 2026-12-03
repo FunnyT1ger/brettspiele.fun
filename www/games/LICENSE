@@ -1,0 +1,81 @@
+Lizenzmodell für Spiele auf brettspiele.fun
+===========================================
+
+Kurzfassung (Standardlizenz der Site)
+-------------------------------------
+- Programmcode eines Spiels:      GNU AGPL-3.0-or-later
+- Inhalte (Texte, Bilder,
+  Kartendaten, Klänge):            CC BY-SA 4.0
+- Fremdkomponenten (three.js,
+  xterm.js, Schriften …):          eigene Lizenzen, meist MIT bzw. OFL —
+                                   siehe THIRD-PARTY.md im Quellcode-Repository
+
+Diese Datei beschreibt die *Standardlizenz der Site*, die neue Spiele erben
+können. Die maschinenlesbare Form steht in `games/LICENSE.json`.
+
+
+Die Wahl beim Anlegen eines Spiels
+----------------------------------
+Im Code-Editor (/code/ → „✚ Neues Spiel“) legt man fest, ob das Spiel unter
+dieselbe Lizenz wie die Seite gestellt wird. Das Ergebnis steht im
+`license`-Block der `game.json`:
+
+A) Dieselbe Lizenz wie die Seite
+
+    "license": {
+      "inherit": true,          // Site-Standard übernehmen
+      "holder":  "Dein Name",   // Namensnennung
+      "year":    "2026",
+      "contribute": true,
+      "thirdParty": []
+    }
+
+B) Eigene Lizenz
+
+    "license": {
+      "inherit": false,         // nichts erben — nur dieser Block gilt
+      "code":    "LicenseRef-All-Rights-Reserved",
+      "content": "LicenseRef-All-Rights-Reserved",
+      "holder":  "Dein Name",
+      "year":    "2026",
+      "contribute": false,
+      "thirdParty": []
+    }
+
+Zur Auswahl stehen für den Code: alle Rechte vorbehalten, MIT, Apache-2.0,
+GPL-3.0-or-later, AGPL-3.0-or-later; für Inhalte: alle Rechte vorbehalten,
+CC BY 4.0, CC BY-SA 4.0, CC BY-NC 4.0, CC0 1.0.
+
+Unabhängig von der gewählten Lizenz gelten für Inhalte, die auf brettspiele.fun
+veröffentlicht werden, die Nutzungsbedingungen (Abschnitt 4,
+https://brettspiele.fun/nutzungsbedingungen/).
+
+
+Vererbungsregeln
+----------------
+(aufgelöst in tools/generate_catalog.py und assets/game-credits.js)
+
+1. `inherit` fehlt oder ist `true`
+   → Für jedes Feld, das das Spiel NICHT selbst setzt, gilt der Site-Standard.
+   → `thirdParty` des Spiels wird an das der Site ANGEHÄNGT (Dubletten nach
+     `name` werden entfernt, der Spiel-Eintrag gewinnt).
+
+2. `inherit` ist `false`
+   → Voller Override: NUR die Angaben des Spiels gelten.
+
+3. Gar kein `license`-Block
+   → Das Spiel erbt den kompletten Site-Standard.
+
+
+Pflicht bei Fremdmaterial
+-------------------------
+Wer eine fertige Bibliothek, Schrift, Grafik, Sound o. Ä. ins Spiel legt,
+trägt sie in `thirdParty` ein — mit Name, Lizenz und Quelle:
+
+    { "name": "three.js", "license": "MIT",
+      "url": "https://github.com/mrdoob/three.js", "files": ["three.min.js"] }
+
+Fremdmaterial mit unverträglicher Lizenz (z. B. „nur nicht-kommerziell“ in
+einem Spiel unter Site-Lizenz, „keine Bearbeitung“, unklare Herkunft) gehört
+nicht hinein. Im Zweifel selbst erstellen oder eine passend lizenzierte
+Alternative suchen.

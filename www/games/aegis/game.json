@@ -1,0 +1,122 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Aegis",
+    "en": "Aegis",
+    "fr": "Aegis",
+    "es": "Aegis",
+    "it": "Aegis",
+    "ru": "Aegis",
+    "zh": "Aegis",
+    "ja": "Aegis"
+  },
+  "subtitle": {
+    "de": "Merge-Tower-Defense in 3D",
+    "en": "3D merge tower defense",
+    "fr": "Tower defense de fusion en 3D",
+    "es": "Tower defense de fusión en 3D",
+    "it": "Tower defense a fusione in 3D",
+    "ru": "3D tower defense со слиянием",
+    "zh": "3D 合成塔防",
+    "ja": "3D合成タワーディフェンス"
+  },
+  "description": {
+    "de": "Beschwöre Einheiten, verschmelze sie zu Legenden und verteidige deine schwebende Festung gegen immer stärkere Wellen und Bosse. Mit Meeple-Kommandant, 8 Einheiten, 4 Arenen und drei Tempo-Stufen.",
+    "en": "Summon units, merge them into legends and defend your floating fortress against ever stronger waves and bosses. With a meeple commander, 8 units, 4 arenas and three pace settings."
+  },
+  "players": {
+    "de": "1 Spieler (Mehrspieler folgt)",
+    "en": "1 player (multiplayer coming)"
+  },
+  "minutes": "10–25 min",
+  "category": {
+    "de": "Strategie",
+    "en": "Strategy",
+    "fr": "Stratégie",
+    "es": "Estrategia",
+    "it": "Strategia",
+    "ru": "Стратегия",
+    "zh": "策略",
+    "ja": "ストラテジー"
+  },
+  "tags": [
+    "tower-defense",
+    "3d",
+    "merge",
+    "solo"
+  ],
+  "image": "button.svg",
+  "accent": "#f2c14e",
+  "theme": "aegis",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 4000
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 6000
+      }
+    ]
+  ],
+  "models": [
+    "meeple-01-zauberer-stand",
+    "meeple-02-roboter-stand",
+    "meeple-03-pirat-stand",
+    "meeple-04-astronaut-stand",
+    "meeple-05-koch-stand",
+    "meeple-06-ninja-stand",
+    "meeple-07-wikinger-stand",
+    "meeple-08-ritter-stand",
+    "meeple-09-cowgirl-stand",
+    "meeple-10-alien-stand",
+    "meeple-11-detektiv-stand",
+    "meeple-12-taucher-stand",
+    "meeple-13-koenigin-stand",
+    "meeple-14-rockstar-stand",
+    "meeple-15-feuerwehr-stand",
+    "meeple-16-yeti-stand",
+    "meeple-17-pharao-stand",
+    "meeple-18-pilot-stand",
+    "meeple-19-vampir-stand",
+    "meeple-20-superheldin-stand",
+    "wa-deko-felszacke",
+    "kl-baum",
+    "wa-deko-menhir",
+    "wa-deko-windkiefer",
+    "wa-deko-basaltzahn",
+    "wa-deko-toter-baum",
+    "wa-deko-felshaufen",
+    "wa-deko-seekiefer",
+    "wa-deko-moosfels",
+    "wa-deko-saeulenstumpf",
+    "wa-turm"
+  ]
+}

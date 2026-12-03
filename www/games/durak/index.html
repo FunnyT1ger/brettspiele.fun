@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de" data-game="durak">
+<head>
+  <meta charset="utf-8">
+  <!-- three.js sofort mitladen (Wartezeit am Handy), gleiche URL wie im Import von tisch3d/three-global.js -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="durak.pageTitle">Durak – brettspiele.fun</title>
+  <meta name="description" content="Durak – das russische Kartenspiel am 3D-Tisch: online mit Freunden oder gegen Bots, 2–6 Spieler.">
+  <link rel="icon" href="./button.svg" type="image/svg+xml">
+  <script>try{var m=localStorage.getItem('brettspiele.themeMode')||'auto';var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+  <link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+  <link rel="stylesheet" href="./styles.css?v=20261027-peek">
+  <script src="../../assets/runtime-config.js?v=20261001"></script>
+  <script src="../../assets/i18n/de.js?v=20261027-peek"></script><script src="../../assets/i18n/en.js?v=20261027-peek"></script><script src="../../assets/i18n/fr.js?v=20261027-peek"></script><script src="../../assets/i18n/es.js?v=20261027-peek"></script><script src="../../assets/i18n/it.js?v=20261027-peek"></script><script src="../../assets/i18n/ru.js?v=20261027-peek"></script><script src="../../assets/i18n/zh.js?v=20261027-peek"></script><script src="../../assets/i18n/ja.js?v=20261027-peek"></script>
+  <script src="i18n/de.js?v=20261027-peek"></script><script src="i18n/en.js?v=20261027-peek"></script><script src="i18n/fr.js?v=20261027-peek"></script><script src="i18n/es.js?v=20261027-peek"></script><script src="i18n/it.js?v=20261027-peek"></script><script src="i18n/ru.js?v=20261027-peek"></script><script src="i18n/zh.js?v=20261027-peek"></script><script src="i18n/ja.js?v=20261027-peek"></script>
+  <script src="../../assets/menu/i18n.js?v=20261017m"></script>
+  <script src="../../assets/i18n.js?v=20261001"></script>
+  <script src="../../assets/auth.js?v=20261001"></script>
+  <script src="../../assets/consent.js?v=20261017-unten"></script>
+  <script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+  <script src="../../assets/gamepad.js?v=20261001"></script>
+  <script src="../../assets/sounds/sound.js?v=20261001"></script>
+  <script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+  <script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+</head>
+<body data-phase="menu" class="no3d">
+  <div class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">🃏</div>
+        <div><h1>Durak</h1><div class="subtitle" data-i18n="durak.subtitle">Wer zuletzt Karten hat, ist der Narr.</div></div>
+      </div>
+      <div class="game-tools">
+        <button class="ghost" id="viewBtn" type="button" title="2D / 3D">2D</button>
+        <button class="ghost" id="fsBtn" type="button" aria-pressed="false" title="Vollbild" data-i18n-title="durak.fullscreen" aria-label="Vollbild" data-i18n-aria="durak.fullscreen">⛶</button>
+        <button class="ghost" id="rulesBtn" type="button" data-i18n="durak.rulesBtn">Regeln</button>
+      </div>
+      <div class="game-top-actions">
+        <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+        <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="table3d" aria-label="3D-Tisch"></canvas>
+      <button id="fsExit" class="fs-exit" type="button" title="Vollbild beenden" data-i18n-title="durak.fullscreenExit" aria-label="Vollbild beenden" data-i18n-aria="durak.fullscreenExit">✕</button>
+
+      <!-- Lobby: gemeinsame Menü-Bibliothek ../../assets/menu/ (BFMenu, siehe game.js) -->
+      <section id="lobby" class="lobby"></section>
+      <!-- Spiel -->
+      <section id="hud" class="hud" hidden>
+        <div class="hud-top">
+          <span class="pill"><span data-i18n="durak.trump">Trumpf</span> <strong id="trumpOut">—</strong></span>
+          <span class="pill"><span data-i18n="durak.deck">Stapel</span> <strong id="deckOut">0</strong></span>
+        </div>
+        <ul id="log" class="log"></ul>
+        <div id="seats2d" class="seats2d"></div>
+        <div id="table2d" class="table2d"></div>
+        <div class="hud-bottom">
+          <p id="statusOut" class="status"></p>
+          <div id="actions" class="actions"></div>
+          <div id="peek" class="peek" hidden></div>
+          <div id="hand" class="hand"></div>
+        </div>
+      </section>
+
+      <section id="overBox" class="panel over" hidden>
+        <h2 id="overTitle"></h2>
+        <p id="overList"></p>
+        <div class="row center">
+          <button id="againBtn" type="button" class="primary" data-i18n="durak.again">Nochmal</button>
+          <button id="lobbyBtn" type="button" data-i18n="durak.toLobby">Zur Lobby</button>
+        </div>
+        <p id="overWait" class="muted" data-i18n="durak.lobby.waitHost">Warte, bis der Gastgeber das Spiel startet.</p>
+      </section>
+
+      <section id="rulesBox" class="panel rules" hidden>
+        <button id="rulesClose" type="button" class="close" aria-label="×">×</button>
+        <h2 data-i18n="durak.rules.title">So geht Durak</h2>
+        <ul>
+          <li data-i18n="durak.rules.goal">Ziel: alle Karten loswerden. Wer am Ende als Letzter Karten hält, ist der Durak (der Narr).</li>
+          <li data-i18n="durak.rules.deck">36 Karten (6 bis Ass; in der Lobby auch ab 5, 4, 3 oder 2 für mehr Spieler), jeder bekommt 6. Die unterste Karte des Stapels bestimmt Trumpf. Der niedrigste Trumpf beginnt.</li>
+          <li data-i18n="durak.rules.attack">Angriff: Der Angreifer spielt dem linken Nachbarn eine Karte aus – oder gleich mehrere Karten gleichen Rangs.</li>
+          <li data-i18n="durak.rules.defend">Verteidigen: jede Karte mit einer höheren derselben Farbe oder mit Trumpf schlagen.</li>
+          <li data-i18n="durak.rules.throw">Zulegen: Nur die beiden Nachbarn des Verteidigers (links und rechts) dürfen Karten mit Rängen nachlegen, die schon auf dem Tisch liegen – höchstens 6 und nie mehr, als der Verteidiger Karten hat.</li>
+          <li data-i18n="durak.rules.end">Alles geschlagen: Karten weg, der Verteidiger greift als Nächster an. Aufgenommen: Er nimmt alles und setzt einmal aus.</li>
+          <li data-i18n="durak.rules.draw">Danach ziehen alle auf 6 nach – der Angreifer zuerst, der Verteidiger zuletzt.</li>
+          <li data-i18n="durak.rules.transfer">Variante Weiterschieben: Solange nichts geschlagen ist, darf der Verteidiger eine Karte gleichen Rangs dazulegen und den Angriff an seinen Nachbarn weitergeben.</li>
+        </ul>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+  </div>
+  <script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+  <script src="../../assets/tisch3d/karten-ziehen.js?v=20261019-hand"></script>
+  <script src="./game.js?v=20261027-peek"></script>
+  <script src="../../assets/tisch3d/tisch3d.js?v=20261018-fertig"></script>
+  <script src="../../assets/tisch3d/karten-anim.js?v=20261014ka"></script>
+  <script src="../../assets/tisch3d/karten.js?v=20261017kh"></script>
+  <script type="module" src="../../assets/tisch3d/three-global.js?v=20261018-nachladen" data-danach="render3d.js?v=20261019-stapel"></script>
+</body>
+</html>

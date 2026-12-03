@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de" data-game="rally-rabatz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title data-i18n="stk.pageTitle">Rally Rabatz – brettspiele.fun</title>
+<meta name="description" content="Rally Rabatz: Echtzeit-Arcade-Kartrennen mit Raumcode, Items und Bots. 1–6 Spieler." />
+<link rel="canonical" href="https://brettspiele.fun/games/rally-rabatz/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="brettspiele.fun" />
+<meta property="og:title" content="Rally Rabatz – brettspiele.fun" />
+<meta property="og:description" content="Echtzeit-Arcade-Kartrennen mit Raumcode, Items und Bots." />
+<meta property="og:url" content="https://brettspiele.fun/games/rally-rabatz/" />
+<meta property="og:image" content="https://brettspiele.fun/games/rally-rabatz/button.svg" />
+<meta property="og:locale" content="de_DE" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Rally Rabatz – brettspiele.fun" />
+<meta name="twitter:description" content="Echtzeit-Arcade-Kartrennen mit Raumcode, Items und Bots." />
+<meta name="twitter:image" content="https://brettspiele.fun/games/rally-rabatz/button.svg" />
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+
+<!-- Frühes Theme-Setzen, damit kein Hell/Dunkel-Flackern entsteht (Site-Konvention). -->
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+<!-- three.js r164 + GLTFLoader (selbst gehostet unter /assets/vendor/three/), damit
+     die Kart-Modelle aus der Studio-Sammlung (../../modelle/) geladen werden können.
+     Das klassische game.js liest window.THREE_LIB / window.BF_GLTFLoader erst beim
+     ersten Rennframe (ensureThree). Schlägt das Modul fehl, läuft das Menü weiter
+     und das Rennen zeigt einen 2D-Hinweis (no3d). -->
+<link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js">
+<link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+<script type="module">
+  import * as THREE from "../../assets/vendor/three/three.module.min-0.164.1.js";
+  import { GLTFLoader } from "../../assets/vendor/three/GLTFLoader-0.164.1.js";
+  window.THREE_LIB = THREE;
+  window.BF_GLTFLoader = GLTFLoader;
+  window.dispatchEvent(new Event('bf-three-ready'));
+</script>
+
+
+<!-- Geteilte Site-Bausteine. -->
+<script src="../../assets/runtime-config.js"></script>
+<!-- Site-weite UI-Übersetzungen (Sprachwähler, Theme, Konto …). -->
+<script src="../../assets/i18n/de.js"></script><script src="../../assets/i18n/en.js"></script><script src="../../assets/i18n/fr.js"></script><script src="../../assets/i18n/es.js"></script><script src="../../assets/i18n/it.js"></script><script src="../../assets/i18n/ru.js"></script><script src="../../assets/i18n/zh.js"></script><script src="../../assets/i18n/ja.js"></script>
+<!-- Spieleigene Übersetzungen. -->
+<script src="i18n/de.js?v=20261130-stadt"></script><script src="i18n/en.js?v=20261130-stadt"></script><script src="i18n/fr.js?v=20261130-stadt"></script><script src="i18n/es.js?v=20261130-stadt"></script><script src="i18n/it.js?v=20261130-stadt"></script><script src="i18n/ru.js?v=20261130-stadt"></script><script src="i18n/zh.js?v=20261130-stadt"></script><script src="i18n/ja.js?v=20261130-stadt"></script>
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js"></script>
+<script>/* Tab-Symbol = Logo der aktuellen Sprache (button.svg = de, sonst button-<lang>.svg) */
+(function () {
+  var L = { en: 1, fr: 1, es: 1, it: 1, ru: 1, zh: 1, ja: 1 };
+  function setze() {
+    var lang = (window.BFI18N && BFI18N.getLanguage && BFI18N.getLanguage()) || document.documentElement.getAttribute('data-locale') || 'de';
+    var el = document.querySelector('link[rel="icon"]');
+    if (el) el.setAttribute('href', el.getAttribute('href').replace(/button(-[a-z]+)?\.svg/, L[lang] ? 'button-' + lang + '.svg' : 'button.svg'));
+  }
+  setze();
+  window.addEventListener('brettspiele-language-change', setze);
+})();</script>
+<script src="../../assets/auth.js"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+
+<link rel="stylesheet" href="./styles.css?v=20261130-stadt">
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+</head>
+<body>
+
+<!-- Feste Kopfzeile rechts: Sprachwähler + Theme-Umschalter (von der Site verkabelt). -->
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<div class="app">
+
+  <!-- ===== MENÜ / LOBBY ===== -->
+  <!-- ===== MENÜ / LOBBY: gemeinsame Menü-Bibliothek ../../assets/menu/ (BFMenu, siehe game.js) ===== -->
+  <section id="menuScreen" class="menu-screen"><div id="menu"></div></section>
+  <!-- Charakterwahl: eigener Baustein pro Spieler, wird in die Lobby gehängt -->
+  <div id="charField" class="char-field hidden">
+    <div class="fahrer-col">
+      <canvas id="fahrerVorschau" class="fahrer-vorschau" aria-hidden="true"></canvas>
+      <div id="vehStats" class="veh-stats" aria-live="polite"></div>
+    </div>
+    <div id="charPickLabel" class="pick-sub">1. Charakter</div>
+    <div id="charCards" class="char-cards pick-row" role="group" aria-label="Charakter"></div>
+    <div id="kartPickLabel" class="pick-sub">2. Kart</div>
+    <div id="kartCards" class="char-cards pick-row" role="group" aria-label="Kart"></div>
+  </div>
+  <!-- Streckenwahl: eigener Baustein, wird in die Lobby gehängt -->
+  <div id="trackField" class="track-field hidden">
+    <select id="trackSelect" class="track-select-hidden" aria-label="Strecke" tabindex="-1"></select>
+    <div id="trackCards" class="track-cards" role="group" aria-label="Strecke"></div>
+  </div>
+  <!-- Grand Prix (Cups / Zufall / Einzelrennen) + Renntempo, ein Lobby-Baustein -->
+  <div id="gpField" class="gp-field hidden">
+    <div id="gpCups" class="gp-cups" role="group" aria-label="Grand Prix"></div>
+    <div class="gp-row2">
+      <div id="tempoField" class="tempo-field hidden">
+        <span class="gp-sub" data-i18n="stk.tempoLabel">Renntempo</span>
+        <div class="tempo-stepper" role="group" aria-label="Renntempo">
+          <button type="button" id="tempoDown" class="tempo-btn" aria-label="langsamer">−</button>
+          <span id="tempoValue" class="tempo-value" aria-live="polite">100&nbsp;%</span>
+          <button type="button" id="tempoUp" class="tempo-btn" aria-label="schneller">+</button>
+        </div>
+      </div>
+      <div id="botLvField" class="bot-lv-field hidden">
+        <span class="gp-sub" data-i18n="stk.botLevel">Bot-Stärke</span>
+        <div id="botLvChips" class="bot-lv-chips" role="group" aria-label="Bot-Stärke"></div>
+      </div>
+      <div id="gpStepper" class="tempo-stepper hidden" role="group" aria-label="Grand Prix">
+        <button type="button" id="gpDown" class="tempo-btn" aria-label="−">−</button>
+        <span id="gpValue" class="tempo-value gp-value" aria-live="polite">4</span>
+        <button type="button" id="gpUp" class="tempo-btn" aria-label="+">+</button>
+      </div>
+      <p id="gpTracks" class="gp-tracks muted small hidden"></p>
+    </div>
+  </div>
+
+  <!-- ===== RENNANSICHT ===== -->
+  <section id="gameScreen" class="hidden">
+    <div class="hud">
+      <div class="hud-pill" id="lapPill"><span class="hud-k" data-i18n="stk.lap">Runde</span> <strong id="lapOut">1/3</strong></div>
+      <div class="hud-pill hidden" id="gpPill"><span class="hud-k">GP</span> <strong id="gpOut">1/4</strong></div>
+      <div class="hud-pill" id="posPill"><span class="hud-k" data-i18n="stk.pos">Platz</span> <strong id="posOut">1/1</strong></div>
+      <div class="hud-pill hidden" id="coinPill"><span class="hud-k">🪙</span> <strong id="coinOut">0</strong></div>
+      <div class="hud-pill hidden" id="starPill"><span class="hud-k">★</span> <strong id="starOut">0/0</strong></div>
+      <div class="hud-item" id="itemSlot" title="" aria-live="polite"><span id="itemIcon">—</span></div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <canvas id="minimap" aria-hidden="true"></canvas>
+      <div id="inkLayer" class="ink-layer hidden" aria-hidden="true"></div>
+      <div id="centerMsg" class="center-msg hidden"></div>
+      <div id="taskBox" class="task-box hidden" aria-live="polite"></div>
+
+      <!-- Touch-Steuerung: schwebender Joystick (erscheint am Berührungspunkt,
+           lenken + Gas/Bremse) über dem ganzen Feld + Item-Taste rechts unten. -->
+      <div id="joyzone" class="joyzone">
+        <div id="joyBase" class="joybase"><div id="joyKnob" class="joy-knob"></div></div>
+      </div>
+      <div class="controls">
+        <button id="btnItem" class="pad item" aria-label="Item">★</button>
+        <button id="btnDrift" class="pad drift" aria-label="Handbremse">⤳</button>
+      </div>
+    </div>
+
+    <p class="muted small keys-hint" data-i18n="stk.keysHint">Tastatur: ← → lenken · ↑ Gas · ↓ bremsen · Leertaste Item</p>
+  </section>
+
+  <!-- Lizenz-Footer (assets/game-credits.js) hier statt am Seitenende (Regel „Site-Knöpfe frei“). -->
+  <div class="credits-slot" data-game-credits></div>
+  <!-- ===== ZIEL / RANGLISTE ===== -->
+  <div id="finishOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 id="resultsTitle">Zielankunft</h2>
+      <ol id="resultsList" class="results"></ol>
+      <div id="gpStandings" class="gp-standings hidden"></div>
+      <div class="row">
+        <button class="secondary" id="backLobbyBtn" data-i18n="stk.backLobby">Zur Lobby</button>
+        <button class="primary" id="againBtn">Nochmal</button>
+      </div>
+      <p class="muted small" id="finishHint"></p>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Sounds (optional): window.BrettSounds?.play?.(…) -->
+<script src="../../assets/sounds/sound.js"></script>
+<!-- Ton-Studio: Musik + Effekte aus sounds/*.json. -->
+<script src="../../assets/sounds/studio-sound.js?v=20261130"></script>
+<!-- Geteilte Chrome: Theme-Umschalter, Zurück-Button, Mobile-Menü. -->
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<!-- Lizenz-/Attributions-Footer. -->
+<script src="../../assets/game-credits.js?v=20261014"></script>
+<!-- Spiellogik (normales Skript; three.js + GLTFLoader kommen als ES-Modul aus
+     /assets/vendor/three/, siehe <head>). ?v= erzwingt frische Auslieferung. -->
+<script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+<script src="../../assets/netz.js?v=20261016y"></script><script src="../../assets/minispiele/kurzmodus.js?v=20261122-kurz"></script><script src="./fahrer.js?v=20261129-lenker"></script><script src="./stadt.js?v=20261130-stadt2"></script><script src="./game.js?v=20261130-stadt2"></script>
+</body>
+</html>

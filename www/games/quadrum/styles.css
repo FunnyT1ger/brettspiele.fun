@@ -1,0 +1,160 @@
+/* Quadrum — Stile. Die 3D-Welt liegt randlos im Hintergrund, alles zum Lesen/Antippen in .app
+   zwischen den Zonen der Site-Knöpfe (Abstände nur über --bf-chrome-oben/-unten).
+   Oben: Spielmenü, Infos, Ansichten (+ Ebenen-Leiste). Unten: Symbole + Werkzeuge. Mitte frei. */
+:root {
+  --qd-akzent: #3ad1e6; --qd-akzent2: #9a7bff; --qd-glas: rgba(10, 16, 34, .78); --qd-text: #eef4ff;
+  --qd-linie: rgba(140, 180, 255, .32); --qd-gold: #ffc94d; --qd-rot: #ff5d6c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--qd-text); background: #0a0e1c; overflow: hidden; }
+[hidden] { display: none !important; }
+
+#welt3d { position: fixed; inset: 0; width: 100vw; height: var(--bf-hoehe, 100dvh); display: block; z-index: 0; touch-action: none; outline: none; }
+
+.app {
+  position: relative; z-index: 1;
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 12px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;                  /* Würfel bleibt bedienbar; Kinder schalten wieder ein */
+}
+.qd-menu { flex: 1; min-height: 0; overflow: auto; width: min(560px, 100%); margin: 0 auto; pointer-events: auto; }
+.qd-menu:empty, body.qd-im-spiel .qd-menu:not([data-ansicht="ende"]) { display: none; }
+/* Spielende (Mehrspieler): Ergebnis der Bibliothek als Fenster über dem Würfel */
+body.qd-im-spiel .qd-menu[data-ansicht="ende"] { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 24px)); max-height: calc(var(--bf-hoehe, 100dvh) - var(--bf-chrome-oben, 70px) - var(--bf-chrome-unten, 50px)); margin: 0; }
+body:not(.qd-im-spiel) #welt3d { filter: saturate(.8) brightness(.7); }
+
+/* ----- Spiel ----- */
+.qd-spiel { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.qd-oben, .qd-unten { display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.qd-zeile { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.qd-info { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.qd-pille { padding: 5px 10px; border-radius: 999px; font-size: 13px; background: var(--qd-glas); border: 1px solid var(--qd-linie); white-space: nowrap; }
+.qd-zeit { font-variant-numeric: tabular-nums; }
+.qd-rund, .qd-achse {
+  pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; font-size: 19px; line-height: 1;
+  background: var(--qd-glas); color: var(--qd-text); border: 1px solid var(--qd-linie);
+}
+.qd-achse { border-radius: 12px; font-weight: 800; font-size: 15px; }
+.qd-rund:hover, .qd-achse:hover { border-color: var(--qd-akzent); }
+.qd-rund[aria-pressed="true"], .qd-achse[aria-pressed="true"] { background: var(--qd-akzent); color: #04202a; border-color: transparent; }
+.qd-ebene-nr { min-width: 4.2em; text-align: center; font-weight: 700; padding: 6px 8px; border-radius: 10px; background: var(--qd-glas); font-variant-numeric: tabular-nums; }
+.qd-ebene-nr:empty { display: none; }
+
+/* Symbole + Werkzeuge */
+.qd-unten { align-items: center; }
+.qd-symbole { display: grid; grid-template-columns: repeat(var(--qd-n, 4), minmax(40px, 58px)); gap: 6px; pointer-events: auto; max-width: 100%; }
+.qd-sym {
+  position: relative; height: 54px; border-radius: 14px; cursor: pointer; padding: 0; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(40, 64, 120, .92), rgba(16, 24, 52, .92)); color: var(--qd-text);
+  border: 1px solid var(--qd-linie); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.qd-sym:hover { transform: translateY(-2px); border-color: var(--qd-akzent); }
+.qd-sym:active { transform: scale(.95); }
+.qd-sym-bild { width: 34px; height: 34px; pointer-events: none; }
+.qd-sym.gewaehlt { border-color: var(--qd-gold); box-shadow: 0 0 0 2px var(--qd-gold), 0 4px 16px rgba(255, 201, 77, .35); }
+.qd-sym.notiert::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--qd-akzent); }
+.qd-sym.fertig { opacity: .45; }
+body.qd-notiz .qd-sym { background: linear-gradient(160deg, rgba(40, 90, 110, .92), rgba(12, 34, 44, .92)); border-style: dashed; }
+body.qd-notiz .qd-sym-bild { transform: scale(.72); }
+
+.qd-werkzeuge { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+.qd-werkzeug {
+  min-width: 52px; height: 48px; padding: 3px 8px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: var(--qd-glas); color: var(--qd-text); border: 1px solid var(--qd-linie); font: inherit;
+}
+.qd-werkzeug span { font-size: 18px; line-height: 1; }
+.qd-werkzeug small { font-size: 10.5px; opacity: .85; }
+.qd-werkzeug:disabled { opacity: .4; cursor: default; }
+.qd-werkzeug[aria-pressed="true"] { background: var(--qd-akzent); color: #04202a; border-color: transparent; }
+.qd-werkzeug.qd-primaer { background: var(--qd-gold); color: #2a1c00; border-color: transparent; }
+
+/* Handy: kompakter, Symbole groß genug zum Tippen */
+@media (max-width: 680px) {
+  .app { padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .qd-pille { font-size: 12px; padding: 4px 8px; }
+  .qd-pille:first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .qd-rund, .qd-achse { width: 42px; height: 42px; font-size: 17px; }
+  .qd-sym { height: 48px; }
+  .qd-symbole { grid-template-columns: repeat(var(--qd-n, 4), minmax(34px, 1fr)); width: 100%; gap: 5px; }
+  .qd-werkzeug { min-width: 44px; height: 44px; padding: 2px 5px; }
+  .qd-werkzeug small { display: none; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .qd-werkzeug small { display: none; }
+  .qd-sym { height: 42px; }
+}
+
+/* Laden, Hinweise, Toast */
+.qd-laden { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 60; display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px; border-radius: 14px; background: var(--qd-glas); border: 1px solid var(--qd-linie); pointer-events: auto; }
+.qd-spinner { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--qd-linie); border-top-color: var(--qd-akzent); animation: qd-dreh .8s linear infinite; }
+@keyframes qd-dreh { to { transform: rotate(360deg); } }
+.qd-ohne3d { pointer-events: auto; margin: auto; max-width: 420px; padding: 14px 18px; border-radius: 12px; background: var(--qd-glas); text-align: center; }
+.qd-toast { position: fixed; left: 50%; bottom: calc(var(--bf-chrome-unten, 50px) + 140px); z-index: 70; transform: translateX(-50%) translateY(10px);
+  padding: 9px 16px; border-radius: 12px; background: rgba(10, 16, 34, .92); color: var(--qd-text); border: 1px solid var(--qd-linie);
+  font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; max-width: min(90vw, 460px); text-align: center; }
+.qd-toast.show { opacity: 1; transform: translateX(-50%); }
+
+/* ----- Solo-Dialog / Einstellungen (im Fenster der Menü-Bibliothek) ----- */
+.qd-fenster .bfm-karte { max-width: min(620px, 94vw); }
+.qd-solo { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.qd-weiter { width: 100%; }
+.qd-umschalt { display: inline-flex; align-self: center; border-radius: 999px; padding: 3px; background: rgba(127, 140, 180, .18); }
+.qd-umschalt button { border: 0; background: none; color: inherit; font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.qd-umschalt button.an { background: var(--bfm-akzent, var(--qd-akzent)); color: #04202a; }
+.qd-einst { display: flex; flex-direction: column; gap: 12px; }
+.qd-gruppe { border: 1px solid rgba(127, 140, 180, .3); border-radius: 14px; padding: 8px 12px 12px; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px 14px; }
+.qd-gruppe legend { font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .8; padding: 0 6px; }
+.qd-feld { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.qd-feld > span { font-weight: 600; display: flex; flex-direction: column; gap: 2px; }
+.qd-feld small, .qd-schalter small { font-weight: 400; opacity: .72; font-size: 12px; }
+.qd-feld em, .qd-schalter em { font-style: normal; font-size: 12px; color: var(--qd-gold); }
+.qd-feld input[type=range] { width: 100%; accent-color: var(--qd-akzent); min-height: 32px; }
+.qd-schalter { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; cursor: pointer; }
+.qd-schalter span { display: flex; flex-direction: column; gap: 2px; }
+.qd-schalter input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--qd-akzent); flex: none; }
+.qd-schalter.aus { opacity: .6; cursor: default; }
+.qd-presets { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; }
+.qd-preset { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid rgba(127, 140, 180, .4); }
+.qd-preset button { border: 0; background: rgba(127, 140, 180, .14); color: inherit; font: inherit; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.qd-preset button + button { padding: 6px 10px; border-left: 1px solid rgba(127, 140, 180, .4); }
+.qd-reihe { display: flex; gap: 8px; grid-column: 1 / -1; }
+.qd-reihe .bfm-input { flex: 1; min-width: 0; }
+.qd-knopf { border-radius: 12px; border: 1px solid rgba(127, 140, 180, .4); background: rgba(127, 140, 180, .14); color: inherit; font: inherit; font-weight: 600; padding: 8px 14px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+.qd-sieg-zeit { font-size: 32px; font-weight: 800; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.qd-klein { opacity: .75; font-size: 13px; text-align: center; }
+
+/* ----- Mehrspieler: Spielerkärtchen (wer dran ist, leuchtet), Fortschrittsbalken ----- */
+.qd-spieler { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; padding: 2px; }
+.qd-spieler::-webkit-scrollbar { display: none; }
+.qd-sp { position: relative; flex: none; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 12px; font-size: 13px;
+  background: var(--qd-glas); border: 2px solid color-mix(in srgb, var(--f) 55%, transparent); overflow: hidden; }
+.qd-sp::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--f); flex: none; }
+.qd-sp-name { max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.qd-sp.ich .qd-sp-name { text-decoration: underline; text-decoration-color: var(--f); text-underline-offset: 3px; }
+.qd-sp b { font-variant-numeric: tabular-nums; }
+.qd-sp.dran { border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 35%, transparent), 0 0 18px color-mix(in srgb, var(--f) 50%, transparent); }
+.qd-balken { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); }
+.qd-balken b { display: block; height: 100%; background: var(--f); transition: width .4s; }
+.qd-dran { border-color: var(--f) !important; color: #fff; }
+body.qd-warten .qd-symbole { opacity: .55; }
+
+/* ----- Tutorial-Karte über der Symbolleiste ----- */
+.qd-tutorial { pointer-events: auto; max-width: min(560px, 100%); padding: 10px 14px; border-radius: 14px; background: rgba(10, 16, 34, .9);
+  border: 1px solid var(--qd-akzent); box-shadow: 0 6px 24px rgba(0,0,0,.4); text-align: center; }
+.qd-tutorial strong { display: block; font-size: 13px; letter-spacing: .04em; color: var(--qd-akzent); text-transform: uppercase; }
+.qd-tutorial p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+.qd-tutorial .qd-knopf { margin-top: 8px; }
+.qd-primaer-knopf { background: var(--qd-akzent) !important; color: #04202a !important; border-color: transparent !important; }
+.qd-mitte { text-align: center; }
+
+/* ----- 3D-Lobby: Menü zur Seite, Meeples daneben (breit) bzw. darüber (hochkant) ----- */
+body:not(.qd-im-spiel).qd-lobby #welt3d { filter: none; }
+@media (min-width: 900px) { body.qd-lobby .qd-menu { width: min(500px, 44vw); margin: 0 auto 0 0; } }
+@media (max-width: 899px) { body.qd-lobby .qd-menu { flex: 0 1 auto; max-height: 60%; margin-top: auto; } }
+
+/* Skin-Akzent für aktive Knöpfe */
+.qd-rund[aria-pressed="true"], .qd-achse[aria-pressed="true"], .qd-werkzeug[aria-pressed="true"] { background: var(--qd-akzent); }

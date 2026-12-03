@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Knubbel Rush">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#ffd2ea"/></linearGradient>
+    <radialGradient id="body" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffb3d6"/><stop offset=".6" stop-color="#ff7ab6"/><stop offset="1" stop-color="#e2569a"/></radialGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#sky)"/>
+  <ellipse cx="128" cy="222" rx="70" ry="12" fill="#2b2340" opacity=".15"/>
+  <path d="M150 58 Q170 30 178 26" stroke="#c94a88" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="180" cy="24" r="13" fill="#ffd36b"/>
+  <ellipse cx="96" cy="214" rx="24" ry="13" fill="#c94a88"/>
+  <ellipse cx="160" cy="214" rx="24" ry="13" fill="#c94a88"/>
+  <circle cx="128" cy="138" r="80" fill="url(#body)"/>
+  <path d="M60 128 Q128 150 196 128" stroke="#ffd0e6" stroke-width="10" fill="none" opacity=".7"/>
+  <circle cx="100" cy="118" r="24" fill="#fff"/><circle cx="156" cy="118" r="24" fill="#fff"/>
+  <circle cx="104" cy="122" r="12" fill="#2b2340"/><circle cx="160" cy="122" r="12" fill="#2b2340"/>
+  <circle cx="108" cy="116" r="4" fill="#fff"/><circle cx="164" cy="116" r="4" fill="#fff"/>
+  <path d="M108 160 Q128 178 148 160" stroke="#2b2340" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

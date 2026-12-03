@@ -1,0 +1,121 @@
+/* Sixth Straw — Stile. Die 3D-Welt liegt randlos im Hintergrund (Regel 4), alles zum
+   Lesen/Antippen in .app zwischen den Zonen der Site-Knöpfe (Regel 1/3). Kein Tisch,
+   keine Kartenleiste: oben Spieler + Reihen-Übersicht, unten Status und Kamera. */
+:root { --ss-akzent: #7cc8ff; --ss-glas: rgba(12, 28, 44, .72); --ss-text: #eef6fc; --ss-linie: rgba(160, 210, 245, .35); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ss-text); background: #cfe6f4; overflow: hidden; }
+.hidden { display: none !important; }
+
+#welt3d { position: fixed; inset: 0; width: 100vw; height: var(--bf-hoehe, 100dvh); display: block; z-index: 0; touch-action: none; outline: none; }
+
+.app {
+  position: relative; z-index: 1;
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 12px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;                 /* Welt bleibt bedienbar; Kinder schalten wieder ein */
+}
+.ss-menu { flex: 1; min-height: 0; overflow: auto; width: min(640px, 100%); margin: 0 auto; pointer-events: auto; }
+.ss-menu:empty, body.ss-imspiel .ss-menu { display: none; }
+.ss-ablage { display: none; }
+.ss-credits { flex: none; pointer-events: auto; color: #24435a; }
+body.ss-imspiel .ss-credits { display: none; }
+.ss-ohne3d { pointer-events: auto; margin: auto; max-width: 420px; padding: 14px 18px; border-radius: 12px; background: var(--ss-glas); text-align: center; }
+
+/* ----- Spiel ----- */
+.ss-spiel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.ss-oben, .ss-unten { display: flex; flex-direction: column; gap: 6px; }
+.ss-mitte { flex: 1; min-height: 0; }
+.ss-zeile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ss-titel { display: flex; align-items: center; gap: 6px; font-weight: 800; padding: 5px 10px 5px 6px; border-radius: 999px;
+  background: var(--ss-glas); pointer-events: auto; }
+.ss-titel img { width: 24px; height: 24px; border-radius: 6px; }
+.ss-info { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+.ss-pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--ss-glas); border: 1px solid var(--ss-linie); white-space: nowrap; }
+#klappLeiste { pointer-events: auto; }
+.ss-rund { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; font-size: 19px; line-height: 1;
+  background: var(--ss-glas); color: var(--ss-text); border: 1px solid var(--ss-linie); }
+.ss-rund:hover { border-color: var(--ss-akzent); }
+
+/* Spielerleiste: Farbe, Name, Punkte, Status (✓ gewählt, … wählt noch) */
+.ss-spieler { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+.ss-spieler::-webkit-scrollbar { display: none; }
+.ss-sp { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 10px; font-size: 13px;
+  background: var(--ss-glas); border: 1px solid var(--ss-linie); }
+.ss-sp.ich { border-color: var(--f); box-shadow: 0 0 0 1px var(--f) inset; }
+.ss-farbe { width: 10px; height: 10px; border-radius: 50%; background: var(--f); }
+.ss-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss-sp b { color: #bfe6ff; }
+.ss-zeichen { min-width: 1em; color: #7dffb0; font-weight: 800; }
+
+/* Reihen-Übersicht: Ende, Belegung, Strafpunkte der Reihe */
+.ss-reihen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-width: 620px; }
+.ss-reihe { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 10px; font-size: 13px;
+  background: var(--ss-glas); border: 1px solid var(--ss-linie); }
+.ss-reihe > b { opacity: .7; font-size: 11px; }
+.ss-ende { font-weight: 800; font-size: 16px; min-width: 1.8em; }
+.ss-dots { display: flex; gap: 2px; }
+.ss-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.ss-dots i.an { background: #9fd8ff; }
+.ss-dots i.gefahr { background: transparent; border: 1.5px solid #ff5a4f; width: 8px; height: 8px; }
+.ss-reihe.voll { border-color: #ff5a4f; }
+.ss-reihe.voll .ss-dots i.gefahr { background: #ff5a4f; animation: ss-puls 0.8s infinite alternate; }
+.ss-strafe { margin-left: auto; opacity: .85; }
+@keyframes ss-puls { from { opacity: .4; } to { opacity: 1; } }
+
+/* Unten: Kamera links, Status + Zug-Knöpfe mittig */
+.ss-unten { flex-direction: row; align-items: flex-end; gap: 8px; }
+.ss-kamera { display: flex; flex-direction: column; gap: 6px; }
+.ss-leiste { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.ss-status { margin: 0; padding: 7px 14px; border-radius: 12px; background: var(--ss-glas); text-align: center; font-size: 14px; max-width: 640px; pointer-events: auto; }
+.ss-status:empty { display: none; }
+.ss-aktionen { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; pointer-events: auto; }
+.ss-aktionen[hidden] { display: none !important; }
+.ss-knopf { min-height: 44px; padding: 9px 16px; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 700;
+  background: var(--ss-glas); color: var(--ss-text); border: 1px solid var(--ss-linie); }
+.ss-knopf.primaer { background: var(--ss-akzent); color: #072033; border-color: transparent; font-size: 16px; padding: 10px 22px; }
+
+/* Ausklapp-Inhalte */
+.ss-tabelle { width: 100%; border-collapse: collapse; }
+.ss-tabelle th, .ss-tabelle td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(128,128,128,.25); }
+.ss-tabelle tr.ich td { font-weight: 800; }
+.ss-klein { font-size: 12px; opacity: .75; }
+.ss-regeln li { margin: 4px 0; }
+.ss-raum button { margin-top: 6px; }
+
+.ss-toast { position: fixed; left: 50%; bottom: calc(var(--bf-chrome-unten, 50px) + 70px); z-index: 70; transform: translateX(-50%);
+  padding: 9px 15px; border-radius: 10px; background: #0d1b28; color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.ss-toast.zeigen { opacity: 1; }
+
+/* Handy hochkant: kompakter */
+@media (max-width: 680px) {
+  .app { padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .ss-titel span { display: none; }
+  .ss-pill { font-size: 12px; padding: 3px 8px; }
+  .ss-reihen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-reihe { font-size: 12px; padding: 3px 6px; }
+  .ss-ende { font-size: 14px; }
+  .ss-status { font-size: 13px; }
+  .ss-rund { width: 42px; height: 42px; font-size: 17px; }
+  /* Ausklapp-Leiste nur mit Symbolen, damit sie in eine Zeile passt (Name steht im Fenster und als Tooltip) */
+  #klappLeiste .bfk-text { display: none; }
+  #klappLeiste .bfk-knopf { min-width: 42px; min-height: 42px; padding: 0 10px; justify-content: center; }
+  .ss-zeile { flex-wrap: nowrap; }
+  .ss-info { min-width: 0; overflow: hidden; flex-wrap: nowrap; }
+  .ss-info .ss-pill:not(:first-child) { display: none; }   /* Figuren/Ende stehen in Regeln + Punkte */
+}
+
+/* Vollbild: Site-Knöpfe weg, Abstände schrumpfen über die Variablen */
+body.fullscreen .game-top-left, body.fullscreen .game-top-actions, body.fullscreen .privacy-floating-button { display: none !important; }
+
+/* Abstimmung (Spielleiter schlägt vor, echte Spieler stimmen ab) */
+.ss-abst { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-radius: 12px; max-width: 640px;
+  background: rgba(40, 24, 70, .85); border: 1px solid #b48cff; pointer-events: auto; }
+.ss-abst[hidden] { display: none !important; }
+.ss-abst-text { flex: 1 1 220px; font-size: 14px; }
+.ss-abst small { opacity: .8; margin-left: 4px; }
+.ss-abst .ss-knopf { min-height: 40px; padding: 6px 16px; }
+.ss-einst { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 600; }
+.ss-einst select { font: inherit; padding: 6px 8px; border-radius: 8px; }
+.ss-einst input { width: 20px; height: 20px; }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de" data-game="doppelkopf">
+<head>
+<meta charset="utf-8">
+  <!-- three.js sofort mitladen (Wartezeit am Handy), gleiche URL wie im Import von tisch3d/three-global.js -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="dk.pageTitle">Doppelkopf – brettspiele.fun</title>
+  <meta name="description" content="Doppelkopf online mit Freunden oder Bots: Re gegen Kontra, Ansagen, Hochzeit, Armut und Soli – Sonderregeln wie zweite Dulle, Schweine, Fuchs, Karlchen und Bockrunden zum Ankreuzen." />
+  <link rel="canonical" href="https://brettspiele.fun/games/doppelkopf/" />
+  <!-- hreflang-Block wird beim Build (tools/generate_catalog.py) automatisch eingefügt. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="brettspiele.fun" />
+  <meta property="og:title" content="Doppelkopf – brettspiele.fun" />
+  <meta property="og:description" content="Doppelkopf online mit Freunden oder Bots – alle Sonderregeln zum Ankreuzen." />
+  <meta property="og:url" content="https://brettspiele.fun/games/doppelkopf/" />
+  <meta property="og:image" content="https://brettspiele.fun/games/doppelkopf/button.svg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doppelkopf – brettspiele.fun" />
+  <meta name="twitter:description" content="Doppelkopf online mit Freunden oder Bots – alle Sonderregeln zum Ankreuzen." />
+  <meta name="twitter:image" content="https://brettspiele.fun/games/doppelkopf/button.svg" />
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+
+<!-- Frühes Theme-Setzen, damit kein Hell/Dunkel-Flackern entsteht (Site-Konvention). -->
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+
+<!-- Geteilte Site-Bausteine (Pfade sind aus games/<slug>/ zwei Ebenen hoch). -->
+<script src="../../assets/runtime-config.js"></script>
+<!-- Site-weite UI-Übersetzungen (Sprachwähler, Theme, Konto …). -->
+<script src="../../assets/i18n/de.js"></script><script src="../../assets/i18n/en.js"></script><script src="../../assets/i18n/fr.js"></script><script src="../../assets/i18n/es.js"></script><script src="../../assets/i18n/it.js"></script><script src="../../assets/i18n/ru.js"></script><script src="../../assets/i18n/zh.js"></script><script src="../../assets/i18n/ja.js"></script>
+<!-- Spieleigene Übersetzungen. -->
+<script src="i18n/de.js?v=20261111a"></script><script src="i18n/en.js?v=20261111a"></script><script src="i18n/fr.js?v=20261111a"></script><script src="i18n/es.js?v=20261111a"></script><script src="i18n/it.js?v=20261111a"></script><script src="i18n/ru.js?v=20261111a"></script><script src="i18n/zh.js?v=20261111a"></script><script src="i18n/ja.js?v=20261111a"></script>
+<!-- Texte der gemeinsamen Menüs (vor assets/i18n.js laden). -->
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js"></script>
+<script src="../../assets/auth.js"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+
+<link rel="stylesheet" href="./styles.css?v=20261109b">
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+<link rel="stylesheet" href="../../assets/menu/klapp.css?v=20261017r11">
+<link rel="stylesheet" href="../../assets/tisch3d/ansicht.css?v=20261018-unten">
+<link rel="stylesheet" href="../../assets/tisch3d/karten-hand.css?v=20261029">
+</head>
+<body>
+
+<!-- Feste Kopfzeile rechts: Sprachwähler + Theme-Umschalter (von der Site verkabelt). -->
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<div class="app">
+  <!-- Kopfzeile der Spielansicht (BFAnsicht): nur im Spiel sichtbar, rechts die Ausklapp-Leiste (Regel 11). -->
+  <header class="top dk-top">
+    <div class="brand"><div class="logo">♥</div>
+      <div><h1 data-i18n="dk.title">Doppelkopf</h1><div class="subtitle" data-i18n="dk.short">Re · Kontra · Stiche</div></div>
+    </div>
+    <div id="klappLeiste" class="klapp-host"></div>
+  </header>
+
+  <!-- MENÜ / LOBBY: gemeinsame Bibliothek (BFRaum, Rahmen „karte“), Sonderregeln als Checkboxen -->
+  <section id="menu" class="dk-menu"></section>
+
+  <!-- SPIELBILDSCHIRM -->
+  <section id="gameScreen" class="dk-screen hidden">
+    <div class="table-wrap"><canvas id="table3d" aria-hidden="true"></canvas>
+      <div id="stich2d" class="dk-stich2d"></div>
+      <button type="button" class="dk-fs" id="fsBtn" aria-pressed="false" title="Vollbild" data-i18n-title="dk.fullscreen" aria-label="Vollbild" data-i18n-aria="dk.fullscreen">⛶</button>
+    </div>
+    <div id="playersList" class="list"></div>
+    <div id="banner" class="dk-banner"></div>
+    <div id="actionBar" class="dk-actions"></div>
+
+    <!-- In die Ausklapp-Leiste (Regel 11) -->
+    <div id="liste" class="dk-panel"></div>
+    <div id="letzterStich" class="dk-panel"></div>
+    <div id="verlauf" class="dk-panel"></div>
+    <div id="regelnAktiv" class="dk-panel"></div>
+    <div class="dk-side-raum dk-panel">
+      <h2 data-i18n="dk.room">Raum</h2>
+      <p class="dk-room-code"><strong id="roomOut">—</strong></p>
+    </div>
+  </section>
+
+  <div class="dk-credits" data-game-credits></div>
+</div>
+
+
+<!-- Sounds (optional): window.BrettSounds?.play?.('draw') usw. -->
+<script src="../../assets/sounds/sound.js"></script>
+<!-- Geteilte Chrome: Theme-Umschalter, Zurück-Button, Mobile-Menü. -->
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<!-- Lizenz-/Attributions-Footer: liest game.json + games/LICENSE.json und
+     löst die Vererbung auf. Einfach dranlassen — trägt die Attribution mit. -->
+<!-- Vor dem ersten Deploy gibt es /games/doppelkopf/game.json live noch nicht → eigene game.json lesen (wie Petty). -->
+<script>(function(){var o=window.fetch;if(!o)return;window.fetch=function(u,i){try{if(typeof u==='string'&&/\/games\/doppelkopf\/game\.json(\?|$)/.test(u))u='game.json';}catch(e){}return o.call(this,u,i);};})();</script>
+<script src="../../assets/game-credits.js?v=20261014"></script>
+<!-- Gemeinsamer 3D-Tisch (Vorlage für die Ingame-Grafik, siehe assets/tisch3d/LIESMICH.md). -->
+<script src="../../assets/tisch3d/tisch3d.js?v=20261128-sitzen" data-figuren="charaktere"></script>
+<!-- Gemeinsame Menüs (Hauptmenü, Beitreten, Lobby, Ergebnis). -->
+<!-- Mehrspieler-Paket (Regel 10): Leitung + Raumnummern (BFNetz), Host/Spieler/Stand (GameKit),
+     Menüs (BFMenu) und beides verbunden (BFRaum). Kein eigener WebSocket-Code. -->
+<script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+<script src="../../assets/menu/menu.js?v=20261128-figuren"></script>
+<script src="../../assets/menu/raum.js?v=20261017m"></script>
+<script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+<!-- Ausklapp-Leiste (Regel 11) + Spielansicht wie Durak (Kopfzeile, randloser Tisch, Kärtchen darüber). -->
+<script src="../../assets/menu/klapp.js?v=20261017r11"></script>
+<script src="../../assets/tisch3d/ansicht.js?v=20261017r12c"></script>
+<!-- Karten: Ziehen, Animation, Mesh, eigene Hand (Regel 14). -->
+<script src="../../assets/tisch3d/karten-ziehen.js?v=20261019"></script>
+<script src="../../assets/tisch3d/karten-anim.js?v=20261014"></script>
+<script src="../../assets/tisch3d/karten.js?v=20261017"></script>
+<script src="../../assets/tisch3d/karten-hand.js?v=20261029"></script>
+<script src="./game.js?v=20261111a"></script>
+<!-- 3D-Tisch: three.js über die Bibliothek, danach render3d.js (klassisch, window.THREE). -->
+<script type="module" src="../../assets/tisch3d/three-global.js?v=20261018-nachladen" data-danach="render3d.js?v=20261109b"></script>
+</body>
+</html>

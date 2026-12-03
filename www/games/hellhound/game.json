@@ -1,0 +1,138 @@
+{
+  "title": "Hellhound",
+  "subtitle": {
+    "de": "Schwarzhumoriges Kartenspiel um Höllenwelpen",
+    "en": "A darkly funny card game about hell puppies",
+    "fr": "Un jeu de cartes à l'humour noir sur des chiots infernaux",
+    "es": "Un juego de cartas de humor negro sobre cachorros infernales",
+    "it": "Un gioco di carte dall'umorismo nero sui cuccioli infernali",
+    "ru": "Карточная игра с чёрным юмором об адских щенках",
+    "zh": "关于地狱幼犬的黑色幽默卡牌游戏",
+    "ja": "地獄の子犬を育てるブラックユーモアのカードゲーム"
+  },
+  "description": {
+    "de": "Zieh deinen Höllenhund-Welpen möglichst höllisch groß – und erzieh die Hunde der anderen zu braven Schoßhündchen. Schwarzhumoriges Kartenspiel mit 210 Karten am 3D-Tisch, 2–6 Spieler, online oder gegen Bots.",
+    "en": "Raise your hellhound puppy to be as hellish as possible – and train everyone else's dogs into well-behaved lapdogs. A darkly funny card game with 210 cards at a 3D table, 2–6 players, online or against bots.",
+    "fr": "Élevez votre chiot infernal pour qu'il soit le plus démoniaque possible – et dressez les chiens des autres pour en faire de sages toutous. Un jeu de cartes à l'humour noir avec 210 cartes sur une table 3D, 2–6 joueurs, en ligne ou contre des bots.",
+    "es": "Cría a tu cachorro de perro infernal para que sea lo más diabólico posible – y adiestra a los perros de los demás hasta convertirlos en dóciles perritos falderos. Un juego de cartas de humor negro con 210 cartas en una mesa 3D, 2–6 jugadores, online o contra bots.",
+    "it": "Cresci il tuo cucciolo di cane infernale perché diventi il più diabolico possibile – e addestra i cani degli altri a diventare docili cagnolini da salotto. Un gioco di carte dall'umorismo nero con 210 carte su un tavolo 3D, 2–6 giocatori, online o contro i bot.",
+    "ru": "Вырастите своего щенка адской гончей как можно более адским – а собак соперников выдрессируйте в послушных комнатных собачек. Карточная игра с чёрным юмором: 210 карт за 3D-столом, 2–6 игроков, онлайн или против ботов.",
+    "zh": "把你的地狱犬幼崽养得越凶越好——再把别人的狗训成乖巧的小宠物狗。黑色幽默卡牌游戏，210张卡牌，3D牌桌，2–6名玩家，可在线对战或与机器人对战。",
+    "ja": "自分の地獄の子犬をできるだけ凶悪に育て、ほかの人の犬はおとなしい愛玩犬にしつけてしまおう。210枚のカードで遊ぶブラックユーモアのカードゲーム。3Dテーブル、2〜6人、オンラインまたはボットと対戦。"
+  },
+  "players": {
+    "de": "2–6 Spieler",
+    "en": "2–6 players",
+    "fr": "2–6 joueurs",
+    "es": "2–6 jugadores",
+    "it": "2–6 giocatori",
+    "ru": "2–6 игроков",
+    "zh": "2–6 名玩家",
+    "ja": "2〜6人"
+  },
+  "minutes": "30–60 min",
+  "category": {
+    "de": "Karten",
+    "en": "Cards",
+    "fr": "Cartes",
+    "es": "Cartas",
+    "it": "Carte",
+    "ru": "Карты",
+    "zh": "卡牌",
+    "ja": "カード"
+  },
+  "tags": [
+    {
+      "de": "Online-Räume",
+      "en": "Online rooms",
+      "fr": "Salles en ligne",
+      "es": "Salas online",
+      "it": "Stanze online",
+      "ru": "Онлайн-комнаты",
+      "zh": "在线房间",
+      "ja": "オンラインルーム"
+    },
+    {
+      "de": "Bots",
+      "en": "Bots",
+      "fr": "Bots",
+      "es": "Bots",
+      "it": "Bot",
+      "ru": "Боты",
+      "zh": "机器人",
+      "ja": "ボット"
+    },
+    {
+      "de": "3D-Tisch",
+      "en": "3D table",
+      "fr": "Table 3D",
+      "es": "Mesa 3D",
+      "it": "Tavolo 3D",
+      "ru": "3D-стол",
+      "zh": "3D牌桌",
+      "ja": "3Dテーブル"
+    },
+    {
+      "de": "Schwarzer Humor",
+      "en": "Dark humor",
+      "fr": "Humour noir",
+      "es": "Humor negro",
+      "it": "Umorismo nero",
+      "ru": "Чёрный юмор",
+      "zh": "黑色幽默",
+      "ja": "ブラックユーモア"
+    }
+  ],
+  "image": "games/hellhound/button.svg",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "comingSoon": false,
+  "models": [
+    "hellhound",
+    "meeple-01-zauberer",
+    "meeple-02-roboter",
+    "meeple-03-pirat",
+    "meeple-04-astronaut",
+    "meeple-05-koch",
+    "meeple-06-ninja",
+    "meeple-07-wikinger",
+    "meeple-08-ritter",
+    "meeple-09-cowgirl",
+    "meeple-10-alien",
+    "meeple-11-detektiv",
+    "meeple-12-taucher",
+    "meeple-13-koenigin",
+    "meeple-14-rockstar",
+    "meeple-15-feuerwehr",
+    "meeple-16-yeti",
+    "meeple-17-pharao",
+    "meeple-18-pilot",
+    "meeple-19-vampir",
+    "meeple-20-superheldin",
+    "seat-01-holzstuhl",
+    "seat-02-thron",
+    "seat-03-technik",
+    "seat-04-fass",
+    "seat-05-hocker",
+    "seat-06-baumstumpf"
+  ],
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ]
+  ]
+}

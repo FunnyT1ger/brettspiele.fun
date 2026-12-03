@@ -1,0 +1,123 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Skat",
+    "en": "Skat",
+    "fr": "Skat",
+    "es": "Skat",
+    "it": "Skat",
+    "ru": "Скат",
+    "zh": "斯卡特",
+    "ja": "スカート"
+  },
+  "subtitle": {
+    "de": "Reizen, drücken, Stiche machen",
+    "en": "Bid, discard, take tricks",
+    "fr": "Enchérir, écarter, faire des plis",
+    "es": "Pujar, descartar, hacer bazas",
+    "it": "Dichiarare, scartare, prendere",
+    "ru": "Торговля, снос, взятки",
+    "zh": "叫牌、埋牌、赢墩",
+    "ja": "ビッド・捨て札・トリック"
+  },
+  "description": {
+    "de": "Skat online mit Freunden oder Bots – mit Reizen, Skat, Hand, Null und Grand. Sonderregeln wie Ramsch, Schieberamsch, Kontra/Re, Bockrunden, Revolution und Seeger-Fabian lassen sich in der Lobby ankreuzen.",
+    "en": "Play Skat online with friends or bots – bidding, skat, hand, null and grand. House rules like Ramsch, Schieberamsch, Kontra/Re, bock rounds, Revolution and Seeger-Fabian can be ticked in the lobby.",
+    "fr": "Le Skat en ligne avec des amis ou des bots – enchères, skat, main, Null et Grand. Règles maison (Ramsch, Schieberamsch, Kontra/Re, Bock, Révolution, Seeger-Fabian) à cocher dans le salon.",
+    "es": "Skat online con amigos o bots – puja, skat, mano, Null y Grand. Reglas de la casa (Ramsch, Schieberamsch, Kontra/Re, Bock, Revolución, Seeger-Fabian) para marcar en la sala.",
+    "it": "Skat online con amici o bot – dichiarazione, skat, mano, Null e Grand. Regole della casa (Ramsch, Schieberamsch, Kontra/Re, Bock, Rivoluzione, Seeger-Fabian) da spuntare nella lobby.",
+    "ru": "Скат онлайн с друзьями или ботами – торговля, скат, хенд, нуль и гранд. Домашние правила (рамш, шибе-рамш, контра/ре, бок, революция, Зегер-Фабиан) отмечаются в лобби.",
+    "zh": "与朋友或机器人在线玩斯卡特 – 叫牌、底牌、手牌局、零局和 Grand。Ramsch、传递 Ramsch、Kontra/Re、Bock 轮、革命和 Seeger-Fabian 等家规可在大厅勾选。",
+    "ja": "友だちやボットとオンラインでスカート – ビッド、スカート、ハンド、ヌル、グランド。ラムシュ、シーベラムシュ、コントラ/レー、ボック、レボリューション、ゼーガー・ファビアンはロビーで選択できます。"
+  },
+  "players": {
+    "de": "3 Spieler",
+    "en": "3 players",
+    "fr": "3 joueurs",
+    "es": "3 jugadores",
+    "it": "3 giocatori",
+    "ru": "3 игрока",
+    "zh": "3 名玩家",
+    "ja": "3人"
+  },
+  "minutes": "20–60 min",
+  "category": {
+    "de": "Karten",
+    "en": "Cards",
+    "fr": "Cartes",
+    "es": "Cartas",
+    "it": "Carte",
+    "ru": "Карты",
+    "zh": "卡牌",
+    "ja": "カード"
+  },
+  "image": "button.svg",
+  "accent": "#3fae7a",
+  "theme": "skat",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "FunnyT1ger",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "models": [
+    "meeple-01-zauberer",
+    "meeple-02-roboter",
+    "meeple-03-pirat",
+    "meeple-04-astronaut",
+    "meeple-05-koch",
+    "meeple-06-ninja",
+    "meeple-07-wikinger",
+    "meeple-08-ritter",
+    "meeple-09-cowgirl",
+    "meeple-10-alien",
+    "meeple-11-detektiv",
+    "meeple-12-taucher",
+    "meeple-13-koenigin",
+    "meeple-14-rockstar",
+    "meeple-15-feuerwehr",
+    "meeple-16-yeti",
+    "meeple-17-pharao",
+    "meeple-18-pilot",
+    "meeple-19-vampir",
+    "meeple-20-superheldin",
+    "seat-01-holzstuhl",
+    "seat-02-thron",
+    "seat-03-technik",
+    "seat-04-fass",
+    "seat-05-hocker",
+    "seat-06-baumstumpf"
+  ],
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 5000
+      }
+    ]
+  ]
+}

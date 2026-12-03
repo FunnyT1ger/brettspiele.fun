@@ -1,0 +1,153 @@
+{
+ "_info": "Gegnertypen. hp = Vielfaches der Wellen-Grundlebenspunkte, tempo = Felder pro Sekunde, ruestung = Anteil, den direkter Schaden verliert (Gift trifft voll), mana = Belohnung.",
+ "laeufer": {
+  "name": {
+   "de": "Schattenläufer",
+   "en": "Shade Walker"
+  },
+  "hp": 1.0,
+  "tempo": 0.95,
+  "ruestung": 0,
+  "mana": 3,
+  "farbe": "#5b4a8a",
+  "groesse": 0.42
+ },
+ "flitzer": {
+  "name": {
+   "de": "Flinkling",
+   "en": "Skitter"
+  },
+  "hp": 0.55,
+  "tempo": 1.75,
+  "ruestung": 0,
+  "mana": 3,
+  "farbe": "#c0425f",
+  "groesse": 0.34
+ },
+ "panzer": {
+  "name": {
+   "de": "Panzerkäfer",
+   "en": "Shellback"
+  },
+  "hp": 2.3,
+  "tempo": 0.65,
+  "ruestung": 0.4,
+  "mana": 6,
+  "farbe": "#4d6f73",
+  "groesse": 0.55
+ },
+ "irrlicht": {
+  "name": {
+   "de": "Irrlicht",
+   "en": "Wisp"
+  },
+  "hp": 0.32,
+  "tempo": 1.25,
+  "ruestung": 0,
+  "mana": 1,
+  "farbe": "#7ff0d0",
+  "groesse": 0.26,
+  "gruppe": 3
+ },
+ "bosse": {
+  "steinkoloss": {
+   "name": {
+    "de": "Steinkoloss",
+    "en": "Stone Colossus"
+   },
+   "text": {
+    "de": "Versteinert immer wieder eine deiner Einheiten.",
+    "en": "Keeps turning one of your units to stone."
+   },
+   "hp": 26,
+   "tempo": 0.45,
+   "ruestung": 0.25,
+   "mana": 60,
+   "farbe": "#8a7f6e",
+   "groesse": 1.0,
+   "faehigkeit": {
+    "art": "versteinern",
+    "alle": 6,
+    "dauer": 3.5
+   }
+  },
+  "nebelfuerstin": {
+   "name": {
+    "de": "Nebelfürstin",
+    "en": "Mist Sovereign"
+   },
+   "text": {
+    "de": "Hüllt sich in Nebel: kurz unverwundbar, heilt sich dabei.",
+    "en": "Wraps herself in mist: briefly invulnerable and healing."
+   },
+   "hp": 20,
+   "tempo": 0.6,
+   "ruestung": 0,
+   "mana": 60,
+   "farbe": "#9fb6ff",
+   "groesse": 0.9,
+   "faehigkeit": {
+    "art": "nebel",
+    "alle": 7,
+    "dauer": 1.6,
+    "heilung": 0.08
+   }
+  },
+  "schwarmmutter": {
+   "name": {
+    "de": "Schwarmmutter",
+    "en": "Brood Mother"
+   },
+   "text": {
+    "de": "Setzt unterwegs Irrlichter frei.",
+    "en": "Releases wisps along the way."
+   },
+   "hp": 22,
+   "tempo": 0.5,
+   "ruestung": 0.1,
+   "mana": 60,
+   "farbe": "#6a9a3a",
+   "groesse": 1.0,
+   "faehigkeit": {
+    "art": "brut",
+    "alle": 4,
+    "anzahl": 3,
+    "hp": 0.6
+   }
+  },
+  "verschlinger": {
+   "name": {
+    "de": "Verschlinger",
+    "en": "Devourer"
+   },
+   "text": {
+    "de": "Senkt den Rang einer zufälligen Einheit um eins.",
+    "en": "Lowers a random unit's rank by one."
+   },
+   "hp": 30,
+   "tempo": 0.45,
+   "ruestung": 0.2,
+   "mana": 80,
+   "farbe": "#7a1f3d",
+   "groesse": 1.1,
+   "faehigkeit": {
+    "art": "fluch",
+    "alle": 9
+   }
+  }
+ },
+ "dieb": {
+  "name": {
+   "de": "Mana-Dieb",
+   "en": "Mana Thief"
+  },
+  "hp": 1.0,
+  "tempo": 1.15,
+  "ruestung": 0.1,
+  "mana": 4,
+  "farbe": "#d4a73a",
+  "groesse": 0.4,
+  "stiehlt": 3,
+  "nurSabotage": true
+ }
+}

@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Blitz","rev":1792000000013,"sfx":{"wave":"sawtooth","freq":1500,"freqEnd":300,"attack":0.002,"hold":0.02,"decay":0.28,"vibDepth":0,"vibRate":8,"jump":0,"jumpAt":0.08,"noise":0.55,"lowpass":9000,"lowpassEnd":1200,"repeat":2,"repeatGap":0.05,"echo":0.12,"echoTime":0.1,"volume":0.5}}

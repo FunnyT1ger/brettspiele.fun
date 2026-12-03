@@ -1,0 +1,128 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Doppelkopf",
+    "en": "Doppelkopf",
+    "fr": "Doppelkopf",
+    "es": "Doppelkopf",
+    "it": "Doppelkopf",
+    "ru": "Доппелькопф",
+    "zh": "双头牌",
+    "ja": "ドッペルコップ"
+  },
+  "subtitle": {
+    "de": "Re gegen Kontra – Stiche, Ansagen, Soli",
+    "en": "Re vs. Kontra – tricks, announcements, solos",
+    "fr": "Re contre Kontra – plis, annonces, solos",
+    "es": "Re contra Kontra – bazas, anuncios, solos",
+    "it": "Re contro Kontra – prese, annunci, assoli",
+    "ru": "Ре против Контра – взятки, объявления, соло",
+    "zh": "Re 对 Kontra – 赢墩、宣言、独打",
+    "ja": "Re対Kontra – トリック、宣言、ソロ"
+  },
+  "description": {
+    "de": "Doppelkopf online mit Freunden oder Bots – nach den Turnierregeln mit Ansagen bis „schwarz“, Hochzeit, Armut und Soli. Sonderregeln wie zweite Dulle, Schweine, Fuchs, Karlchen, Doppelkopf, Schmeißen, ohne Neunen und Bockrunden lassen sich in der Lobby ankreuzen.",
+    "en": "Play Doppelkopf online with friends or bots – tournament rules with announcements up to “black”, wedding, poverty and solos. House rules like second Dulle, pigs, fox, Charlie, Doppelkopf, throwing in, no nines and bock rounds can be ticked in the lobby.",
+    "fr": "Le Doppelkopf en ligne avec des amis ou des bots – règles de tournoi avec annonces jusqu'au chelem, mariage, pauvreté et solos. Règles maison (seconde Dulle, cochons, renard, Charlot, Doppelkopf, jeter, sans les neuf, tours Bock) à cocher dans le salon.",
+    "es": "Doppelkopf online con amigos o bots – reglas de torneo con anuncios hasta «en blanco», boda, pobreza y solos. Reglas de la casa (segunda Dulle, cerdos, zorro, Carlitos, Doppelkopf, tirar, sin nueves, rondas Bock) para marcar en la sala.",
+    "it": "Doppelkopf online con amici o bot – regole da torneo con annunci fino al cappotto, matrimonio, povertà e assoli. Regole della casa (seconda Dulle, maiali, volpe, Carletto, Doppelkopf, buttare, senza nove, giri Bock) da spuntare nella lobby.",
+    "ru": "Доппелькопф онлайн с друзьями или ботами – турнирные правила с объявлениями до «всухую», свадьбой, бедностью и соло. Домашние правила (вторая Дулле, свиньи, лиса, Карлхен, Доппелькопф, сброс, без девяток, бок-круги) отмечаются в лобби.",
+    "zh": "与朋友或机器人在线玩双头牌 – 比赛规则，含宣言（直至全墩）、婚礼、贫困和独打。第二张 Dulle、猪、狐狸、卡尔馨、双头、弃牌、不带 9 和 Bock 轮等家规可在大厅勾选。",
+    "ja": "友だちやボットとオンラインでドッペルコップ – 「シュヴァルツ」までの宣言、結婚、貧乏、ソロを含む大会ルール。2枚目のドゥレ、ブタ、キツネ、カールヒェン、ドッペルコップ、配り直し、9なし、ボックラウンドはロビーで選択できます。"
+  },
+  "players": {
+    "de": "4 Spieler",
+    "en": "4 players",
+    "fr": "4 joueurs",
+    "es": "4 jugadores",
+    "it": "4 giocatori",
+    "ru": "4 игрока",
+    "zh": "4 名玩家",
+    "ja": "4人"
+  },
+  "minutes": "30–90 min",
+  "category": {
+    "de": "Karten",
+    "en": "Cards",
+    "fr": "Cartes",
+    "es": "Cartas",
+    "it": "Carte",
+    "ru": "Карты",
+    "zh": "卡牌",
+    "ja": "カード"
+  },
+  "tags": [
+    "Karten",
+    "Stichspiel",
+    "Klassiker"
+  ],
+  "image": "button.svg",
+  "accent": "#c9463d",
+  "theme": "doppelkopf",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "FunnyT1ger",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "models": [
+    "meeple-01-zauberer",
+    "meeple-02-roboter",
+    "meeple-03-pirat",
+    "meeple-04-astronaut",
+    "meeple-05-koch",
+    "meeple-06-ninja",
+    "meeple-07-wikinger",
+    "meeple-08-ritter",
+    "meeple-09-cowgirl",
+    "meeple-10-alien",
+    "meeple-11-detektiv",
+    "meeple-12-taucher",
+    "meeple-13-koenigin",
+    "meeple-14-rockstar",
+    "meeple-15-feuerwehr",
+    "meeple-16-yeti",
+    "meeple-17-pharao",
+    "meeple-18-pilot",
+    "meeple-19-vampir",
+    "meeple-20-superheldin",
+    "seat-01-holzstuhl",
+    "seat-02-thron",
+    "seat-03-technik",
+    "seat-04-fass",
+    "seat-05-hocker",
+    "seat-06-baumstumpf"
+  ],
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 5000
+      }
+    ]
+  ]
+}

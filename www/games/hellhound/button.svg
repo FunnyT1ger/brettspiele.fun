@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Hellhound">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#6a1a12"/><stop offset="1" stop-color="#160505"/></radialGradient>
+  </defs>
+  <rect width="640" height="800" rx="48" fill="url(#g)"/>
+  <circle cx="320" cy="330" r="190" fill="none" stroke="#ff9a3c" stroke-opacity=".25" stroke-width="6"/>
+  <path d="M320 120c30 70 100 100 80 180-10 40-40 50-40 50s20-50-20-90c-10 50-60 60-60 110 0 30 20 50 20 50s-80-20-80-100c0-100 100-120 100-200z" fill="#ff7a1a"/>
+  <path d="M320 210c20 50 50 70 40 110-10 20-30 30-30 30s10-30-10-50c-10 30-40 40-30 70-30-20-30-50-20-80 10-30 50-40 50-80z" fill="#ffd23a"/>
+  <g fill="#ffb36b">
+    <ellipse cx="320" cy="500" rx="78" ry="60"/>
+    <ellipse cx="216" cy="430" rx="30" ry="40"/><ellipse cx="276" cy="388" rx="30" ry="40"/>
+    <ellipse cx="364" cy="388" rx="30" ry="40"/><ellipse cx="424" cy="430" rx="30" ry="40"/>
+  </g>
+  <text x="320" y="690" text-anchor="middle" font-family="system-ui, sans-serif" font-size="78" font-weight="800" fill="#fff3e6">Hellhound</text>
+  <text x="320" y="742" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#ffb36b">Sitz! Platz! Feuer!</text>
+</svg>

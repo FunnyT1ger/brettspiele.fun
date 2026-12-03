@@ -1,0 +1,165 @@
+/* brettspiele.fun — Spielansicht „wie Durak/Hellhound“ (assets/tisch3d/ansicht.js).
+   Greift nur, solange body.bfa-tisch gesetzt ist (Partie läuft). Die Spiele bringen
+   viele eigene Karten-/Raster-Regeln mit — deshalb stehen hier viele !important.
+   Farben über --bfa-*; ein Spiel kann sie überschreiben (z. B. --bfa-szene, wenn
+   seine 3D-Szene einen anderen Hintergrund hat). Alle Ebenen unter z-index 80. */
+:root {
+  --bfa-grund: #0d0a08;                 /* Seite hinter Kopfzeile (wie Durak) */
+  --bfa-szene: #0e0605;                 /* Hintergrund der 3D-Szene (assets/tisch3d „standard“) */
+  --bfa-panel: rgba(22,17,13,.92);
+  --bfa-linie: rgba(242,216,167,.18);
+  --bfa-text: #f4ece0;
+  --bfa-gedaempft: #b9a990;
+  --bfa-akzent: #e0ac2b;
+}
+html[data-theme="light"] {
+  --bfa-grund: #efe8dc;
+  --bfa-panel: rgba(255,251,244,.94);
+  --bfa-linie: rgba(60,40,20,.16);
+  --bfa-text: #24180e;
+  --bfa-gedaempft: #6e5d48;
+  --bfa-akzent: #b47c08;
+}
+
+/* ---- Seite: kein Karten-Layout, volle Breite ---- */
+body.bfa-tisch { background: var(--bfa-grund) !important; }
+body.bfa-tisch .bfa-neben { display: none !important; }
+body.bfa-tisch .bfa-app {
+  width: 100% !important; max-width: none !important; margin: 0 !important;
+  padding-left: 0 !important; padding-right: 0 !important; gap: 0 !important;
+  display: flex !important; flex-direction: column !important; background: none !important;
+}
+body.bfa-tisch .bfa-pfad {
+  display: flex !important; flex-direction: column !important; flex: 1 1 auto !important;
+  min-height: 0 !important; height: auto !important; max-height: none !important;
+  width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: none !important;
+  box-shadow: none !important; backdrop-filter: none !important; overflow: hidden !important;
+  grid-template-columns: none !important;
+}
+
+/* ---- Kopfzeile: schmal wie bei Durak ---- */
+body.bfa-tisch .bfa-kopf {
+  display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+  align-items: center !important; justify-content: flex-start !important; gap: 10px !important;
+  flex: none !important; margin: 0 !important; padding: 8px 14px !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  color: var(--bfa-text);
+}
+body.bfa-tisch .bfa-kopf .brand { display: flex !important; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+body.bfa-tisch .bfa-kopf .logo {
+  width: auto !important; height: auto !important; border-radius: 0 !important; background: none !important;
+  box-shadow: none !important; font-size: 28px !important; line-height: 1 !important; flex: none;
+}
+body.bfa-tisch .bfa-kopf h1 {
+  font-size: clamp(18px, 3.4vw, 26px) !important; line-height: 1.1 !important; letter-spacing: normal !important;
+  margin: 0 !important; color: var(--bfa-text) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.bfa-tisch .bfa-kopf .subtitle {
+  display: block !important; margin: 0 !important; font-size: 12px !important; font-weight: 400 !important;
+  color: var(--bfa-gedaempft) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bfa-werkzeuge { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+body:not(.bfa-tisch) .bfa-werkzeuge > .bfa-werkzeug:not(.bf-vollbild-eigen) { display: none !important; }   /* nur im Spiel; Vollbild ⛶ immer (Regel 13) */
+body:not(.bfa-tisch) .bfa-werkzeuge > .bf-vollbild-eigen { position: static !important; }   /* manche Spiele setzen ihn absolut ins Bild */
+.bfa-werkzeuge > .klapp-host { margin: 0 !important; }
+body.bfa-tisch .bfa-werkzeuge .bfk-knopf,
+body.bfa-tisch .bfa-werkzeuge > .bfa-werkzeug {
+  position: static !important; inset: auto !important; transform: none !important;
+  min-height: 40px; min-width: 40px; height: 40px; width: auto; padding: 0 12px; margin: 0;
+  border-radius: 10px !important; background: transparent !important; color: var(--bfa-text) !important;
+  border: 1px solid var(--bfa-linie) !important; box-shadow: none !important; backdrop-filter: none !important;
+  font: inherit; font-size: 15px; font-weight: 500; line-height: 1;
+}
+body.bfa-tisch .bfa-werkzeuge .bfk-knopf[aria-expanded="true"] { border-color: var(--bfa-akzent) !important; color: var(--bfa-akzent) !important; }
+body.bfa-tisch .bfa-werkzeuge .bfk-knopf:hover,
+body.bfa-tisch .bfa-werkzeuge > .bfa-werkzeug:hover { border-color: var(--bfa-akzent) !important; }
+
+/* ---- Bühne: Tisch randlos, Leiste darunter in Szenenfarbe ---- */
+body.bfa-tisch .bfa-buehne {
+  display: flex !important; flex-direction: column !important; flex: 1 1 auto !important; min-height: 0 !important;
+  position: relative; margin: 0 !important; padding: 0 !important; gap: 0 !important;
+  background: var(--bfa-szene); overflow: hidden; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; backdrop-filter: none !important; width: 100% !important; max-width: none !important;
+}
+body.bfa-tisch .bfa-buehne > :not(.bfa-tisch-rahmen):not(.bfa-unten) { display: none !important; }
+body.bfa-tisch .bfa-tisch-rahmen {
+  position: relative !important; flex: 1 1 auto !important; min-height: 0 !important; height: auto !important;
+  max-height: none !important; aspect-ratio: auto !important; width: 100% !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: var(--bfa-szene) !important;
+}
+.bfa-oben {
+  position: absolute; top: 8px; left: 8px; right: 8px; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+}
+.bfa-oben > * { pointer-events: auto; position: static !important; transform: none !important; margin: 0 !important; }
+.bfa-unten {
+  flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px 10px 10px; background: var(--bfa-szene);
+}
+body:not(.bfa-tisch) .bfa-oben, body:not(.bfa-tisch) .bfa-unten { display: contents; }
+.bfa-unten > * { margin: 0 !important; max-width: min(900px, 100%); width: 100%; }
+/* Kästen folgen dem Hell/Dunkel-Thema (wie Duraks Statuskasten) — die Spiel-Texte
+   darin behalten so ihre Farben. Freie Elemente (Knopfreihen) stehen direkt auf der Szene. */
+.bfa-unten > .bfa-kasten {
+  background: var(--bfa-panel) !important; border: 1px solid var(--bfa-linie) !important;
+  border-radius: 14px !important; padding: 8px 12px !important; box-shadow: 0 10px 30px rgba(0,0,0,.4) !important;
+  backdrop-filter: none !important;
+}
+.bfa-unten > .bfa-frei:not(button) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.bfa-unten > button.bfa-frei { width: auto; }
+.bfa-unten > .bfa-frei .pill { background: var(--bfa-panel); color: var(--bfa-text); border-color: var(--bfa-linie); }
+
+/* ---- Spielerkärtchen (.list > .item mit .row1/.row2) wie bei Hellhound ---- */
+body.bfa-tisch .bfa-spieler {
+  display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: center;
+  gap: 6px !important; width: 100%; max-height: none !important; overflow: visible !important;
+}
+body.bfa-tisch .bfa-spieler > .item {
+  flex: 0 1 168px; min-width: 0; margin: 0 !important; padding: 5px 9px !important; border-radius: 12px !important;
+  background: var(--bfa-panel) !important; color: var(--bfa-text) !important; border: 1px solid var(--bfa-linie) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35) !important; backdrop-filter: blur(6px); font-size: 12.5px; line-height: 1.25;
+}
+body.bfa-tisch .bfa-spieler > .item.active,
+body.bfa-tisch .bfa-spieler > .item.turn { border-color: var(--bfa-akzent) !important; box-shadow: 0 0 0 2px var(--bfa-akzent), 0 4px 14px rgba(0,0,0,.35) !important; }
+body.bfa-tisch .bfa-spieler .row1 { font-size: 13px; gap: 6px; }
+body.bfa-tisch .bfa-spieler .row1 > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.bfa-tisch .bfa-spieler .row2 { margin-top: 1px !important; font-size: 11px !important; gap: 6px; color: var(--bfa-gedaempft) !important; }
+body.bfa-tisch .bfa-spieler .muted { color: var(--bfa-gedaempft) !important; }
+
+/* ---- Handy ---- */
+@media (max-width: 650px) {
+  body.bfa-tisch .bfa-kopf { padding: 6px 10px !important; gap: 8px !important; }
+  body.bfa-tisch .bfa-kopf .subtitle { display: none !important; }
+  body.bfa-tisch .bfa-werkzeuge .bfk-text { display: none; }      /* nur Symbole */
+  body.bfa-tisch .bfa-werkzeuge .bfk-knopf, body.bfa-tisch .bfa-werkzeuge > .bfa-werkzeug { padding: 0 10px; }
+  body.bfa-tisch .bfa-spieler { gap: 4px !important; }
+  body.bfa-tisch .bfa-spieler > .item { flex-basis: 112px; padding: 4px 7px !important; font-size: 11px; }
+  body.bfa-tisch .bfa-spieler .row1 { font-size: 12px; }
+  body.bfa-tisch .bfa-spieler .row2 { font-size: 10px !important; }
+  .bfa-unten { padding: 4px 6px 6px; gap: 4px; }
+  .bfa-unten > .bfa-kasten { padding: 6px 8px !important; }
+}
+
+/* ---- Handy hochkant: kein Balken unter dem Spiel (2026-10-18) ----
+   Die Site-Knöpfe liegen am Handy unten. Statt die Zone als leeren Streifen in
+   Seitenfarbe freizuhalten, reicht die Leiste in Szenenfarbe bis zum Rand und
+   hält ihren Inhalt mit padding über den Knöpfen — die Knöpfe liegen auf dem
+   Spiel. Goldmeile legt die Leiste zusätzlich über das Brett (eigene Regeln). */
+@media (max-width: 680px) and (orientation: portrait) {
+  body.bfa-tisch .bfa-app { padding-bottom: 0 !important; }
+  body.bfa-tisch .bfa-unten { padding-bottom: calc(var(--bf-chrome-unten, 60px) + 4px) !important; }
+}
+
+/* ---- Vollbild (assets/tisch3d/vollbild.js): Kopfzeile bleibt nur mit den Werkzeugen ---- */
+body.fullscreen.bfa-tisch .bfa-kopf { padding: max(6px, env(safe-area-inset-top)) 8px 6px !important; }
+body.fullscreen.bfa-tisch .bfa-kopf > :not(.bfa-werkzeuge) { display: none !important; }
+body.fullscreen.bfa-tisch .bfa-app > .bfa-kopf { display: flex !important; }
+body.fullscreen.bfa-tisch .bfa-app > .bfa-kopf > .bfa-werkzeuge { display: flex !important; margin-left: auto; }
+body.fullscreen.bfa-tisch .bfa-werkzeuge > .klapp-host { display: block !important; }
+
+/* Zweitknöpfe der Spiele sind oft transparent mit dunkler Schrift — auf der dunklen
+   Szene unsichtbar. In freien Knopfreihen bekommen sie deshalb den Kasten-Grund. */
+.bfa-unten > .bfa-frei button.secondary, .bfa-unten > .bfa-frei button.ghost {
+  background: var(--bfa-panel) !important; color: var(--bfa-text) !important; border: 1px solid var(--bfa-linie) !important;
+}

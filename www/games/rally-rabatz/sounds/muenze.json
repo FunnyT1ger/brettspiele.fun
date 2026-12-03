@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Münze","rev":1795000000001,"sfx":{"wave":"sine","freq":1319,"freqEnd":1319,"attack":0.002,"hold":0.03,"decay":0.12,"vibDepth":0,"vibRate":8,"jump":5,"jumpAt":0.045,"noise":0,"lowpass":9000,"lowpassEnd":9000,"repeat":1,"repeatGap":0.1,"echo":0.08,"echoTime":0.07,"volume":0.32}}

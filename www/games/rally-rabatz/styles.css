@@ -1,0 +1,341 @@
+/* Rally Rabatz — spieleigene Styles.
+   game-chrome.css bringt Kopfzeile, Sprachwähler und Theme-Umschalter mit;
+   hier steht nur, was diesem Spiel gehört. */
+
+:root {
+  --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e;
+  --accent:#ff5a3c; --accent-2:#4fd1c5; --grass:#20361f;
+  --pad:rgba(255,255,255,.08); --pad-line:rgba(255,255,255,.18);
+}
+:root[data-theme="light"] {
+  --bg:#eef1f6; --panel:#ffffff; --line:rgba(0,0,0,.12); --text:#141a24; --muted:#5a6675;
+  --accent:#e0431f; --accent-2:#0f9c8f; --grass:#2c4a2a;
+  --pad:rgba(0,0,0,.05); --pad-line:rgba(0,0,0,.16);
+}
+
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-user-select:none; user-select:none; overflow-x:hidden;
+}
+.app { max-width:1100px; margin:0 auto; padding:16px; }
+.hidden { display:none !important; }
+.muted { color:var(--muted); }
+.small { font-size:12.5px; }
+
+/* ---------------- Menü / Lobby ---------------- */
+.card {
+  background:var(--panel); border:1px solid var(--line); border-radius:18px;
+  padding:20px; max-width:520px; margin:6vh auto 0;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+}
+.brand { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.logo { width:64px; height:64px; border-radius:14px; }
+.title { margin:0; font-size:clamp(22px,5vw,30px); font-weight:800; letter-spacing:.5px; }
+.card label { display:block; font-size:12.5px; color:var(--muted); margin:12px 0 5px; }
+
+.tabs { display:flex; gap:8px; margin:6px 0 4px; }
+.tab {
+  flex:1; padding:10px; border-radius:10px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); font:inherit; font-weight:600; cursor:pointer;
+}
+.tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+input {
+  width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+  background:var(--bg); color:var(--text); font:inherit;
+}
+input:focus { outline:2px solid var(--accent); border-color:var(--accent); }
+
+.stepper { display:flex; align-items:center; gap:10px; }
+.stepper output { min-width:36px; text-align:center; font-size:20px; font-weight:700; }
+
+button.primary, button.secondary {
+  font:inherit; font-weight:700; border-radius:10px; padding:12px 14px; cursor:pointer; border:1px solid var(--line);
+}
+button.primary { width:100%; margin-top:14px; background:var(--accent); color:#fff; border-color:var(--accent); }
+button.primary:hover { filter:brightness(1.06); }
+button.secondary { background:transparent; color:var(--text); }
+button.secondary:hover { border-color:var(--accent); }
+.stepper button.secondary { width:44px; padding:8px 0; font-size:20px; }
+
+.invite { margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+.row { display:flex; gap:10px; margin-top:10px; }
+.row .primary, .row .secondary { margin-top:0; }
+.row .primary { flex:1; }
+
+.lobby-h { font-size:14px; margin:18px 0 8px; }
+.lobby-list { display:flex; flex-direction:column; gap:6px; }
+.lobby-driver { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:9px; background:var(--bg); border:1px solid var(--line); font-size:14px; }
+.lobby-driver.me { border-color:var(--accent); }
+.lobby-driver.bot { color:var(--muted); }
+.lobby-driver .dot { width:10px; height:10px; border-radius:3px; background:var(--accent-2); }
+.lobby-driver em { color:var(--muted); font-style:normal; }
+
+/* ---------------- Rennansicht ---------------- */
+#gameScreen { padding-top:4px; }
+.hud { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.hud-pill {
+  background:var(--panel); border:1px solid var(--line); border-radius:999px;
+  padding:6px 14px; font-size:14px; display:flex; gap:6px; align-items:baseline;
+}
+.hud-pill strong { font-size:17px; }
+.hud-k { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+.hud-item {
+  margin-left:auto; width:52px; height:52px; border-radius:12px; display:grid; place-items:center;
+  background:var(--panel); border:2px dashed var(--line); font-size:26px; transition:transform .1s;
+}
+.hud-item.has { border-style:solid; border-color:var(--accent); box-shadow:0 0 14px rgba(255,90,60,.4); }
+
+.stage-wrap { position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--grass); }
+#gameCanvas {
+  display:block; width:100%; height:min(66vh,620px); touch-action:none;
+}
+
+#minimap {
+  position:absolute; top:10px; right:10px; width:132px; height:88px;
+  border-radius:10px; border:1px solid rgba(255,255,255,.35);
+  background:rgba(12,18,28,.55); box-shadow:0 2px 10px rgba(0,0,0,.35);
+  pointer-events:none; z-index:3;
+}
+@media (max-width:640px){ #minimap { width:96px; height:64px; top:8px; right:8px; } }
+
+.center-msg {
+  position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-weight:800; color:#fff; text-shadow:0 3px 12px rgba(0,0,0,.6);
+}
+.center-msg.big { font-size:clamp(60px,16vw,140px); }
+.center-msg.go { color:var(--accent-2); }
+.center-msg.small-msg { font-size:22px; }
+
+/* Touch-/Klick-Steuerung: nur noch die Item-Taste links unten */
+.controls {
+  position:absolute; left:0; bottom:0; display:flex; justify-content:flex-start;
+  padding:14px; pointer-events:none; z-index:4;
+}
+.pad {
+  width:64px; height:64px; border-radius:16px; border:1px solid var(--pad-line);
+  background:var(--pad); color:#fff; font-size:26px; font-weight:700; cursor:pointer;
+  pointer-events:auto; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); touch-action:none;
+}
+.pad:active { background:rgba(255,255,255,.22); }
+.pad.item { background:rgba(255,90,60,.4); width:72px; height:72px; }
+.pad.drift { background:rgba(80,170,255,.38); margin-left:10px; align-self:flex-end; font-size:30px; }
+.pad.drift.on { background:rgba(80,170,255,.75); }
+.keys-hint { text-align:center; margin:10px 0 0; }
+
+/* Schwebender Joystick: die Zone deckt das ganze Feld ab; der Stick erscheint
+   dort, wo der Daumen aufsetzt. Seitlich = lenken, hoch = Gas, runter = Bremse. */
+.joyzone { position:absolute; inset:0; z-index:3; touch-action:none; }
+.joybase {
+  position:absolute; width:132px; height:132px; margin:-66px 0 0 -66px; border-radius:50%;
+  display:none; pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.45); box-shadow:0 4px 16px rgba(0,0,0,.35);
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+}
+.joybase.active { display:block; }
+.joy-knob {
+  position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px 0 0 -29px;
+  border-radius:50%; background:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 2px 8px rgba(0,0,0,.4); will-change:transform;
+}
+
+/* ---------------- Ziel / Rangliste ---------------- */
+.overlay {
+  position:fixed; inset:0; z-index:60; display:grid; place-items:center;
+  background:rgba(6,9,14,.72); padding:18px;
+}
+.overlay-card {
+  background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px;
+  width:min(440px,94vw); box-shadow:0 24px 70px rgba(0,0,0,.5);
+}
+.overlay-card h2 { margin:0 0 12px; text-align:center; }
+.results { list-style:none; margin:0 0 6px; padding:0; display:flex; flex-direction:column; gap:6px; }
+.results li { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--line); font-size:15px; }
+.results li.me { border-color:var(--accent); font-weight:700; }
+.results .medal { font-size:20px; min-width:28px; text-align:center; }
+.overlay-card .row { margin-top:14px; }
+#finishHint { text-align:center; margin:10px 0 0; }
+
+/* ---------------- Toast ---------------- */
+.toast {
+  position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+  background:#141a24; color:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:10px 16px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:70;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------------- Responsiv ---------------- */
+@media (max-width:760px) {
+  .app { padding:10px; }
+  .card { margin-top:2vh; }
+  #gameCanvas { height:64vh; }
+  .pad { width:58px; height:58px; }
+  .pad.item { width:66px; height:66px; }
+}
+@media (min-width:900px) and (hover:hover) and (pointer:fine) {
+  /* Auf Desktop mit Maus/Tastatur die Touch-Pads dezenter zeigen */
+  .controls { opacity:.55; }
+  .controls:hover { opacity:1; }
+}
+
+/* Streckenwahl in der Lobby (eigene Strecken aus dem Arena-Editor des Studios) */
+#trackField{position:relative}
+#trackField select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit}
+#trackField select option{color:#141a24;background:#fff}
+
+/* ===== Regel „Site-Knöpfe frei“ (../../assets/SPIELFLAECHE.md) + gemeinsame Menüs ===== */
+.app { padding-top: var(--bf-chrome-oben, 70px); padding-bottom: var(--bf-chrome-unten, 50px); }
+.overlay { padding: var(--bf-chrome-oben, 70px) 16px var(--bf-chrome-unten, 50px); }
+.menu-screen { max-width: 640px; margin: 0 auto; }
+/* Lobby mit Einstellungen ist zweispaltig und breiter (assets/menu/menu.css „Lobby ohne Scrollen“). */
+@media (min-width: 900px) { .menu-screen:has(.bfm-lobby-zwei) { max-width: 1180px; } }
+.app > .track-field, .app > .char-field, .app > .tempo-field, .app > .gp-field { display: none; }   /* nur in der Lobby (dort eingehängt) */
+.track-field select { width: 100%; }
+
+/* Renntempo-Stepper (Host) */
+.tempo-stepper{display:flex;align-items:center;gap:10px;justify-content:center;background:var(--pad);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.tempo-btn{width:44px;height:44px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tempo-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.tempo-btn:disabled{opacity:.4;cursor:default}
+.tempo-value{min-width:78px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.tempo-field.guest .tempo-value{color:var(--muted)}
+
+/* ===== Regel 7 „ganzes Fenster“ + Regel 9 Desktop/Handy (../../assets/SPIELFLAECHE.md) =====
+   Im Rennen füllt die Strecke das Fenster zwischen den Knopf-Zonen (fit3D()
+   passt Kamera und Renderer jedes Bild an die Canvas-Größe an). */
+html:has(#gameScreen:not(.hidden)), body:has(#gameScreen:not(.hidden)) { height: 100%; overflow: hidden; }
+.app:has(> #gameScreen:not(.hidden)) { max-width: none; height: var(--bf-hoehe, 100dvh); display: flex; flex-direction: column; overflow: hidden; }
+#gameScreen:not(.hidden) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#gameScreen:not(.hidden) > .stage-wrap { flex: 1 1 auto; min-height: 0; }
+#gameScreen:not(.hidden) #gameCanvas { height: 100%; }
+.app:has(> #gameScreen:not(.hidden)) > .credits-slot { flex: none; }
+.app:has(> #gameScreen:not(.hidden)) > .credits-slot .gc-inline { margin-top: 4px; }
+
+/* Streckenwahl als Kacheln mit Vorschau */
+#trackField .track-select-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.track-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:320px;overflow-y:auto;padding:2px}
+.track-card{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:5px;border-radius:12px;border:2px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.track-card canvas{width:100%;height:auto;aspect-ratio:3/2;border-radius:8px;display:block}
+.track-card-name{font-weight:700;font-size:.9rem;line-height:1.2;padding:2px 3px 0}
+.track-card-sub{font-size:.75rem;opacity:.7;padding:0 3px 2px}
+.track-card:hover{border-color:rgba(255,106,61,.6)}
+.track-card[aria-pressed="true"]{border-color:#ff6a3d;box-shadow:0 0 0 2px rgba(255,106,61,.35)}
+
+/* Charakterwahl als Kacheln (ein Charakter je Spieler) */
+.char-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:300px;overflow-y:auto;padding:2px}
+.char-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:12px;border:2px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit;font:inherit;cursor:pointer}
+.char-pic{position:relative;width:100%;aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--cc,#888)}
+.char-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.18))}
+.char-emoji{font-size:1.9rem;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.char-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.char-name{font-weight:700;font-size:.82rem;line-height:1.1}
+.char-card:hover{border-color:rgba(255,106,61,.6)}
+.char-card[aria-pressed="true"]{border-color:#ff6a3d;box-shadow:0 0 0 2px rgba(255,106,61,.35)}
+.char-card.taken{opacity:.42;cursor:not-allowed}
+.char-card.taken .char-pic{filter:grayscale(.7)}
+/* Fahrer + Kart: Vorschau links, rechts je eine waagrecht rollende Kachelreihe.
+   Fahrer- und Streckenfeld spannen über alle Einstellungs-Spalten, damit die Lobby
+   ohne Scrollen passt (Strecken ebenfalls als waagrechte Reihe). */
+.bfm-feld:has(#charField), .bfm-feld:has(#trackField), .bfm-feld:has(#gpField){column-span:all;min-width:0}
+/* Grid-Vorfahren dürfen nicht auf die volle Kachelreihen-Breite wachsen */
+.bfm-einst:has(#charField), .bfm-feld:has(#charField) > *, .bfm-feld:has(#trackField) > *{min-width:0}
+#charField{min-width:0;max-width:100%;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:10px;align-items:start}
+#charField.hidden{display:none}
+.fahrer-col{grid-column:1;grid-row:1 / span 4;display:flex;flex-direction:column;gap:4px;min-height:0;align-self:stretch}
+.fahrer-vorschau{flex:1 1 0;display:block;width:100%;height:0;min-height:96px;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.16),rgba(128,128,128,.06) 70%)}
+#charField > .pick-sub, #charField > .pick-row{grid-column:2}
+.pick-sub{font-size:.72rem;line-height:1.2;font-weight:700;opacity:.75;margin:0 2px 2px;text-transform:uppercase;letter-spacing:.04em}
+.char-cards.pick-row{display:grid;grid-auto-flow:column;grid-auto-columns:62px;grid-template-columns:none;max-height:none;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.char-cards.pick-row .char-card{scroll-snap-align:start;padding:3px 3px;gap:1px}
+.char-cards.pick-row .char-name{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#trackField .track-card-name, #trackField .track-card-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trackField .track-cards{grid-auto-flow:column;grid-auto-columns:128px;grid-template-columns:none;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;min-width:0;width:100%}
+@media (max-width:520px){
+  #charField{grid-template-columns:minmax(0,1fr)}
+  .fahrer-col{grid-row:auto;margin-bottom:4px}
+  .fahrer-vorschau{flex:none;height:150px;min-height:0}
+  #charField > .pick-sub, #charField > .pick-row{grid-column:1}
+  .char-cards.pick-row{grid-auto-columns:64px}
+  #trackField .track-cards{grid-auto-columns:116px}
+}
+
+/* Farbbombe: Kleckse auf der Sicht (über dem 3D-Bild, unter HUD/Steuerung) */
+.ink-layer { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; transition: opacity .2s linear; }
+.ink-layer.hidden { display: none; }
+.ink-blob { position: absolute; border-radius: 47% 53% 41% 59% / 55% 38% 62% 45%; opacity: .92;
+  box-shadow: 0 0 0 1.2vmin rgba(0,0,0,.08) inset; translate: -50% -50%; }
+
+/* Fahrzeugwerte (Lobby, unter der 3D-Vorschau): Name + 5 Werte als Punkte; Hover auf eine Kachel zeigt deren Werte */
+.veh-stats{display:grid;grid-template-columns:1fr auto;gap:1px 6px;font-size:.68rem;line-height:1.15;padding:0 4px}
+.veh-stats .vs-head{grid-column:1 / -1;display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.veh-stats .vs-name{font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.veh-stats .vs-type{opacity:.7;font-weight:600}
+.veh-stats .vs-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.veh-stats .vs-pips{display:inline-flex;gap:2px;align-items:center}
+.veh-stats .vs-pips i{width:8px;height:6px;border-radius:2px;background:rgba(128,128,128,.3)}
+.veh-stats .vs-pips i.on{background:#ff6a3d}
+.veh-stats.peek .vs-pips i.on{background:#38bdf8}
+.veh-stats .vs-cls{grid-column:1 / -1;font-size:.72rem;opacity:.85;line-height:1.25;margin-top:2px}
+.char-card .veh-tag{position:absolute;right:2px;top:1px;font-size:.75rem;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+/* Fahrer-Einfluss auf die Fahrzeugwerte (▲/▼ hinter den Punkten) */
+.veh-stats .vs-mod{font-size:9px;line-height:1;margin-left:3px;font-weight:700}
+.veh-stats .vs-mod.up{color:#22a55a}
+.veh-stats .vs-mod.down{color:#e0453a}
+
+/* Grand Prix */
+.gp-value{min-width:120px}
+.results .gp-pts{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.gp-standings h3{margin:14px 0 8px;text-align:center;font-size:16px}
+.gp-champ{text-align:center;font-weight:800;font-size:17px;margin:12px 0 0}
+.gp-table li{padding:7px 12px;font-size:14px}
+.overlay-card{max-height:calc(var(--bf-hoehe,100dvh) - 40px);overflow-y:auto}
+.gp-cups{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gp-chip{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.gp-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}
+.gp-chip:disabled{cursor:default}
+.gp-chip:disabled:not([aria-pressed="true"]){opacity:.55}
+.gp-tracks{margin:0 0 4px}
+.track-field.gp-dim{opacity:.4;pointer-events:none}
+#gpField{display:flex;flex-direction:column;gap:6px}
+#gpField .gp-row2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#gpField .tempo-field{display:flex;align-items:center;gap:8px}
+#gpField .tempo-field.hidden{display:none}
+.gp-sub{font-size:.8rem;font-weight:700;opacity:.75}
+#gpField.hidden{display:none}
+#gpField .gp-cups{margin:0}
+#gpField .gp-chip{padding:5px 10px;font-size:13px}
+#gpField .tempo-stepper{padding:4px 8px}
+#gpField .tempo-btn{width:32px;height:32px;font-size:20px}
+#gpField .tempo-value{min-width:64px;font-size:16px}
+#gpField .gp-value{min-width:84px}
+html.bf-eingebettet #menuScreen{display:none!important}
+
+/* Bot-Stärke (Host) — neben dem Renntempo im GP-Feld */
+#gpField .bot-lv-field{display:flex;align-items:center;gap:8px}
+#gpField .bot-lv-field.hidden{display:none}
+.bot-lv-chips{display:flex;gap:4px}
+.bot-lv-chips .gp-chip{padding:5px 10px;font-size:13px}
+.bot-lv-chips .gp-chip:disabled{cursor:default;opacity:.75}
+.bot-lv-chips .gp-chip[aria-pressed="true"]:disabled{opacity:1}
+
+/* Zielankunft erst nach kurzer Pause einblenden — so sieht man die Pose des eigenen Fahrers
+   (Sieg/Jubeln/Verlieren/Schämen) mit der Kamera vor dem Kart. */
+@keyframes pkrZielEin{from{opacity:0;pointer-events:none}to{opacity:1;pointer-events:auto}}
+#finishOverlay:not(.hidden){animation:pkrZielEin .45s ease 2.6s both}
+
+/* Stadtmodus: Aufgaben-Anzeige oben mittig über dem Bild */
+.task-box{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;
+  max-width:min(560px,calc(100% - 140px));padding:8px 14px;border-radius:14px;background:rgba(14,18,26,.78);color:#fff;font-size:14px;line-height:1.3;
+  text-align:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.task-box.hidden{display:none}
+.task-box b{font-size:15px}
+.task-box.active{border:2px solid #ffd23f}
+.task-box.ok{border:2px solid #5ee08a;background:rgba(18,70,40,.85)}
+.task-box.fail{border:2px solid #ff5a5a;background:rgba(90,20,20,.85)}
+.task-box.hint{opacity:.88;font-size:13px}
+.task-box .task-time{font-variant-numeric:tabular-nums;font-weight:700}
+.task-box .task-time.warn{color:#ff8a7a}
+@media (max-width:640px){.task-box{top:78px;max-width:calc(100% - 20px);font-size:12px;padding:6px 10px}.task-box b{font-size:13px}}

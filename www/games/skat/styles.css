@@ -1,0 +1,167 @@
+/* =============================================================================
+ * SKAT — Stile. Theme-fähig (Site-Variablen), Site-Knöpfe bleiben frei
+ * (Regeln in ../../assets/SPIELFLAECHE.md): alle Ebenen z-index < 80,
+ * Abstände über --bf-chrome-*, Höhe über --bf-hoehe.
+ * ============================================================================= */
+:root { --game-accent: #3fae7a; --skat-aktiv: #ffd166; --skat-allein: #ff9f43; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: var(--text, #e8eaf0); background: var(--bg, #0b1410); overflow: hidden; }
+:root[data-theme="light"] body { color: #13241b; background: #eef5f0; }
+.hidden { display: none !important; }
+.muted { opacity: .72; }
+
+.app {
+  box-sizing: border-box;
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 14px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ── Kopfzeile (nur im Spiel, BFAnsicht macht sie schmal) ── */
+.app > .skat-top { display: none; }
+.skat-top .brand { display: flex; align-items: center; gap: 10px; }
+.skat-top .logo { font-size: 24px; }
+.skat-top h1 { font-size: 20px; margin: 0; }
+.skat-top .subtitle { font-size: 12px; opacity: .7; }
+
+/* ── Menü ── */
+.skat-menu { flex: 1; min-height: 0; overflow: auto; width: min(640px, 100%); margin: 0 auto; }
+.skat-menu[hidden] { display: none; }
+.skat-credits { flex: none; }
+/* Viele Sonderregeln: Checkboxen zweispaltig, wenn Platz ist */
+.skat-menu .bfm-einst { display: grid; grid-template-columns: 1fr; gap: 6px 14px; }
+@media (min-width: 560px) { .skat-menu .bfm-einst { grid-template-columns: 1fr 1fr; } .skat-menu .bfm-einst > .bfm-feld:not(.bfm-schalter) { grid-column: 1 / -1; } }
+/* Sonderregeln als Felder statt Kästchen: ganzes Feld klickbar (Label for=…), gewählt = eingefärbt.
+   Die Checkbox bleibt für Tastatur/Screenreader da, nur unsichtbar. */
+.skat-menu.bfm .bfm-schalter { position: relative; display: flex; align-items: stretch; gap: 0; }
+.skat-menu.bfm .bfm-schalter input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.skat-menu.bfm .bfm-schalter .bfm-label {
+  display: flex; align-items: center; flex: 1; min-height: 44px; box-sizing: border-box; margin: 0;
+  padding: 8px 12px; border-radius: 10px; cursor: pointer; user-select: none;
+  font-size: .9rem; color: inherit; border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.skat-menu.bfm .bfm-mit-info .bfm-label { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+.skat-menu.bfm .bfm-mit-info .bfm-name { font-weight: 700; }
+.skat-menu.bfm .bfm-mit-info input:checked + .bfm-label { font-weight: 400; }
+.skat-menu.bfm .bfm-mit-info .bfm-info { font-size: .76rem; }
+.skat-menu.bfm .bfm-schalter .bfm-label:hover { border-color: var(--bfm-akzent); }
+.skat-menu.bfm .bfm-schalter input:checked + .bfm-label {
+  background: color-mix(in srgb, var(--bfm-akzent) 30%, transparent); border-color: var(--bfm-akzent); font-weight: 700;
+}
+.skat-menu.bfm .bfm-schalter input:focus-visible + .bfm-label { outline: 2px solid var(--bfm-akzent); outline-offset: 2px; }
+.skat-menu.bfm .bfm-schalter input:disabled + .bfm-label { cursor: default; }
+.skat-menu.bfm .bfm-schalter input:disabled + .bfm-label:hover { border-color: var(--bfm-linie); }
+.skat-menu.bfm .bfm-schalter input:disabled:checked + .bfm-label:hover { border-color: var(--bfm-akzent); }
+
+/* ── Spielbildschirm ── */
+.skat-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.table-wrap { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; background: #0e0605; }
+.table-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.skat-fs {
+  position: absolute; top: 8px; right: 8px; z-index: 12;
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.5); color: #fff; font-size: 17px; cursor: pointer;
+}
+
+/* 2D-Stich (nur ohne 3D) */
+.skat-stich2d { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; gap: 10px; z-index: 3; pointer-events: none; }
+body.skat-3d .skat-stich2d { display: none; }
+.skat-st { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #e8f3ec; font-size: 12px; }
+
+/* ── Spielerkärtchen (ansicht.css legt sie über den Tisch) ── */
+.list { display: flex; flex-wrap: wrap; gap: 8px; }
+.skat-pl {
+  min-width: 128px; padding: 6px 10px; border-radius: 12px;
+  background: rgba(14,32,24,.7); border: 1.5px solid rgba(255,255,255,.12); color: #eaf4ee;
+}
+:root[data-theme="light"] .skat-pl { background: rgba(255,255,255,.86); color: #13241b; border-color: rgba(0,0,0,.1); }
+.skat-pl .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.skat-pl-name { font-weight: 600; font-size: 14px; }
+.skat-pl-pkt { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.skat-pl .row2 { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+.skat-pl.me { border-color: var(--game-accent); }
+.skat-pl.aktiv { border-color: var(--skat-aktiv); box-shadow: 0 0 0 1px var(--skat-aktiv) inset; }
+.skat-pl.allein .skat-pl-name::before { content: "★ "; color: var(--skat-allein); }
+.skat-pl.pause { opacity: .6; }
+.skat-tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.1); white-space: nowrap; }
+:root[data-theme="light"] .skat-tag { background: rgba(0,0,0,.07); }
+.skat-tag.allein { background: rgba(255,159,67,.3); }
+.skat-tag.reiz { background: rgba(63,174,122,.35); font-weight: 700; }
+.skat-tag.passe { opacity: .7; text-decoration: line-through; }
+.skat-tag.weg { background: rgba(255,90,82,.35); }
+
+/* ── Banner über dem Tisch ── */
+.skat-banner { text-align: center; pointer-events: none; display: grid; gap: 6px; justify-items: center; }
+.skat-status { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #f1f6f2; }
+.skat-bock { color: #ffcf5c; }
+.skat-kontra { color: #ff7b72; }
+.skat-ouvert { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; justify-content: center; padding: 5px 8px; border-radius: 10px; background: rgba(0,0,0,.5); color: #f1f6f2; font-size: 12px; max-width: 100%; }
+.skat-ouvert > span:first-child { margin-right: 6px; }
+.skat-ergebnis { pointer-events: auto; padding: 10px 16px; border-radius: 14px; background: rgba(8,20,14,.88); color: #f1f6f2; font-size: 14px; display: grid; gap: 4px; max-width: min(560px, 96%); box-shadow: 0 8px 26px rgba(0,0,0,.45); }
+.skat-delta { font-weight: 800; font-size: 16px; }
+.skat-delta.plus, .skat-liste .plus { color: #6fdc9b; }
+.skat-delta.minus, .skat-liste .minus { color: #ff7b72; }
+
+/* Mini-Karten (Ouvert, letzter Stich, 2D) */
+.skat-mini { display: inline-grid; place-items: center; min-width: 30px; height: 40px; padding: 0 3px; border-radius: 5px; background: #fbf7ee; border: 1px solid rgba(0,0,0,.25); font: 700 14px Georgia, serif; }
+.skat-mini.zu { background: linear-gradient(135deg, #1d4fa0, #123a7a); color: #e9eef9; }
+.f-c { color: #1c2430; } .f-s { color: #1c5a3a; } .f-h { color: #c33338; } .f-d { color: #d9822b; }
+.skat-mini.f-c { color: #1c2430; } .skat-mini.f-s { color: #1c5a3a; } .skat-mini.f-h { color: #c33338; } .skat-mini.f-d { color: #d9822b; }
+
+/* ── Aktionsleiste ── */
+.skat-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 2px 4px; }
+.skat-hint { flex-basis: 100%; text-align: center; font-size: 13px; opacity: .9; }
+.skat-reihe { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; flex-basis: 100%; }
+.skat-btn {
+  min-height: 40px; padding: 8px 14px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.2); background: rgba(20,40,30,.85); color: #eef6f1;
+}
+:root[data-theme="light"] .skat-btn { color: #13241b; background: #fff; border-color: rgba(0,0,0,.14); }
+.skat-btn:hover:not(:disabled) { border-color: var(--game-accent); }
+.skat-btn:disabled { opacity: .4; cursor: default; }
+.skat-btn.prim { background: var(--game-accent); border-color: var(--game-accent); color: #fff; }
+.skat-btn.kontra { background: #c2453d; border-color: #c2453d; color: #fff; }
+.skat-btn.wahl { min-width: 74px; }
+.skat-btn.wahl.an { border-color: var(--skat-aktiv); box-shadow: 0 0 0 2px var(--skat-aktiv) inset; }
+.skat-btn .f-c, .skat-btn .f-s { color: inherit; }
+.skat-sel { min-height: 40px; padding: 6px 10px; border-radius: 10px; font: inherit; font-weight: 700; background: rgba(20,40,30,.85); color: #eef6f1; border: 1px solid rgba(255,255,255,.2); }
+:root[data-theme="light"] .skat-sel { background: #fff; color: #13241b; }
+.skat-check { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border-radius: 10px; background: rgba(255,255,255,.07); font-size: 14px; opacity: 1; cursor: pointer; }
+.skat-check.aus { opacity: .55; }
+.skat-check input { width: 18px; height: 18px; }
+.skat-warn { color: #ff9f43; font-weight: 700; }
+
+/* ── Eigene Hand: Kartengesicht (BFKartenHand) ── */
+.bf-hk.sk { font-family: Georgia, serif; }
+.bf-hk.sk .sk-eck { position: absolute; top: 4%; left: 8%; font-weight: 700; font-size: calc(var(--cw) * .25); line-height: 1; text-align: center; }
+.bf-hk.sk .sk-mitte { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--cw) * .5); padding-top: 14%; font-weight: 700; }
+.bf-hk.sk.f-c { color: #1c2430; } .bf-hk.sk.f-s { color: #1c5a3a; } .bf-hk.sk.f-h { color: #c33338; } .bf-hk.sk.f-d { color: #d9822b; }
+.bf-hk.sk.aus-skat { background: #eef4ff; }
+
+/* ── Ausklapp-Inhalte ── */
+.skat-liste { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.skat-liste th, .skat-liste td { padding: 4px 6px; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; vertical-align: top; }
+.skat-liste th:nth-child(2), .skat-liste td:nth-child(2) { text-align: left; }
+.skat-liste tr.summe td { border-top: 2px solid rgba(127,127,127,.5); }
+.skat-ls { display: flex; gap: 10px; }
+.skat-vl { padding: 3px 0; border-bottom: 1px solid rgba(127,127,127,.15); font-size: 13px; }
+
+/* ── Vollbild ── */
+body.fullscreen .app { padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+body.fullscreen .skat-credits { display: none !important; }
+
+@media (max-width: 680px) {
+  .skat-pl { min-width: 0; padding: 4px 8px; }
+  .skat-pl-name, .skat-pl-pkt { font-size: 12px; }
+  .skat-tag { font-size: 10px; }
+  .skat-btn { padding: 7px 11px; font-size: 14px; }
+  .skat-btn.wahl { min-width: 0; }
+  .skat-ergebnis { font-size: 13px; }
+}
+:root[data-theme="light"] .skat-btn.prim { background: var(--game-accent); border-color: var(--game-accent); color: #fff; }
+:root[data-theme="light"] .skat-btn.kontra { background: #c2453d; border-color: #c2453d; color: #fff; }
+/* Leiste unter dem Tisch ist immer dunkel (Szenenfarbe) → helle Schrift auch im hellen Thema */
+body.bfa-tisch .bfa-unten .skat-hint, body.bfa-tisch .bfa-unten .skat-check { color: #ece4d6; }
+body.bfa-tisch .bfa-unten .skat-hint b { color: #ffd166; }

@@ -1,0 +1,216 @@
+{
+  "title": {
+    "de": "Rally Rabatz",
+    "en": "Rally Ruckus",
+    "fr": "Rallye Raffut",
+    "es": "Rally Revuelo",
+    "it": "Rally Baraonda",
+    "ru": "Ралли-Раскардаш",
+    "zh": "拉力大乱斗",
+    "ja": "ドタバタラリー"
+  },
+  "subtitle": {
+    "de": "Arcade-Kartrennen in Echtzeit",
+    "en": "Real-time arcade kart racing",
+    "fr": "Course de karts arcade en temps réel",
+    "es": "Carreras de karts arcade en tiempo real",
+    "it": "Corse di kart arcade in tempo reale",
+    "ru": "Аркадные гонки на картах в реальном времени",
+    "zh": "实时街机卡丁车竞速",
+    "ja": "リアルタイム・アーケードカートレース"
+  },
+  "description": {
+    "de": "Fahre in Echtzeit gegen Freunde: Gib Gas, drifte durch Kurven, schnapp dir Item-Boxen und setze Turbo, Schild, Ölfleck oder Blitz ein. Drei Runden, Raumcode, Host-Weitergabe – oder allein gegen Bots.",
+    "en": "Race friends in real time: hit the gas, drift the corners, grab item boxes and fire off boost, shield, oil slick or lightning. Three laps, room code, host handover – or solo against bots.",
+    "fr": "Affrontez vos amis en temps réel : accélérez, dérapez dans les virages, attrapez des caisses à objets et lâchez boost, bouclier, flaque d'huile ou éclair. Trois tours, code de salle, passage d'hôte – ou en solo contre des bots.",
+    "es": "Compite contra tus amigos en tiempo real: acelera, derrapa en las curvas, coge cajas de objetos y lanza turbo, escudo, mancha de aceite o rayo. Tres vueltas, código de sala, traspaso de anfitrión – o en solitario contra bots.",
+    "it": "Sfida gli amici in tempo reale: accelera, derapa nelle curve, prendi le casse oggetti e scatena turbo, scudo, chiazza d'olio o fulmine. Tre giri, codice stanza, passaggio host – o da solo contro i bot.",
+    "ru": "Гоняйтесь с друзьями в реальном времени: жмите газ, входите в занос, собирайте ящики с предметами и применяйте ускорение, щит, масляное пятно или молнию. Три круга, код комнаты, передача хоста — или соло против ботов.",
+    "zh": "与好友实时竞速：踩下油门、过弯漂移、抢夺道具箱，释放加速、护盾、油渍或闪电。三圈赛程、房间码、房主接管——也可单人对抗机器人。",
+    "ja": "友達とリアルタイムで競走：アクセル全開、コーナーをドリフト、アイテムボックスを奪ってブースト・シールド・オイル・カミナリを発動。3周・ルームコード・ホスト引き継ぎ対応、ボット相手のソロも可能。"
+  },
+  "players": {
+    "de": "1–6 Spieler",
+    "en": "1–6 players",
+    "fr": "1–6 joueurs",
+    "es": "1–6 jugadores",
+    "it": "1–6 giocatori",
+    "ru": "1–6 игроков",
+    "zh": "1–6 名玩家",
+    "ja": "1〜6人"
+  },
+  "minutes": "5–15 min",
+  "category": {
+    "de": "Action",
+    "en": "Action",
+    "fr": "Action",
+    "es": "Acción",
+    "it": "Azione",
+    "ru": "Экшен",
+    "zh": "动作",
+    "ja": "アクション"
+  },
+  "tags": [
+    {
+      "de": "Rennen",
+      "en": "Racing",
+      "fr": "Course",
+      "es": "Carreras",
+      "it": "Corse",
+      "ru": "Гонки",
+      "zh": "竞速",
+      "ja": "レース"
+    },
+    {
+      "de": "Echtzeit",
+      "en": "Realtime",
+      "fr": "Temps réel",
+      "es": "Tiempo real",
+      "it": "Tempo reale",
+      "ru": "Реальное время",
+      "zh": "实时",
+      "ja": "リアルタイム"
+    },
+    {
+      "de": "Raumcode",
+      "en": "Room code",
+      "fr": "Code de salle",
+      "es": "Código de sala",
+      "it": "Codice stanza",
+      "ru": "Код комнаты",
+      "zh": "房间码",
+      "ja": "ルームコード"
+    },
+    {
+      "de": "Bots",
+      "en": "Bots",
+      "fr": "Bots",
+      "es": "Bots",
+      "it": "Bot",
+      "ru": "Боты",
+      "zh": "机器人",
+      "ja": "ボット"
+    }
+  ],
+  "image": "games/rally-rabatz/button.svg",
+  "images": {
+    "de": "games/rally-rabatz/button.svg",
+    "en": "games/rally-rabatz/button-en.svg",
+    "fr": "games/rally-rabatz/button-fr.svg",
+    "es": "games/rally-rabatz/button-es.svg",
+    "it": "games/rally-rabatz/button-it.svg",
+    "ru": "games/rally-rabatz/button-ru.svg",
+    "zh": "games/rally-rabatz/button-zh.svg",
+    "ja": "games/rally-rabatz/button-ja.svg"
+  },
+  "accent": "#ff5a3c",
+  "theme": "rally-rabatz",
+  "order": 40,
+  "comingSoon": false,
+  "models": [
+    "leon-abenteurer",
+    "rook-wolf",
+    "vega-pilotin",
+    "lyra-magierin",
+    "krag-kroko",
+    "finn-fuchs",
+    "zed-roboter",
+    "nova-heldin",
+    "seraphine-elfe",
+    "brom-zwerg",
+    "bruno-baer",
+    "bao-panda",
+    "falko-adler",
+    "lina-mechi",
+    "grimm-eber",
+    "raketen-flitzer",
+    "doppelturbo",
+    "goldkaefer",
+    "amethyst-renner",
+    "tarn-quad",
+    "mandarine",
+    "polarpfeil",
+    "sonnen-flitzer",
+    "smaragd-pfeil",
+    "kupfer-quad",
+    "blaubeere",
+    "feuer-quad",
+    "himmelsstuermer",
+    "wespe",
+    "lila-hornisse",
+    "bauern-quad",
+    "bergwacht-quad",
+    "bonbon-quad",
+    "eis-quad",
+    "feuerwehr-quad",
+    "glut-quad",
+    "gold-quad",
+    "mond-quad",
+    "neon-quad",
+    "ozean-quad",
+    "polizei-quad",
+    "ranger-quad",
+    "renn-quad",
+    "sumpf-quad",
+    "wuesten-quad",
+    "streetfighter",
+    "minz-roller",
+    "kirsch-chopper",
+    "wildleder-cruiser",
+    "tarn-enduro",
+    "flammen-chopper",
+    "safari-enduro",
+    "werkstatt-bike",
+    "reise-tourer",
+    "goldkapsel",
+    "blauer-sturmvogel",
+    "tuerkis-scrambler",
+    "robo-trike",
+    "feuer-monstertruck",
+    "polizei-monstertruck",
+    "feuerwehr-monstertruck",
+    "eis-monstertruck",
+    "tarn-monstertruck",
+    "bonbon-monstertruck",
+    "neon-monstertruck",
+    "dino-monstertruck"
+  ],
+  "license": {
+    "inherit": true,
+    "holder": "FunnyT1ger",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": [
+      {
+        "name": "three.js",
+        "license": "MIT",
+        "url": "https://threejs.org/",
+        "note": "3D-Bibliothek + GLTFLoader, selbst gehostet unter /assets/vendor/three/"
+      }
+    ]
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ]
+  ],
+  "kurzmodus": {
+    "name": "Rally-Sprint",
+    "ico": "🏎️",
+    "kurz": "Rally Rabatz kurz: 2 Runden · ~1–2 Min",
+    "beschreibung": "Ein schnelles Kartrennen über 2 Runden auf einer kurzen Strecke – Items einsammeln, driften, als Erster ins Ziel. Punkte nach Platz (15, 12, 10, 8 …).",
+    "bot": [
+      2,
+      15
+    ],
+    "dauer": "~2 Min"
+  }
+}

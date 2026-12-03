@@ -1,0 +1,53 @@
+/* brettspiele.fun — Ausklapp-Leiste (assets/menu/klapp.js, Regel 11).
+   Farben über --bfk-*; ein Spiel setzt bei Bedarf nur --bfk-akzent.
+   Alle Ebenen unter z-index 80 (Regel 2). */
+:root {
+  --bfk-akzent: #ff8a4c;
+  --bfk-grund: #171a22;
+  --bfk-flaeche: rgba(255,255,255,.07);
+  --bfk-linie: rgba(255,255,255,.16);
+  --bfk-text: #f5f1e9;
+}
+html[data-theme="light"] {
+  --bfk-grund: #fbf8f2;
+  --bfk-flaeche: rgba(21,20,15,.05);
+  --bfk-linie: rgba(21,20,15,.16);
+  --bfk-text: #15140f;
+}
+.bfk-leiste { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bfk-leiste[hidden], .bfk-knopf[hidden], .bfk-fenster[hidden] { display: none !important; }
+.bfk-knopf {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; min-width: 40px;
+  flex: none; width: auto; height: auto; text-transform: none; letter-spacing: normal;   /* Spiel-Stile für button nicht übernehmen */
+  padding: 6px 12px; margin: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; line-height: 1.1; color: var(--bfk-text);
+  background: var(--bfk-flaeche); border: 1px solid var(--bfk-linie); box-shadow: none; transform: none;
+  white-space: nowrap;
+}
+.bfk-knopf:hover { border-color: var(--bfk-akzent); transform: none; filter: none; }
+.bfk-knopf[aria-expanded="true"] { background: var(--bfk-akzent); border-color: transparent; color: #14110d; }
+.bfk-sym { font-size: 16px; line-height: 1; }
+@media (max-width: 420px) { .bfk-knopf { padding: 6px 10px; font-size: 13px; } }
+
+.bfk-fenster {
+  position: fixed; z-index: 70; display: flex; flex-direction: column;
+  box-sizing: border-box; border-radius: 16px; overflow: hidden;
+  background: var(--bfk-grund); color: var(--bfk-text); border: 1px solid var(--bfk-linie);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+.bfk-kopf { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--bfk-linie); }
+.bfk-titel { font-size: 15px; }
+.bfk-zu { flex: none; width: 40px; height: 40px; min-width: 0; padding: 0; margin: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--bfk-linie); box-shadow: none; }
+/* Nur das aufgeklappte Fenster darf in sich scrollen. Der Inhalt bringt seine
+   eigenen Karten-/Panel-Stile mit — Rahmen und Schatten fallen hier weg. */
+.bfk-rumpf { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px; }
+.bfk-rumpf > * { margin: 0 !important; max-height: none !important; height: auto !important; width: auto !important;
+  border: 0 !important; box-shadow: none !important; background: transparent !important; backdrop-filter: none !important;
+  position: static !important; transform: none !important; overflow: visible !important; }
+.bfk-rumpf > [hidden] { display: block !important; }
+/* Inhalt bringt dieselbe Überschrift mit → Kopf nur mit ✕, über dem Inhalt schwebend */
+.bfk-fenster.bfk-doppelt .bfk-titel { visibility: hidden; }
+.bfk-fenster.bfk-doppelt .bfk-kopf { position: absolute; top: 0; right: 0; border: 0; padding: 8px; z-index: 1; }
+.bfk-fenster.bfk-doppelt .bfk-rumpf { padding-right: 56px; }

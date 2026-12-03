@@ -1,0 +1,22 @@
+{
+  "_comment": "Site-Standardlizenz für brettspiele.fun (siehe README.md im Quellcode-Repository). Ein Spiel erbt diese Werte, wenn seine game.json \"license\": { \"inherit\": true, ... } setzt oder gar keinen license-Block hat. Einzelne Felder (holder, year) kann es überschreiben; thirdParty wird mit den spieleigenen Einträgen zusammengeführt (Dedupe nach name). Mit \"inherit\": false gilt ausschließlich der Block des Spiels. Aufgelöst wird in tools/generate_catalog.py (Katalog) und assets/game-credits.js (Footer) — beide lesen diese Datei.",
+  "code": "AGPL-3.0-or-later",
+  "content": "CC-BY-SA-4.0",
+  "holder": "brettspiele.fun",
+  "year": "2026",
+  "url": "https://brettspiele.fun/",
+  "thirdParty": [
+    {
+      "name": "Geist",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Geist",
+      "note": "Schriftart, selbst gehostet unter assets/fonts/"
+    },
+    {
+      "name": "Instrument Serif",
+      "license": "OFL-1.1",
+      "url": "https://fonts.google.com/specimen/Instrument+Serif",
+      "note": "Schriftart, selbst gehostet unter assets/fonts/"
+    }
+  ]
+}

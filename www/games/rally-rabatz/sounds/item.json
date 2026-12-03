@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Item geschnappt","rev":1792000000011,"sfx":{"wave":"triangle","freq":784,"freqEnd":784,"attack":0.004,"hold":0.05,"decay":0.14,"vibDepth":0,"vibRate":8,"jump":7,"jumpAt":0.07,"noise":0,"lowpass":6000,"lowpassEnd":9000,"repeat":1,"repeatGap":0.12,"echo":0.14,"echoTime":0.1,"volume":0.5}}

@@ -1,0 +1,287 @@
+/* brettspiele.fun — gemeinsame Menüs (assets/menu/menu.js). Drei Rahmen:
+   .bfm-karte (Panel), .bfm-dialog (über dem Spielfeld), .bfm-szene (Vollbild).
+   Farben über --bfm-*; das Spiel setzt nur --bfm-akzent (oder opt.akzent).
+   Regel „Site-Knöpfe frei“ (assets/SPIELFLAECHE.md): Abstände aus
+   --bf-chrome-oben/-unten, alle Ebenen unter z-index 80. */
+.bfm {
+  --bfm-akzent: #ff8a4c;
+  --bfm-grund: #11131a;
+  --bfm-flaeche: rgba(255,255,255,.05);
+  --bfm-linie: rgba(255,255,255,.14);
+  --bfm-text: #f5f1e9;
+  --bfm-leise: #a9adbc;
+  --bfm-auf-akzent: #14110d;
+  color: var(--bfm-text);
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+html[data-theme="light"] .bfm {
+  --bfm-grund: #f6f2ea;
+  --bfm-flaeche: rgba(21,20,15,.04);
+  --bfm-linie: rgba(21,20,15,.16);
+  --bfm-text: #15140f;
+  --bfm-leise: #5f5a50;
+}
+.bfm[hidden] { display: none !important; }
+.bfm *, .bfm *::before, .bfm *::after { box-sizing: border-box; }
+
+/* ----- Rahmen ----- */
+.bfm-karte .bfm-box { display: grid; gap: 14px; }
+.bfm-dialog {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center; overflow: auto;
+  padding: var(--bf-chrome-oben, 70px) 16px var(--bf-chrome-unten, 50px);
+  background: rgba(8,8,12,.62); backdrop-filter: blur(6px);
+}
+.bfm-dialog .bfm-box {
+  width: min(560px, 100%); display: grid; gap: 14px;
+  padding: 20px; border-radius: 20px; background: var(--bfm-grund);
+  box-shadow: 0 30px 90px rgba(0,0,0,.35);
+}
+.bfm-dialog .bfm-box > .bfm-karte { box-shadow: none; }
+/* Liegt ein Dialog/eine Szene über dem Spiel, scrollt die Seite dahinter nicht mit. */
+html:has(.bfm-dialog:not([hidden]), .bfm-szene:not([hidden])) { overflow: hidden; }
+.bfm-szene {
+  position: fixed; inset: 0; z-index: 50; overflow: auto;
+  display: grid; place-items: center;
+  padding: var(--bf-chrome-oben, 70px) 16px var(--bf-chrome-unten, 50px);
+  background: radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--bfm-akzent) 22%, var(--bfm-grund)), var(--bfm-grund) 70%);
+}
+.bfm-szene .bfm-box { width: min(520px, 100%); display: grid; gap: 18px; text-align: center; }
+.bfm-szene .bfm-titel { font-size: clamp(38px, 7vw, 72px); }
+.bfm-szene .bfm-kopf { flex-direction: column; }
+.bfm-szene .bfm-knopf { padding: 16px 18px; font-size: 1.05rem; }
+
+/* ----- Inhalt ----- */
+.bfm-kopf { display: flex; align-items: center; gap: 14px; }
+.bfm-logo { width: 56px; height: 56px; border-radius: 12px; }
+.bfm-titel { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 2.1rem; line-height: 1.05; }
+.bfm-unter { margin: 4px 0 0; color: var(--bfm-leise); }
+.bfm-h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.bfm-karte .bfm-karte, .bfm-dialog .bfm-karte, .bfm-szene .bfm-karte {
+  display: grid; gap: 10px; text-align: left;
+  padding: 18px; border-radius: 16px;
+  background: color-mix(in srgb, var(--bfm-akzent) 6%, var(--bfm-grund));
+  border: 1px solid color-mix(in srgb, var(--bfm-akzent) 26%, var(--bfm-linie));
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+}
+.bfm-label { font-size: .82rem; font-weight: 600; color: var(--bfm-leise); margin-top: 4px; }
+.bfm-input {
+  width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit; color: inherit;
+  border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm-input:focus-visible, .bfm button:focus-visible { outline: 2px solid var(--bfm-akzent); outline-offset: 2px; }
+.bfm-code { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+.bfm-knoepfe { display: grid; gap: 8px; margin-top: 6px; }
+.bfm-knopf {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 12px 14px; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 600; color: inherit;
+  border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm-knopf:hover { border-color: var(--bfm-akzent); }
+.bfm-knopf.primaer { background: var(--bfm-akzent); color: var(--bfm-auf-akzent); border-color: transparent; }
+.bfm-knopf.zurueck { justify-content: center; background: transparent; font-weight: 500; }
+.bfm-knopf small { display: block; font-weight: 400; opacity: .75; }
+.bfm-icon { font-size: 1.3em; }
+.bfm-klein {
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; color: inherit;
+  border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm button:disabled { opacity: .45; cursor: default; }
+.bfm-lobbykopf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.bfm-pill { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bfm-akzent) 18%, transparent); }
+.bfm-spieler { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bfm-spieler li {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px;
+  background: var(--bfm-flaeche);
+}
+.bfm-spieler li.ich { outline: 2px solid var(--bfm-akzent); }
+.bfm-sp-name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bfm-tag { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--bfm-flaeche); color: var(--bfm-leise); }
+.bfm-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.bfm-pick button {
+  width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 1.3rem; line-height: 1;
+  border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm-pick button[aria-checked="true"] { outline: 2px solid var(--bfm-akzent); background: color-mix(in srgb, var(--bfm-akzent) 22%, transparent); }
+.bfm-einst { display: grid; gap: 8px; }
+.bfm-feld { display: grid; gap: 4px; }
+.bfm-bots, .bfm-schalter { display: flex; align-items: center; gap: 10px; }
+.bfm-bots .bfm-label { margin: 0; flex: 1; }
+.bfm-hinweis { margin: 0; color: var(--bfm-leise); text-align: center; }
+.bfm-rang { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.bfm-rang li { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: var(--bfm-flaeche); }
+.bfm-rang li.sieger { background: color-mix(in srgb, var(--bfm-akzent) 24%, transparent); font-weight: 700; }
+
+/* Regeln: ein .bfm-fenster mit Klasse bfm-regeln (siehe unten) */
+.bfm-zu { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: inherit; font-size: 1.6rem; cursor: pointer; }
+
+/* Toast */
+.bfm-toast {
+  position: fixed; left: 50%; bottom: calc(var(--bf-chrome-unten, 50px) + 8px); z-index: 75;
+  transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: .2s;
+  background: #111319; color: #fff; padding: 10px 16px; border-radius: 10px;
+}
+.bfm-toast.zeigen { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Offene Räume (Beitreten) */
+.bfm-raeume { display: grid; gap: 6px; max-height: 240px; overflow: auto; }
+.bfm-raum {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left;
+  padding: 9px 12px; border-radius: 10px; cursor: pointer; font: inherit; color: inherit;
+  border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm-raum:hover { border-color: var(--bfm-akzent); }
+.bfm-raum strong { letter-spacing: .08em; }
+/* Figuren als Bild + vergebene */
+.bfm-pick-bild button { width: 58px; height: 64px; padding: 2px; }
+.bfm-pick-bild img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bfm-pick button.vergeben { opacity: .45; }
+.bfm-pick button.vergeben::after { content: "•"; position: absolute; }
+.bfm-pick button { position: relative; }
+.bfm-sp-zusatz { font-weight: 400; color: var(--bfm-leise); }
+
+/* Gegen Spiel-Stile absichern: viele Spiele stylen label/input/button global.
+   Die Menü-Bibliothek soll überall gleich aussehen. */
+.bfm .bfm-label, .bfm label.bfm-label {
+  display: block; text-transform: none; letter-spacing: normal; margin: 4px 0 0;
+  font-size: .82rem; font-weight: 600; color: var(--bfm-leise); line-height: 1.3;
+}
+.bfm .bfm-schalter .bfm-label { display: inline; margin: 0; }
+/* Schalter mit Erklärung (Feld-Option info) */
+.bfm .bfm-mit-info { align-items: flex-start; }
+.bfm .bfm-mit-info input { margin-top: 3px; }
+.bfm .bfm-mit-info .bfm-label { display: grid; gap: 2px; }
+.bfm .bfm-mit-info .bfm-name { color: var(--bfm-text, inherit); }
+.bfm .bfm-info { display: block; font-size: .78rem; font-weight: 400; line-height: 1.3; color: var(--bfm-leise); opacity: .9; }
+.bfm .bfm-input { box-shadow: none; margin: 0; min-height: 0; height: auto; line-height: 1.3; font-size: 1rem; }
+.bfm select.bfm-input { appearance: auto; }
+.bfm button { box-shadow: none; text-transform: none; letter-spacing: normal; min-height: 0; height: auto; line-height: 1.25; margin: 0; width: auto; }
+.bfm .bfm-knopf { width: 100%; }
+.bfm .bfm-pick button { width: 40px; height: 40px; padding: 0; }
+.bfm .bfm-pick-bild button { width: 58px; height: 64px; padding: 2px; }
+.bfm h1, .bfm h2, .bfm p { text-transform: none; letter-spacing: normal; }
+/* Beschriftungen in eigenen Bausteinen der Spiele wie die der Bibliothek */
+.bfm [data-bfm-eigen] > * > label:not(:has(input)), .bfm [data-bfm-eigen] label:not(:has(input)) {
+  display: block; text-transform: none; letter-spacing: normal; margin: 6px 0 2px;
+  font-size: .82rem; font-weight: 600; color: var(--bfm-leise);
+}
+.bfm [data-bfm-eigen] select, .bfm [data-bfm-eigen] input:not([type="checkbox"]):not([type="radio"]) {
+  border-radius: 10px; border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche); color: inherit; padding: 8px 10px; font: inherit;
+}
+
+/* Dialog/Szene/Regeln: nicht der ganze Hintergrund scrollt, sondern die Karte —
+   so läuft Inhalt nie hinter die Site-Knöpfe (Regel „Site-Knöpfe frei“). */
+.bfm-dialog, .bfm-szene { overflow: hidden; }
+.bfm-dialog .bfm-box, .bfm-szene .bfm-box { max-height: 100%; overflow: auto; overscroll-behavior: contain; }
+
+/* Spiele mit fester Farbwelt: thema "dunkel"/"hell" schlägt den Seitenmodus. */
+html[data-theme] .bfm.bfm-dunkel, .bfm.bfm-dunkel {
+  --bfm-grund: #11131a; --bfm-flaeche: rgba(255,255,255,.05); --bfm-linie: rgba(255,255,255,.14);
+  --bfm-text: #f5f1e9; --bfm-leise: #a9adbc;
+}
+html[data-theme] .bfm.bfm-hell, .bfm.bfm-hell {
+  --bfm-grund: #f6f2ea; --bfm-flaeche: rgba(21,20,15,.04); --bfm-linie: rgba(21,20,15,.16);
+  --bfm-text: #15140f; --bfm-leise: #5f5a50;
+}
+
+/* ----- Spielerliste: Namensfelder, × entfernt, „Mensch/Bot hinzufügen“, „Bereit“ ----- */
+.bfm .bfm-spieler .bfm-sp-input { flex: 1 1 0; min-width: 0; width: 0; padding: 5px 9px; font-weight: 600; background: var(--bfm-grund); }
+.bfm-sp-fig { width: 1.5em; text-align: center; flex: none; }
+.bfm .bfm-spieler .bfm-sp-weg { flex: none; width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; margin: 0; border-radius: 50%; display: inline-grid; place-items: center; line-height: 1; font-size: 1.1rem; }
+.bfm-dazu { display: flex; flex-wrap: wrap; gap: 8px; }
+.bfm-dazu-knopf { display: inline-flex; align-items: center; gap: 6px; }
+.bfm-tag.bfm-bereit { background: color-mix(in srgb, #2fae5a 22%, transparent); color: inherit; }
+.bfm-tag.bfm-nicht-bereit { opacity: .85; }
+.bfm-tag { white-space: nowrap; flex: none; }
+/* Schmal (Handy): Schilder nur als Symbol, Namen bekommen den Platz — nie seitlich schieben. */
+@media (max-width: 480px) {
+  .bfm-spieler .bfm-tag-text, .bfm-spieler .bfm-tag-bot { display: none; }
+  .bfm-spieler li { padding: 6px 8px; gap: 6px; }
+  .bfm-karte .bfm-karte, .bfm-dialog .bfm-karte, .bfm-szene .bfm-karte { padding: 14px 12px; }
+}
+.bfm-knopf.bfm-ist-bereit { border-color: #2fae5a; background: color-mix(in srgb, #2fae5a 18%, var(--bfm-flaeche)); }
+.bfm .bfm-hinweis.bfm-links { text-align: left; font-size: .85rem; }
+
+/* ----- Fenster über dem Spiel (BFMenu.dialog/frage/spielmenue/regeln) -----
+   z-index 70: über Spiel und Menü, unter den Site-Knöpfen (Regel „Site-Knöpfe frei“). */
+.bfm-fenster {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden;
+  padding: var(--bf-chrome-oben, 70px) 16px var(--bf-chrome-unten, 50px);
+  background: rgba(8,8,12,.62); backdrop-filter: blur(4px);
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.bfm-fenster > .bfm-karte {
+  position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; overscroll-behavior: contain;
+  display: grid; gap: 12px; padding: 22px; border-radius: 18px; text-align: left;
+  background: var(--bfm-grund); color: var(--bfm-text);
+  border: 1px solid color-mix(in srgb, var(--bfm-akzent) 26%, var(--bfm-linie));
+  box-shadow: 0 30px 90px rgba(0,0,0,.4);
+}
+.bfm-fenster > .bfm-karte.bfm-breit { width: min(680px, 100%); }
+.bfm-fenster .bfm-h2 { padding-right: 28px; }
+.bfm-fenstertext { margin: 0; line-height: 1.45; }
+.bfm-fenster .bfm-knoepfe.bfm-reihe { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.bfm-fenster .bfm-knoepfe.bfm-reihe .bfm-knopf { width: auto; flex: 0 1 auto; justify-content: center; }
+.bfm-knopf.gefahr { background: #d24b3e; color: #fff; border-color: transparent; }
+html:has(.bfm-fenster) { overflow: hidden; }
+
+/* ----- Lobby ohne Scrollen -----
+   Figur/Stuhl sind eingeklappt (nur die aktuelle Wahl, Tippen klappt auf). Ab 900px Breite:
+   links der Tisch, rechts die Einstellungen (in Unterspalten), unten die Knöpfe nebeneinander —
+   die Lobby wird dafür breiter als die übrigen Menüs, auch wenn das Spiel sein Menü schmal hält. */
+.bfm-l-tisch, .bfm-l-einst, .bfm-l-fuss { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.bfm-wahlen { display: flex; flex-wrap: wrap; gap: 8px; }
+.bfm-wahl { flex: 1 1 130px; min-width: 0; }
+.bfm-wahl[open] { flex-basis: 100%; }
+.bfm-wahl-kopf {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--bfm-linie); background: var(--bfm-flaeche);
+}
+.bfm-wahl-kopf::-webkit-details-marker { display: none; }
+.bfm-wahl-kopf:hover { border-color: var(--bfm-akzent); }
+.bfm-wahl-kopf:focus-visible { outline: 2px solid var(--bfm-akzent); outline-offset: 2px; }
+.bfm .bfm-wahl-kopf .bfm-label { margin: 0; flex: 1; }
+.bfm-wahl-jetzt { font-size: 1.4rem; line-height: 1; width: 32px; height: 32px; display: grid; place-items: center; }
+.bfm-wahl-jetzt img { width: 100%; height: 100%; object-fit: contain; }
+.bfm-wahl-pfeil { color: var(--bfm-leise); transition: transform .15s; }
+.bfm-wahl[open] .bfm-wahl-pfeil { transform: rotate(180deg); }
+.bfm-wahl .bfm-pick { margin-top: 8px; }
+@media (min-width: 900px) {
+  /* Specificity über den Menübreiten der Spiele (.skat-menu, .lu-menu …). */
+  .bfm-karte.bfm[data-ansicht="lobby"]:has(.bfm-lobby-zwei) { width: min(1180px, 100%); max-width: none; }
+  .bfm-dialog[data-ansicht="lobby"]:has(.bfm-lobby-zwei) .bfm-box,
+  .bfm-szene[data-ansicht="lobby"]:has(.bfm-lobby-zwei) .bfm-box { width: min(1180px, 100%); }
+  .bfm .bfm-karte.bfm-lobby-zwei { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr); gap: 12px 26px; }
+  .bfm-lobby-zwei .bfm-l-fuss { grid-column: 1 / -1; }
+  /* Einstellungen fließen in Spalten (wie Zeitungsspalten): unterschiedlich hohe Felder lassen keine Lücken. */
+  .bfm .bfm-lobby-zwei .bfm-l-einst .bfm-einst { display: block; columns: 200px 3; column-gap: 16px; }
+  .bfm .bfm-lobby-zwei .bfm-l-einst .bfm-einst > * { break-inside: avoid; margin: 0 0 8px; }
+  .bfm-lobby-zwei .bfm-l-fuss .bfm-knoepfe { display: flex; flex-wrap: wrap; margin-top: 0; }
+  .bfm .bfm-lobby-zwei .bfm-l-fuss .bfm-knopf { width: auto; flex: 1 1 220px; justify-content: center; }
+  .bfm .bfm-lobby-zwei .bfm-l-fuss .bfm-knopf.zurueck { flex: 0 1 auto; }
+  /* Szene: großer Titel in der Lobby kleiner, damit der Platz der Lobby bleibt. */
+  .bfm-szene[data-ansicht="lobby"] .bfm-box { gap: 12px; }
+  .bfm-szene[data-ansicht="lobby"] .bfm-kopf { flex-direction: row; justify-content: center; }
+  .bfm-szene[data-ansicht="lobby"] .bfm-titel { font-size: clamp(30px, 4vw, 44px); }
+  .bfm-szene[data-ansicht="lobby"] .bfm-logo { width: 44px; height: 44px; }
+}
+/* Niedrige Fenster: weniger Luft in der Lobby. */
+@media (max-height: 820px) {
+  .bfm-karte .bfm-lobby, .bfm-dialog .bfm-lobby, .bfm-szene .bfm-lobby { padding: 14px 16px; gap: 8px; }
+  .bfm-lobby .bfm-l-tisch, .bfm-lobby .bfm-l-einst, .bfm-lobby .bfm-l-fuss { gap: 8px; }
+  .bfm-lobby .bfm-spieler li { padding: 5px 9px; }
+  .bfm .bfm-lobby .bfm-input { padding: 7px 10px; }
+}
+
+/* ----- bots.kompakt: Zähler + aufklappbare Bot-Namen in Spalten (viele Bots) ----- */
+.bfm-bots-kompakt { display: grid; gap: 6px; margin-top: 6px; }
+.bfm-bk-kopf { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 10px; background: var(--bfm-flaeche); }
+.bfm .bfm-bk-kopf .bfm-bk-pm { flex: none; width: 40px; height: 40px; min-width: 40px; padding: 0; margin: 0; border-radius: 50%; font-size: 1.2rem; line-height: 1; display: inline-grid; place-items: center; }
+.bfm-bk-zahl { min-width: 2ch; text-align: center; font-size: 1.1rem; }
+.bfm-bk-namen > summary { cursor: pointer; font-size: .85rem; color: var(--bfm-leise); padding: 2px 4px; list-style: none; }
+.bfm-bk-namen > summary::-webkit-details-marker { display: none; }
+.bfm-bk-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px; margin-top: 4px; max-height: 40vh; overflow-y: auto; }
+.bfm-bk-name { display: flex; min-width: 0; padding: 3px 8px; border-radius: 8px; background: var(--bfm-flaeche); font-size: .85rem; }
+.bfm-bk-name:has(.bfm-sp-input) { padding: 0; background: none; }
+.bfm .bfm-bk-name .bfm-sp-input { flex: 1 1 0; min-width: 0; width: 0; padding: 3px 6px; font-size: .85rem; font-weight: 600; background: var(--bfm-grund); }

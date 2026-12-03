@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D-Test</title>
+<!-- Diagnose: warum zeigt ein 3D-Tisch auf diesem Gerät nichts? Kann wieder gelöscht werden. -->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #111; color: #eee; font: 15px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  li { margin: 6px 0; word-break: break-word; }
+  .ok { color: #7ad36b; } .bad { color: #ff7b6b; }
+  canvas { width: 100%; height: 200px; display: block; margin-top: 12px; border-radius: 12px; background: #222; }
+</style>
+</head>
+<body>
+<h1>3D-Test für die Spieltische</h1>
+<ul id="out"></ul>
+<canvas id="cv"></canvas>
+<script>
+  window.zeile = function (ok, text) {
+    var li = document.createElement("li");
+    li.className = ok ? "ok" : "bad";
+    li.textContent = (ok ? "✔ " : "✘ ") + text;
+    document.getElementById("out").appendChild(li);
+  };
+  zeile(true, navigator.userAgent);
+  ["webgl2", "webgl"].forEach(function (k) {
+    try {
+      var c = document.createElement("canvas").getContext(k);
+      zeile(!!c, k + (c ? " verfügbar" : " NICHT verfügbar"));
+      var ext = c && c.getExtension("WEBGL_lose_context"); if (ext) ext.loseContext();
+    } catch (e) { zeile(false, k + ": " + e); }
+  });
+  window.addEventListener("error", function (e) { zeile(false, "Fehler: " + e.message); });
+  window.addEventListener("unhandledrejection", function (e) { zeile(false, "Fehler: " + (e.reason && e.reason.message || e.reason)); });
+</script>
+<script src="assets/tisch3d/tisch3d.js"></script>
+<script type="module">
+  try {
+    const THREE = await import("./assets/vendor/three/three.module.min-0.164.1.js");
+    const { GLTFLoader } = await import("./assets/vendor/three/GLTFLoader-0.164.1.js");
+    zeile(true, "three.js geladen (r" + THREE.REVISION + ")");
+    const cv = document.getElementById("cv");
+    const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+    zeile(true, "Renderer erstellt (" + (r.capabilities.isWebGL2 ? "WebGL2" : "WebGL1") + ", max. Textur " + r.capabilities.maxTextureSize + ")");
+    if (window.BFTisch3D) {
+      const T = window.BFTisch3D.create(THREE, { GLTFLoader });
+      zeile(true, "Tisch-Bibliothek ok");
+    } else zeile(false, "Tisch-Bibliothek (tisch3d.js) fehlt");
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0x3a1410);
+    const cam = new THREE.PerspectiveCamera(50, cv.clientWidth / cv.clientHeight, 0.1, 50); cam.position.set(0, 1.5, 3); cam.lookAt(0, 0, 0);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial()); scene.add(box);
+    r.setSize(cv.clientWidth, cv.clientHeight, false);
+    (function frame(t) { box.rotation.y = t / 1000; r.render(scene, cam); requestAnimationFrame(frame); })(0);
+    zeile(true, "Wenn unten ein drehender Würfel zu sehen ist, funktioniert 3D.");
+  } catch (e) {
+    zeile(false, "3D gescheitert: " + (e && e.message || e));
+  }
+</script>
+</body>
+</html>

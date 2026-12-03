@@ -1,0 +1,42 @@
+{
+  "_hinweis": "Rechtstexte von brettspiele.fun und ihre aktuelle Fassung. Wer die Fassung (version) hochzählt, löst beim nächsten Aufruf jedes Kontos eine neue Abfrage aus — also nur bei inhaltlichen Änderungen, nicht bei Tippfehlern. version muss zur Kennung im Text passen (Ansible prüft das vor dem Ausrollen). changes erklärt Nutzern in wenigen Sätzen, was neu ist.",
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "url": "/nutzungsbedingungen/",
+    "file": "nutzungsbedingungen/index.html",
+    "kind": "consent",
+    "audience": "account",
+    "version": "2026-09-15",
+    "date": "15. September 2026",
+    "changes": [
+      "Neu: Für Spiele aus dem Code-Editor wählst du die Lizenz selbst (Abschnitt 4.6). Nur Spiele unter der Lizenz der Seite kommen mit deinem Namen ins öffentliche Quellcode-Repository.",
+      "Neu: Änderungen dieser Bedingungen werden dir beim nächsten Aufruf zur Zustimmung vorgelegt; wer nicht zustimmt, behält die alte Fassung, kann aber vorerst nichts Neues veröffentlichen (Abschnitt 11).",
+      "Neu: Dein Konto kannst du jetzt selbst löschen und deine Daten herunterladen (unter „Mein Konto“)."
+    ]
+  },
+  "contrib": {
+    "title": "Beitrags- und Lizenzbedingungen für Spiele",
+    "url": "/AGB.md",
+    "file": "AGB.md",
+    "kind": "consent",
+    "audience": "creator",
+    "version": "2026-09-15",
+    "date": "15. September 2026",
+    "changes": [
+      "Erste Fassung: regelt Lizenzwahl, Namensnennung, Aufnahme ins Quellcode-Repository, nachträgliche Lizenzänderung, Archivieren und Löschen von Spielen aus dem Code-Editor."
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "url": "/datenschutz/",
+    "file": "datenschutz/index.html",
+    "kind": "notice",
+    "audience": "account",
+    "version": "2026-10-01",
+    "date": "1. Oktober 2026",
+    "changes": [
+      "Neu: Im Ton-Studio kannst du gesprochene Kommentare aufnehmen. Deine Stimme wird dabei schon in deinem Browser verfremdet; die Originalaufnahme wird nicht an uns übertragen. Gespeichert und mit dem Spiel veröffentlicht wird nur die verfremdete Fassung (Abschnitt 10).",
+      "Neu: Hinweise zu hochgeladenen Audiodateien und zu Sprechtexten, die der Browser der Spieler vorliest (Abschnitt 10)."
+    ]
+  }
+}

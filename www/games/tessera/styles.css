@@ -1,0 +1,155 @@
+/* Tessera — Stile. Die 3D-Welt liegt randlos im Hintergrund (Regel 4), alles zum Lesen/Antippen
+   in .app zwischen den Zonen der Site-Knöpfe (Regel 1/3). Kein Tisch: oben Spielerleiste,
+   unten Kamera-Knöpfe, Status und Zug-Knöpfe. Die Mitte bleibt frei für die Welt. */
+:root { --tes-akzent: #22b8c8; --tes-glas: rgba(8, 34, 48, .74); --tes-text: #effafc; --tes-linie: rgba(150, 225, 240, .35); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tes-text); background: #bfe9fb; overflow: hidden; }
+.hidden { display: none !important; }
+
+#welt3d { position: fixed; inset: 0; width: 100vw; height: var(--bf-hoehe, 100dvh); display: block; z-index: 0; touch-action: none; outline: none; }
+
+.app {
+  position: relative; z-index: 1;
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 12px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;                 /* Welt bleibt bedienbar; Kinder schalten wieder ein */
+}
+.tes-menu { flex: 1; min-height: 0; overflow: auto; width: min(640px, 100%); margin: 0 auto; pointer-events: auto; }
+.tes-menu:empty, body.tes-imspiel .tes-menu { display: none; }
+/* Lobby: Menü zur Seite, damit die Figuren auf der Insel daneben (breit) bzw. darüber (hochkant) zu sehen sind */
+@media (min-width: 900px) {
+  body.tes-lobby .tes-menu { width: min(520px, 46vw); margin: 0 auto 0 0; }
+}
+@media (max-width: 899px) {
+  body.tes-lobby .tes-menu { flex: 0 1 auto; max-height: 62%; margin-top: auto; }
+}
+.tes-ablage { display: none; }
+.tes-credits { flex: none; pointer-events: auto; color: #23465c; }
+body.tes-imspiel .tes-credits, body.tes-lobby .tes-credits { display: none; }
+.tes-ohne3d { pointer-events: auto; margin: auto; max-width: 420px; padding: 14px 18px; border-radius: 12px; background: var(--tes-glas); text-align: center; }
+
+/* ----- Spiel ----- */
+.tes-spiel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.tes-oben, .tes-unten { display: flex; flex-direction: column; gap: 6px; }
+.tes-mitte { flex: 1; min-height: 0; }
+.tes-zeile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tes-titel { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: .04em; padding: 5px 12px 5px 6px; border-radius: 999px;
+  background: var(--tes-glas); pointer-events: auto; }
+.tes-titel img { width: 26px; height: 26px; border-radius: 6px; }
+.tes-info { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+.tes-pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--tes-glas); border: 1px solid var(--tes-linie); white-space: nowrap; }
+.tes-pill.knapp { border-color: #ff6b5b; color: #ffd0c8; animation: tes-puls .8s infinite alternate; }
+#klappLeiste { pointer-events: auto; }
+.tes-rund { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; font-size: 19px; line-height: 1;
+  background: var(--tes-glas); color: var(--tes-text); border: 1px solid var(--tes-linie); }
+.tes-rund:hover { border-color: var(--tes-akzent); }
+.tes-rund[aria-pressed="true"] { background: var(--tes-akzent); color: #04222c; }
+
+/* Spielerleiste: Figur, Name, freie Figuren, Punkte; wer dran ist, leuchtet */
+.tes-spieler { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; padding: 2px; }
+.tes-spieler::-webkit-scrollbar { display: none; }
+.tes-sp { flex: none; display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border-radius: 12px; font-size: 13px;
+  background: var(--tes-glas); border: 2px solid transparent; transition: transform .2s, box-shadow .2s; }
+.tes-sp.dran { border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 35%, transparent), 0 0 18px color-mix(in srgb, var(--f) 55%, transparent); transform: translateY(1px) scale(1.04); }
+.tes-sp-bild { width: 34px; height: 34px; border-radius: 9px; background: color-mix(in srgb, var(--f) 45%, #ffffff); display: grid; place-items: center; overflow: hidden; border: 2px solid var(--f); }
+.tes-sp-bild img { width: 100%; height: 100%; object-fit: cover; }
+.tes-sp-emoji { font-size: 18px; }
+.tes-sp-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tes-sp-name { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tes-sp.ich .tes-sp-name::after { content: " •"; color: var(--f); }
+.tes-sp-figuren { display: flex; gap: 2px; }
+.tes-sp-figuren i { width: 6px; height: 9px; border-radius: 3px 3px 1px 1px; background: rgba(255,255,255,.18); }
+.tes-sp-figuren i.an { background: var(--f); }
+.tes-sp b { font-size: 17px; min-width: 1.5em; text-align: right; color: #ffffff; }
+
+/* Unten: Kamera links, Status + Zug-Knöpfe mittig */
+.tes-unten { flex-direction: row; align-items: flex-end; gap: 8px; }
+.tes-kamera { display: flex; flex-direction: column; gap: 6px; }
+.tes-leiste { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.tes-status { margin: 0; padding: 7px 14px; border-radius: 12px; background: var(--tes-glas); text-align: center; font-size: 14px; max-width: 640px; pointer-events: auto; }
+.tes-status:empty { display: none; }
+.tes-aktionen { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; pointer-events: auto; }
+.tes-aktionen[hidden] { display: none !important; }
+.tes-knopf { min-height: 44px; padding: 9px 16px; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 700;
+  background: var(--tes-glas); color: var(--tes-text); border: 1px solid var(--tes-linie); }
+.tes-knopf.rund { width: 48px; padding: 0; font-size: 22px; }
+.tes-knopf.primaer { background: var(--tes-akzent); color: #04222c; border-color: transparent; font-size: 16px; padding: 10px 22px; }
+.tes-knopf:disabled { opacity: .45; cursor: default; }
+.tes-kachel { pointer-events: auto; width: 76px; height: 76px; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; border: 2px solid #fff; background: none; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.tes-kachel canvas { width: 100%; height: 100%; display: block; }
+
+/* Ausklapp-Inhalte */
+.tes-tabelle { width: 100%; border-collapse: collapse; }
+.tes-tabelle th, .tes-tabelle td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(128,128,128,.25); }
+.tes-tabelle tr.ich td { font-weight: 800; }
+.tes-punkt { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.tes-klein { font-size: 12px; opacity: .78; }
+.tes-stapel { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.tes-stapel-eintrag { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; }
+.tes-stapel-eintrag canvas { border-radius: 6px; width: 56px; height: 56px; }
+.tes-stapel-eintrag.leer { opacity: .3; }
+.tes-regeln li { margin: 5px 0; }
+.tes-legende { padding-left: 18px; }
+.tes-raum button { margin-top: 6px; }
+
+.tes-toast { position: fixed; left: 50%; bottom: calc(var(--bf-chrome-unten, 50px) + 120px); z-index: 70; transform: translateX(-50%);
+  max-width: min(92vw, 520px); text-align: center;
+  padding: 9px 15px; border-radius: 10px; background: #08202e; color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.tes-toast.zeigen { opacity: 1; }
+@keyframes tes-puls { from { opacity: .55; } to { opacity: 1; } }
+
+/* Handy hochkant: kompakter */
+@media (max-width: 680px) {
+  .app { padding-left: 8px; padding-right: 8px; gap: 6px; }
+  .tes-titel span { display: none; }
+  .tes-pill { font-size: 12px; padding: 3px 8px; }
+  .tes-sp { padding: 3px 8px 3px 3px; gap: 5px; }
+  .tes-sp-bild { width: 28px; height: 28px; }
+  .tes-sp-name { max-width: 5.5em; font-size: 12px; }
+  .tes-sp b { font-size: 15px; }
+  .tes-status { font-size: 13px; padding: 6px 10px; }
+  .tes-rund { width: 42px; height: 42px; font-size: 17px; }
+  .tes-knopf { padding: 8px 12px; }
+  .tes-knopf.primaer { padding: 9px 16px; }
+  .tes-kachel { width: 66px; height: 66px; }
+  #klappLeiste .bfk-text { display: none; }
+  #klappLeiste .bfk-knopf { min-width: 42px; min-height: 42px; padding: 0 10px; justify-content: center; }
+  .tes-zeile { flex-wrap: nowrap; }
+  .tes-info { min-width: 0; overflow: hidden; flex-wrap: nowrap; }
+}
+
+/* Vollbild: Site-Knöpfe weg, Abstände schrumpfen über die Variablen */
+body.fullscreen .game-top-left, body.fullscreen .game-top-actions, body.fullscreen .privacy-floating-button { display: none !important; }
+
+/* Lobby: Titel steht über der 3D-Welt (dunkle Wälder, Sternenhimmel) → eigener heller Grund */
+body.tes-lobby .tes-menu .bfm-kopf { background: rgba(250, 252, 248, .86); color: #14232c; border-radius: 16px; padding: 8px 14px 8px 10px; width: fit-content; max-width: 100%; }
+/* Ausklapp-Knöpfe: eigener Glasgrund, damit sie auch vor dunklen Welten (Weltraum, Unterwasser) lesbar sind */
+#klappLeiste .bfk-knopf { background: var(--tes-glas); color: var(--tes-text); border: 1px solid var(--tes-linie); }
+#klappLeiste .bfk-knopf[aria-expanded="true"] { background: var(--tes-akzent); color: #04222c; border-color: transparent; }
+/* Tipps beim ersten Spielen: Blase über der Statuszeile */
+.tes-tipp { pointer-events: auto; max-width: 560px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 249, 226, .96); color: #2a2410;
+  border: 2px solid #ffcf5a; box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 14px; animation: tes-tipp-ein .3s ease-out; }
+.tes-tipp[hidden] { display: none; }
+.tes-tipp p { margin: 0 0 8px; line-height: 1.35; }
+.tes-tipp-knoepfe { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.tes-tipp .tes-knopf { min-height: 40px; padding: 6px 12px; background: #fff; color: #2a2410; border-color: #e6d49a; font-size: 13px; }
+.tes-tipp .tes-knopf.primaer { background: var(--tes-akzent); color: #04222c; }
+@keyframes tes-tipp-ein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 680px) { .tes-tipp { font-size: 13px; padding: 8px 10px; } }
+/* Endwertung: Karte mit der Rechnung oben in der Mitte, Punkte in der Spielerleiste hüpfen */
+.tes-mitte { position: relative; }
+.tes-endkarte { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); width: min(460px, 100%); pointer-events: none;
+  padding: 10px 14px; border-radius: 14px; background: rgba(8, 26, 38, .86); color: #fff; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,.3);
+  animation: tes-tipp-ein .3s ease-out; }
+.tes-endkarte[hidden] { display: none; }
+.tes-end-kopf { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.tes-end-kopf span { opacity: .8; margin-left: 4px; }
+.tes-endkarte p { margin: 4px 0 0; font-size: 15px; line-height: 1.35; }
+.tes-end-zeile { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tes-end-art { font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--f); }
+.tes-end-zeile b { font-size: 26px; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.tes-sp b.tes-plus { animation: tes-plus .6s ease-out; }
+@keyframes tes-plus { 0% { transform: scale(1); } 35% { transform: scale(1.6); color: #ffe27a; } 100% { transform: scale(1); } }
+@media (max-width: 680px) { .tes-endkarte p { font-size: 13px; } .tes-end-zeile b { font-size: 22px; } }

@@ -1,0 +1,43 @@
+{
+  "_info": "Arena-Skins. Farben als #rrggbb. deko = Modelle aus der Sammlung (../../modelle/<name>.glb), die zufällig am Inselrand stehen. Einheiten und Gegner bleiben in jedem Skin gleich.",
+  "himmel": {
+    "name": { "de": "Himmelsfestung", "en": "Sky Fortress" },
+    "himmel": ["#3d7ad6", "#a9d4ff", "#f3e6d0"], "nebel": "#c9e2ff", "nebelWeite": [55, 140],
+    "gras": "#6fb25a", "gras2": "#5c9a49", "fels": "#8a7a68", "fels2": "#6b5d50",
+    "pfad": "#d9c7a0", "pfadGlanz": "#000000", "feld": "#cfc6b4", "rand": "#9d9282",
+    "wolken": "#ffffff", "sterne": false, "glut": false,
+    "sonne": { "farbe": "#fff1d6", "staerke": 2.6 }, "hemi": { "oben": "#dcecff", "unten": "#6a5a48", "staerke": 1.4 },
+    "turm": "#ece6da", "deko": ["wa-deko-felszacke", "kl-baum", "wa-deko-menhir", "wa-deko-windkiefer"],
+    "musik": "sounds/aegis-musik", "bossMusik": "sounds/aegis-boss"
+  },
+  "vulkan": {
+    "name": { "de": "Vulkanreich", "en": "Volcanic Realm" },
+    "himmel": ["#1a0b0b", "#5a1d10", "#ff7a2a"], "nebel": "#3a140c", "nebelWeite": [40, 120],
+    "gras": "#3b3433", "gras2": "#2c2626", "fels": "#2a2222", "fels2": "#1c1616",
+    "pfad": "#5a2a18", "pfadGlanz": "#ff5a1a", "feld": "#4a403c", "rand": "#2e2725",
+    "wolken": "#5a3a32", "sterne": false, "glut": true,
+    "sonne": { "farbe": "#ffb27a", "staerke": 2.0 }, "hemi": { "oben": "#ff9a6a", "unten": "#2a0e08", "staerke": 1.2 },
+    "turm": "#3a3030", "deko": ["wa-deko-basaltzahn", "wa-deko-toter-baum", "wa-deko-felshaufen"],
+    "musik": "sounds/aegis-musik", "bossMusik": "sounds/aegis-boss"
+  },
+  "eis": {
+    "name": { "de": "Eiswelt", "en": "Frozen World" },
+    "himmel": ["#3b5f8f", "#bcd8ef", "#ffffff"], "nebel": "#dbeaf7", "nebelWeite": [50, 130],
+    "gras": "#eef6fb", "gras2": "#d6e8f4", "fels": "#7d93a8", "fels2": "#5d7186",
+    "pfad": "#a9c9e2", "pfadGlanz": "#3aa0ff", "feld": "#cfe3f1", "rand": "#8fb0c8",
+    "wolken": "#ffffff", "sterne": false, "glut": false,
+    "sonne": { "farbe": "#eaf6ff", "staerke": 2.4 }, "hemi": { "oben": "#e6f4ff", "unten": "#5d7186", "staerke": 1.5 },
+    "turm": "#e9f5ff", "deko": ["wa-deko-felszacke", "wa-deko-seekiefer", "wa-deko-moosfels"],
+    "musik": "sounds/aegis-musik", "bossMusik": "sounds/aegis-boss"
+  },
+  "sterne": {
+    "name": { "de": "Sternenstation", "en": "Star Station" },
+    "himmel": ["#02030a", "#0b1030", "#1d1450"], "nebel": "#090b20", "nebelWeite": [70, 180],
+    "gras": "#5b6378", "gras2": "#4a5266", "fels": "#353a4a", "fels2": "#262a36",
+    "pfad": "#1e2a44", "pfadGlanz": "#3df0ff", "feld": "#707a92", "rand": "#454c60",
+    "wolken": "", "sterne": true, "glut": false,
+    "sonne": { "farbe": "#cfd8ff", "staerke": 2.2 }, "hemi": { "oben": "#8fa0ff", "unten": "#140c2a", "staerke": 1.2 },
+    "turm": "#c9d2ea", "deko": ["wa-deko-saeulenstumpf", "wa-deko-menhir"],
+    "musik": "sounds/aegis-musik", "bossMusik": "sounds/aegis-boss"
+  }
+}

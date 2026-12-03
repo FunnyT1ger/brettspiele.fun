@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de" data-game="hellhound">
+<head>
+  <meta charset="utf-8">
+  <!-- three.js sofort mitladen (Wartezeit am Handy), gleiche URL wie im Import von tisch3d/three-global.js -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="hh.pageTitle">Hellhound – brettspiele.fun</title>
+  <meta name="description" content="Hellhound – zieh deinen Höllenhund-Welpen möglichst höllisch groß und erzieh die Hunde der anderen zu braven Schoßhündchen. Kartenspiel am 3D-Tisch für 2–6 Spieler, online oder gegen Bots.">
+  <link rel="icon" href="./button.svg" type="image/svg+xml">
+  <script>try{var m=localStorage.getItem('brettspiele.themeMode')||'auto';var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+  <link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+  <link rel="stylesheet" href="./styles.css?v=20261019-eigen">
+  <script src="../../assets/runtime-config.js?v=20261006"></script>
+  <script src="../../assets/i18n/de.js?v=20261018-laedt"></script><script src="../../assets/i18n/en.js?v=20261018-laedt"></script><script src="../../assets/i18n/fr.js?v=20261018-laedt"></script><script src="../../assets/i18n/es.js?v=20261018-laedt"></script><script src="../../assets/i18n/it.js?v=20261018-laedt"></script><script src="../../assets/i18n/ru.js?v=20261018-laedt"></script><script src="../../assets/i18n/zh.js?v=20261018-laedt"></script><script src="../../assets/i18n/ja.js?v=20261018-laedt"></script>
+  <script src="i18n/de.js?v=20261019-eigen"></script><script src="i18n/en.js?v=20261019-eigen"></script><script src="i18n/fr.js?v=20261019-eigen"></script><script src="i18n/es.js?v=20261019-eigen"></script><script src="i18n/it.js?v=20261019-eigen"></script><script src="i18n/ru.js?v=20261019-eigen"></script><script src="i18n/zh.js?v=20261019-eigen"></script><script src="i18n/ja.js?v=20261019-eigen"></script>
+  <script src="../../assets/menu/i18n.js?v=20261017m"></script>
+  <script src="../../assets/i18n.js?v=20261006"></script>
+  <script src="../../assets/auth.js?v=20261006"></script>
+  <script src="../../assets/consent.js?v=20261017-unten"></script>
+  <script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+  <script src="../../assets/gamepad.js?v=20261006"></script>
+  <script src="../../assets/sounds/sound.js?v=20261006"></script>
+  <script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+  <script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+  <script src="./cards.js?v=20261019-eigen"></script>
+  <script src="./cards/de.js?v=20261012f"></script>
+  <script src="./cards/en.js?v=20261012f"></script>
+  <script src="./engine.js?v=20261012f"></script>
+</head>
+<body data-phase="lobby" class="no3d">
+  <div class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">🔥</div>
+        <div><h1>Hellhound</h1><div class="subtitle" data-i18n="hh.subtitle">Sitz! Platz! Feuer!</div></div>
+      </div>
+      <div class="game-tools">
+        <button class="ghost" id="viewBtn" type="button" title="2D / 3D">2D</button>
+        <button class="ghost" id="fsBtn" type="button" aria-pressed="false" title="Vollbild" data-i18n-title="hh.fullscreen" aria-label="Vollbild" data-i18n-aria="hh.fullscreen">⛶</button>
+        <button class="ghost" id="rulesBtn" type="button" data-i18n="hh.rulesBtn">Regeln</button>
+      </div>
+      <div class="game-top-actions">
+        <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+        <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="table3d" aria-label="3D-Tisch"></canvas>
+      <button id="fsExit" class="fs-exit" type="button" title="Vollbild beenden" data-i18n-title="hh.fullscreenExit" aria-label="Vollbild beenden" data-i18n-aria="hh.fullscreenExit">✕</button>
+
+      <!-- Lobby: gemeinsame Menü-Bibliothek ../../assets/menu/ (BFMenu, siehe game.js).
+           Hellhound-eigen ist nur die Hundewahl unten — sie wird als eigener Baustein
+           in die Lobby gehängt. -->
+      <section id="lobby" class="lobby"></section>
+      <div id="houndBox" class="hound-box">
+        <div id="houndGrid" class="hound-grid"></div>
+        <p id="houndDesc" class="muted hound-desc"></p>
+        <div class="row">
+          <label for="dogInput" data-i18n="hh.dogName">Taufname</label>
+          <input id="dogInput" maxlength="16" autocomplete="off">
+          <button id="dogRandom" type="button" class="small" title="🎲">🎲</button>
+        </div>
+      </div>
+
+      <!-- Spiel -->
+      <section id="hud" class="hud" hidden>
+        <div class="hud-top">
+          <div class="pills">
+            <span class="pill" id="phaseOut">—</span>
+            <button type="button" class="pill deck" id="deckPill"><span data-i18n="hh.deck">Stapel</span> <strong id="deckOut">0</strong></button>
+            <button type="button" class="pill find" id="roundCardBtn"><span data-i18n="hh.roundCard">Fundstück</span> <strong id="roundCardOut">—</strong></button>
+          </div>
+          <div id="hounds" class="hounds"></div>
+        </div>
+        <ul id="log" class="log"></ul>
+        <div id="pendingBar" class="pending panel" hidden></div>
+        <div id="askBox" class="ask panel" hidden></div>
+        <div class="hud-bottom">
+          <div id="detail" class="detail" hidden></div>
+          <p id="statusOut" class="status"></p>
+          <div id="actions" class="actions"></div>
+          <div id="hand" class="hand"></div>
+        </div>
+      </section>
+
+      <section id="scoreBox" class="panel scores" hidden>
+        <h2 id="scoreTitle"></h2>
+        <p id="scoreSub" class="muted"></p>
+        <table id="scoreTable"></table>
+        <div class="row center">
+          <button id="nextBtn" type="button" class="primary" data-i18n="hh.nextPhase">Bereit – weiter!</button>
+          <button id="againBtn" type="button" class="primary" data-i18n="hh.again">Nochmal</button>
+          <button id="lobbyBtn" type="button" data-i18n="hh.toLobby">Zur Lobby</button>
+        </div>
+        <p id="scoreWait" class="muted" data-i18n="hh.waitHost">Warte auf den Gastgeber …</p>
+      </section>
+
+      <section id="rulesBox" class="panel rules" hidden>
+        <button id="rulesClose" type="button" class="close" aria-label="×">×</button>
+        <h2 data-i18n="hh.rules.title">So geht Hellhound</h2>
+        <ul>
+          <li data-i18n="hh.rules.goal">Jeder zieht einen Höllenhund-Welpen groß. Ziel: deiner wird der höllischste – die Hunde der anderen erziehst du zu braven Schoßhündchen.</li>
+          <li data-i18n="hh.rules.values">Jeder Hund hat vier Werte: 🔥 Glut, 🦷 Biss, 🐾 Sturkopf, 🌑 Rudel. Plus ist höllisch, minus ist brav.</li>
+          <li data-i18n="hh.rules.layers">Dressurkarten sind durchsichtig: Eine neue Karte überdeckt nur die Werte, die auf ihr stehen. Es zählt immer der oberste sichtbare Wert.</li>
+          <li data-i18n="hh.rules.phases">Drei Phasen – Welpe, Junghund, Höllenhund – mit je eigenem Stapel und je 4 Runden. Zu Beginn jeder Phase bekommt jeder 3 Karten.</li>
+          <li data-i18n="hh.rules.turn">Dein Zug: 1 Karte ziehen · wenn du willst, eine Handkarte gegen das offene Fundstück tauschen · wenn du willst, einen Trick spielen · dann musst du eine Dressur auf einen Hund spielen.</li>
+          <li data-i18n="hh.rules.last">In der 4. Runde jeder Phase darfst du keine Dressur auf deinen eigenen Hund spielen.</li>
+          <li data-i18n="hh.rules.growl">Knurren: Nach jeder gespielten Karte gibt es ein kurzes Fenster. Wer eine passende Knurren-Karte hat, kann die Karte aufheben oder verändern – auch ein Knurren lässt sich wegknurren.</li>
+          <li data-i18n="hh.rules.stack">Tipp: Tippe einen Hund an (ohne gewählte Karte), um seinen Stapel zu sehen – die oberste Dressur und alles darunter.</li>
+          <li data-i18n="hh.rules.score">Am Ende einer Phase wird die Summe der sichtbaren Werte notiert, dann kommen die Karten weg. Nach der 3. Phase gewinnt die höchste Gesamtsumme.</li>
+        </ul>
+        <p class="muted"><a href="./karten.html" target="_blank" rel="noopener" data-i18n="hh.rules.cards">Alle Karten ansehen</a></p>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+      <div id="turnPop" class="turn-pop" aria-hidden="true"></div>
+    </main>
+  </div>
+  <script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+  <script src="../../assets/tisch3d/karten-ziehen.js?v=20261019-hand"></script>
+  <script src="./game.js?v=20261019-eigen"></script>
+  <script src="../../assets/tisch3d/tisch3d.js?v=20261018-fertig"></script>
+  <script src="../../assets/tisch3d/karten-anim.js?v=20261014ka"></script>
+  <script src="../../assets/tisch3d/karten.js?v=20261017kh"></script>
+  <script type="module" src="../../assets/tisch3d/three-global.js?v=20261018-nachladen" data-danach="render3d.js?v=20261019-spot4"></script>
+</body>
+</html>

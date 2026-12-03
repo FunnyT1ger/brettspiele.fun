@@ -1,0 +1,1 @@
+{"brettspieleStudio":{"type":"sound","version":1},"kind":"sfx","title":"Countdown-Tick","rev":1792000000018,"sfx":{"wave":"triangle","freq":440,"freqEnd":440,"attack":0.003,"hold":0.05,"decay":0.12,"vibDepth":0,"vibRate":8,"jump":0,"jumpAt":0.08,"noise":0,"lowpass":7000,"lowpassEnd":7000,"repeat":1,"repeatGap":0.12,"echo":0,"echoTime":0.18,"volume":0.5}}

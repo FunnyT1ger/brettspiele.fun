@@ -1,0 +1,85 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Knubbel Rush",
+    "en": "Knubbel Rush",
+    "fr": "Knubbel Rush",
+    "es": "Knubbel Rush",
+    "it": "Knubbel Rush",
+    "ru": "Knubbel Rush",
+    "zh": "Knubbel Rush",
+    "ja": "Knubbel Rush"
+  },
+  "subtitle": {
+    "de": "Party-Hindernislauf in der Riesen-Spielzeugwelt",
+    "en": "Party obstacle race through a giant toy world"
+  },
+  "description": {
+    "de": "Renne, springe, hechte und rempel dich als knuffiger Knubbel durch Fließbänder, Drehbalken und wackelnde Plattformen einer riesigen Spielzeug- und Küchenwelt.",
+    "en": "Run, jump, dive and bump your way as a squishy Knubbel through conveyor belts, spinning bars and wobbly platforms of a giant toy-and-kitchen world."
+  },
+  "players": {
+    "de": "1+ Spieler",
+    "en": "1+ players"
+  },
+  "minutes": "5–10",
+  "category": {
+    "de": "Action",
+    "en": "Action",
+    "fr": "Action",
+    "es": "Acción",
+    "it": "Azione",
+    "ru": "Экшен",
+    "zh": "动作",
+    "ja": "アクション"
+  },
+  "tags": [
+    "3D",
+    "Party",
+    "Jump & Run",
+    "Hindernislauf"
+  ],
+  "image": "button.svg",
+  "accent": "#ff7ab6",
+  "theme": "knubbelrush",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": [
+      {
+        "name": "Fredoka",
+        "license": "OFL-1.1",
+        "url": "https://fonts.google.com/specimen/Fredoka",
+        "note": "Schriftart, selbst gehostet unter assets/fonts/"
+      },
+      {
+        "name": "three.js",
+        "license": "MIT",
+        "url": "https://threejs.org/",
+        "note": "3D-Bibliothek, selbst gehostet unter assets/vendor/three/"
+      }
+    ]
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3000
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 5000
+      }
+    ]
+  ]
+}

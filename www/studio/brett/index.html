@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Brett-Editor – brettspiele.fun</title>
+<script>try{var m=localStorage.getItem('brettspiele.themeMode')||'auto';var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+  :root{--bg:#0f1420;--panel:#182131;--panel2:#1f2a3d;--line:rgba(255,255,255,.12);--text:#eef2f8;--muted:#93a0b4;--gold:#d4a84f;--green:#57d68d;--red:#ff6b6b;--chip:rgba(255,255,255,.07);--grid:rgba(255,255,255,.08);--ground:#1a2230}
+  :root[data-theme="light"]{--bg:#eef1f6;--panel:#fff;--panel2:#f3f5f9;--line:rgba(0,0,0,.12);--text:#141a24;--muted:#5a6675;--gold:#a9812f;--green:#1e9e5a;--red:#c53434;--chip:rgba(0,0,0,.05);--grid:rgba(0,0,0,.09);--ground:#e3e7ee}
+  :root{color-scheme:dark}
+  :root[data-theme="light"]{color-scheme:light}
+  select option{background:var(--panel);color:var(--text)}
+  *{box-sizing:border-box}
+  html,body{height:100%;overscroll-behavior:none}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  [hidden]{display:none!important}
+  .gate{margin:auto;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center}
+  .gate a{color:var(--gold)}
+  header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header .title{font-weight:800;color:var(--gold);white-space:nowrap;max-width:28vw;overflow:hidden;text-overflow:ellipsis}
+  header input.name{background:var(--chip);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:7px 10px;min-width:130px;flex:1}
+  header .file{color:var(--muted);font-size:12px;white-space:nowrap}
+  .btn{font:700 13px/1 system-ui;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{filter:brightness(1.12)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn.primary{background:rgba(212,168,79,.18);border-color:rgba(212,168,79,.45);color:var(--gold)}
+  .btn.on{background:rgba(87,214,141,.18);border-color:rgba(87,214,141,.45);color:var(--green)}
+  .btn.small{padding:6px 9px;font-size:12px}
+  .btn.danger:hover{background:rgba(255,107,107,.18);border-color:var(--red);color:var(--red)}
+  .btn.wide{width:100%;justify-content:flex-start}
+  a.back{color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap}
+  main{flex:1;display:flex;min-height:0;position:relative}
+  .side{width:260px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:16px;flex:none}
+  .side h3,.box h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .hint{color:var(--muted);font-size:12px;margin:6px 0 0}
+  .boards{display:flex;flex-direction:column;gap:6px}
+  .board{display:flex;align-items:center;gap:6px;padding:5px;border-radius:9px;border:1px solid var(--line);background:var(--panel2)}
+  .board.current{border-color:var(--gold)}
+  .board .open{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .board .ico{width:30px;height:30px;border-radius:7px;background:var(--chip);flex:none;display:grid;place-items:center;font-size:16px}
+  .board .n{min-width:0}
+  .board .n b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .board .n span{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini{flex:none;width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;font-size:12px;padding:0}
+  .mini.del:hover{color:var(--red);border-color:var(--red)}
+  #stage{flex:1;min-width:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+  .empty{margin:auto;text-align:center;color:var(--muted);max-width:440px}
+  .empty b{display:block;font-size:18px;color:var(--text);margin-bottom:6px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font:700 12px/1 system-ui;padding:7px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .chip i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.35)}
+  .chip.on{border-color:var(--gold);color:var(--gold);background:rgba(212,168,79,.14)}
+  label.check{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:13px}
+  select.plain{background:var(--chip);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:6px 9px}
+  #gridWrap{overflow:auto;border-radius:10px;border:1px solid var(--line);background:var(--ground);max-height:72vh}
+  #grid{display:block;touch-action:none;cursor:crosshair}
+  #grid.pan{touch-action:auto;cursor:grab}
+  .status{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+  .status b{font-weight:700}
+  .status .ok{color:var(--green)} .status .bad{color:var(--red)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  .drawer-btn{display:none}
+  @media (max-width:860px){
+    header .file,header .title{display:none}
+    .drawer-btn{display:inline-flex}
+    .side{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(290px,88vw);box-shadow:0 0 40px rgba(0,0,0,.5);display:none}
+    .side.open{display:flex}
+    #stage{padding:10px}
+  }
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <h2 id="gateTitle">🔒 Kein Zugriff</h2>
+  <p id="gateMsg"></p>
+  <p style="margin-top:12px"><a href="../">Zur Studio-Auswahl</a> · <a href="/">Zur Startseite</a></p>
+</div>
+
+<header id="bar" hidden>
+  <a class="back" href="../">← Spiele</a>
+  <span class="title" id="gameTitle"></span>
+  <button class="btn small drawer-btn" id="btnSide" type="button">☰ Karten</button>
+  <input class="name" id="boardTitle" maxlength="40" placeholder="Name der Karte, z.B. Alter Friedhof" autocomplete="off" disabled>
+  <span class="file" id="fileHint"></span>
+  <button class="btn small" id="btnUndo" type="button" title="Rückgängig (Strg+Z)" disabled>↶</button>
+  <button class="btn small" id="btnRedo" type="button" title="Wiederholen (Strg+Y)" disabled>↷</button>
+  <button class="btn primary" id="btnSave" type="button" title="Im Spiel speichern (Strg+S)" disabled>💾 Speichern</button>
+  <a class="btn small" id="playLink" href="#" target="_blank" rel="noopener" title="Das Spiel in der Testumgebung öffnen und die Karte in der Lobby wählen">▶ Im Spiel testen</a>
+  <a class="btn small" id="codeLink" href="/code/" title="Dieses Spiel im Terminal bearbeiten">⌨ Terminal</a>
+</header>
+
+<main id="app" hidden>
+  <aside class="side" id="side">
+    <div>
+      <h3>Neue Karte</h3>
+      <button class="btn small wide" id="btnNew" type="button">🧭 Leere Karte</button>
+      <button class="btn small wide" id="btnNewRing" type="button" style="margin-top:6px" title="Mit einem fertigen Rundweg anfangen und ihn umbauen">⭕ Mit Rundweg anfangen</button>
+    </div>
+    <div>
+      <h3>Karten dieses Spiels <span id="boardCount"></span></h3>
+      <div class="boards" id="boards"></div>
+      <p class="hint" id="boardsHint"></p>
+    </div>
+    <div>
+      <h3>Gut zu wissen</h3>
+      <p class="hint" style="margin-top:0">Gespeichert wird im Ordner <code>boards/</code> des Spiels in der Testumgebung; live gehen die Karten mit dem Deploy des Spiels. In der Lobby steht jede Karte neben „Zufall“ zur Wahl.</p>
+      <p class="hint">Sumpf, Lava und Nebel sind Kulisse – was ein Feld bewirkt, legt die <b>Feldart</b> fest.</p>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <div class="empty" id="empty">
+      <b>🧭 Brett-Editor</b>
+      Lege links eine neue Karte an oder öffne eine vorhandene. Du zeichnest den Rundweg, setzt Abzweige, bestimmst die Feldarten und gestaltest das Gelände drumherum.
+    </div>
+
+    <div id="editor" hidden>
+      <div class="box">
+        <h3>Werkzeug</h3>
+        <div class="chips" id="tools"></div>
+        <p class="hint" id="toolHint"></p>
+        <div class="chips" id="palette" style="margin-top:10px"></div>
+      </div>
+      <div class="box" style="margin-top:12px">
+        <div class="row" style="margin-bottom:10px">
+          <label class="check">Raster <select class="plain" id="gridSize"></select></label>
+          <button class="btn small" id="btnZoomOut" type="button" title="Kleiner">−</button>
+          <button class="btn small" id="btnZoomIn" type="button" title="Größer">＋</button>
+          <button class="btn small" id="btnReverse" type="button" title="Die Figuren laufen dann andersherum um den Rundweg">⇄ Laufrichtung umkehren</button>
+          <button class="btn small danger" id="btnClearPath" type="button" title="Rundweg und Abzweige löschen, Gelände bleibt">🗑 Weg neu zeichnen</button>
+          <label class="check" title="An: freie Flächen werden wie beim Zufallsbrett mit Gräbern, Steinen und Bäumen bestreut. Aus: es steht nur, was du gesetzt hast."><input type="checkbox" id="optFill"> freie Flächen zufällig auffüllen</label>
+        </div>
+        <div id="gridWrap"><canvas id="grid"></canvas></div>
+        <div class="status" id="status" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./brett.js?v=20261002-brett"></script>
+<script src="../infotip.js?v=20261021-info" defer></script>
+</body>
+</html>

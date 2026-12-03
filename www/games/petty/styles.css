@@ -1,0 +1,153 @@
+/* =============================================================================
+ * PETTY — Stile. Theme-fähig (Site-Variablen), Site-Knöpfe bleiben frei
+ * (Regeln in ../../assets/SPIELFLAECHE.md): alle Ebenen z-index < 80,
+ * Abstände über --bf-chrome-*, Höhe über --bf-hoehe.
+ * ============================================================================= */
+:root { --game-accent: #c94f7c; --petty-opfer: #ff5a52; --petty-aktiv: #ffcf5c; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: var(--text, #e8eaf0); background: var(--bg, #140a10); overflow: hidden; }
+:root[data-theme="light"] body { color: #241018; background: #f6eef2; }
+.hidden { display: none !important; }
+.muted { opacity: .72; }
+
+.app {
+  box-sizing: border-box;
+  height: var(--bf-hoehe, 100dvh);
+  padding: var(--bf-chrome-oben, 70px) 14px var(--bf-chrome-unten, 50px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ── Kopfzeile (Spielansicht macht sie schmal) ── */
+.petty-top .brand { display: flex; align-items: center; gap: 10px; }
+.petty-top .logo { font-size: 26px; }
+.petty-top h1 { font-size: 20px; margin: 0; }
+.petty-top .subtitle { font-size: 12px; opacity: .7; }
+
+/* ── Menü (Rahmen „szene") ── */
+.petty-menu { flex: 1; min-height: 0; overflow: auto; }
+.petty-menu[hidden] { display: none; }
+.petty-credits { flex: none; }
+
+/* ── Spielbildschirm ── */
+.petty-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.table-wrap { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; }
+.table-wrap canvas { display: block; width: 100%; height: 100%; }
+.petty-fs {
+  position: absolute; top: 8px; right: 8px; z-index: 12;
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(20,10,16,.5); color: #fff; font-size: 17px; cursor: pointer;
+}
+
+/* ── Spielerkärtchen (werden von ansicht.css über den Tisch gelegt) ── */
+.list { display: flex; flex-wrap: wrap; gap: 8px; }
+.petty-pl {
+  min-width: 118px; padding: 7px 10px; border-radius: 12px;
+  background: rgba(40,20,32,.62); border: 1.5px solid rgba(255,255,255,.12);
+  color: #f3e9ef; transition: border-color .15s, background .15s, transform .1s;
+}
+:root[data-theme="light"] .petty-pl { background: rgba(255,255,255,.8); color: #2a141f; border-color: rgba(0,0,0,.1); }
+.petty-pl .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.petty-pl-name { font-weight: 600; font-size: 14px; }
+.petty-pl-chips { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.petty-pl-chips.leer { color: #7bd88f; }
+.petty-pl .row2 { display: flex; gap: 6px; align-items: center; font-size: 12px; opacity: .85; margin-top: 2px; flex-wrap: wrap; }
+.petty-pl.me { border-color: var(--game-accent); }
+.petty-pl.opfer { border-color: var(--petty-opfer); box-shadow: 0 0 0 1px var(--petty-opfer) inset; }
+.petty-pl.aktiv { border-color: var(--petty-aktiv); }
+.petty-pl.out { opacity: .45; filter: grayscale(.6); }
+.petty-pl.waehlbar { cursor: pointer; }
+.petty-pl.waehlbar:hover { transform: translateY(-2px); border-color: var(--game-accent); }
+.petty-tag { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.petty-tag.opfer { background: var(--petty-opfer); color: #260606; }
+.petty-voted { color: #7bd88f; font-weight: 700; }
+.petty-votefor { opacity: .8; }
+.petty-hand-n { opacity: .7; }
+
+/* ── Banner (Status/Frage, über dem Tisch) ── */
+.petty-banner { text-align: center; pointer-events: none; }
+.petty-frage {
+  font-family: "Instrument Serif", Georgia, serif; font-size: clamp(14px, 2.2vw, 18px);
+  line-height: 1.2; padding: 2px 8px; opacity: .9;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.petty-status { font-size: 14px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.petty-chip-label { opacity: .6; font-size: 12px; }
+.petty-ohne { font-size: 13px; color: var(--petty-aktiv); margin-top: 2px; }
+
+/* ── Aktionsleiste (unter dem Tisch) ── */
+.petty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 2px 4px; }
+.petty-hint { flex-basis: 100%; text-align: center; font-size: 13px; opacity: .85; }
+.petty-btn {
+  font: inherit; font-weight: 600; font-size: 14px; color: #fff; cursor: pointer;
+  padding: 10px 14px; min-height: 42px; border-radius: 11px;
+  border: 1.5px solid rgba(255,255,255,.2); background: rgba(50,26,40,.8);
+}
+:root[data-theme="light"] .petty-btn { color: #2a141f; background: #fff; border-color: rgba(0,0,0,.14); }
+.petty-btn:hover:not(:disabled) { border-color: var(--game-accent); }
+.petty-btn:disabled { opacity: .4; cursor: default; }
+.petty-btn.prim { background: var(--game-accent); border-color: var(--game-accent); color: #fff; }
+.petty-btn.ziel { background: rgba(201,79,124,.3); }
+.petty-btn.sym { font-size: 16px; }
+.petty-btn.sym.aus { opacity: .35; }
+.petty-btn.ohne { background: rgba(255,207,92,.25); border-color: var(--petty-aktiv); color: inherit; }
+.petty-btn.mirror { background: rgba(120,180,255,.25); }
+.petty-btn.karte { background: rgba(60,32,48,.85); }
+
+/* ── Raum-Box (Ausklapp-Leiste) ── */
+.petty-side-raum { padding: 4px 2px; }
+.petty-side-raum h2 { font-size: 15px; margin: 0 0 4px; }
+.petty-room-code strong { font-size: 22px; letter-spacing: 2px; font-family: "Instrument Serif", serif; }
+
+/* ── Aktionstext direkt unter den gelegten Karten (Tischmitte) ── */
+.petty-tablelog {
+  position: absolute; left: 50%; top: 59%; transform: translateX(-50%);
+  max-width: min(92%, 460px); z-index: 12; pointer-events: none; text-align: center;
+  font-size: 14px; font-weight: 600; line-height: 1.25; padding: 7px 14px; border-radius: 12px;
+  background: rgba(18,8,13,.74); color: #fff; border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .petty-tablelog { background: rgba(255,255,255,.88); color: #2a141f; border-color: rgba(0,0,0,.12); }
+
+/* ── Verlauf (Ausklapp-Leiste) ── */
+.petty-verlauf { display: flex; flex-direction: column; gap: 4px; font-size: 13px; max-height: 58vh; }
+.petty-vl { padding: 5px 9px; border-radius: 8px; background: rgba(255,255,255,.06); }
+:root[data-theme="light"] .petty-vl { background: rgba(0,0,0,.05); }
+
+/* ── Kartengesicht in der eigenen Hand (BFKartenHand rendert .bf-hk.<klasse>) ── */
+.bf-hk.petty-k { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding: 18px 6px 8px; text-align: center; border-radius: inherit; overflow: hidden; color: #fff; }
+.petty-k .pk-band { position: absolute; top: 0; left: 0; right: 0; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; padding: 3px 0; background: rgba(0,0,0,.3); }
+.petty-k .pk-ico { font-size: 30px; line-height: 1.1; margin-top: 4px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.petty-k .pk-ico.big { font-size: 46px; }
+.petty-k .pk-name { font-size: 11.5px; font-weight: 700; line-height: 1.12; }
+.petty-k .pk-flavor { font-size: 9px; font-style: italic; line-height: 1.18; opacity: .82; padding: 0 2px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.petty-k .pk-pip { position: absolute; bottom: 3px; right: 5px; font-size: 11px; opacity: .45; }
+.petty-k.k-symbol { background: linear-gradient(165deg, #2e3f5c, #18223a); }
+.petty-k.k-chip   { background: linear-gradient(165deg, #4a3516, #2a1f0c); color: #ffe7bd; }
+.petty-k.k-hand   { background: linear-gradient(165deg, #164a37, #0c2a20); color: #c8f7e2; }
+.petty-k.k-vote   { background: linear-gradient(165deg, #3a1856, #1f0c2e); color: #e8c8ff; }
+.petty-k.k-duell  { background: linear-gradient(165deg, #4a1830, #2a0c1b); color: #ffc8dc; }
+.petty-k.k-chaos  { background: linear-gradient(165deg, #4a4016, #2a260c); color: #f5efbd; }
+
+/* Dunkle Töne für die Ausklapp-Leiste (Fenster hängt an body) */
+body { --bfk-akzent: var(--game-accent); --bfk-grund: #1b0f16; --bfk-flaeche: #26151f; --bfk-linie: rgba(255,255,255,.14); --bfk-text: #f3e9ef; }
+:root[data-theme="light"] body { --bfk-grund: #fff; --bfk-flaeche: #faf3f6; --bfk-linie: rgba(0,0,0,.12); --bfk-text: #2a141f; }
+
+/* ── 2D-Tisch, wenn WebGL fehlt oder der Kontext verloren ging (render3d.js setzt .no3d) ──
+   Filz liegt immer unter der Leinwand: auch wenn render3d.js gar nicht lädt, bleibt es nicht weiß. */
+.table-wrap, html body .table-wrap.bfa-tisch-rahmen { background: radial-gradient(ellipse at 50% 45%, #6b2440, #3c1224 62%, #120609) !important; }
+.table-wrap.no3d canvas { visibility: hidden; }
+.petty-t2d { display: none; }
+.table-wrap.no3d .petty-t2d {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%);
+  display: flex; gap: 14px; z-index: 5; pointer-events: none;
+}
+.petty-t2d-k {
+  width: 88px; height: 122px; border-radius: 10px; border: 2px solid #e07aa3;
+  background: #5a1f33; color: #f6d8e4; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12px; font-weight: 600; text-align: center; padding: 6px; line-height: 1.15;
+}
+.petty-t2d-k .t2d-emo { font-size: 34px; line-height: 1; }
+.petty-t2d-k b { font-size: 13px; padding: 1px 9px; border-radius: 10px; background: rgba(0,0,0,.45); color: #fff; }

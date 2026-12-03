@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hellhound – Kartenübersicht</title>
+  <meta name="description" content="Alle Karten von Hellhound auf einen Blick.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./button.svg" type="image/svg+xml">
+  <script>try{var m=localStorage.getItem('brettspiele.themeMode')||'auto';var d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <style>
+    :root {
+      --bg: #f6efe8; --panel: #fffaf5; --ink: #2a1d1a; --muted: #7a6560; --line: #e4d4c8;
+      --dressur: #d9480f; --trick: #0f8b8d; --knurren: #7b3fbf; --hund: #b0302a;
+      --plus: #c92a2a; --minus: #1971c2; --chip: #f1e4da;
+    }
+    :root[data-theme="dark"] {
+      --bg: #140c0c; --panel: #21141380; --ink: #f3e7e2; --muted: #b29a93; --line: #3a2522;
+      --dressur: #ff7a3c; --trick: #3cc6c0; --knurren: #b48cff; --hund: #ff5a4a;
+      --plus: #ff6b5b; --minus: #6cb6ff; --chip: #2d1d1b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 16px 10px; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    h1 a { color: inherit; text-decoration: none; }
+    .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .bar button { border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+    .bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .bar input { flex: 1 1 160px; min-width: 0; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; }
+    .count { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+    h2 { font-size: 16px; margin: 22px 0 10px; color: var(--muted); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card { --c: var(--dressur); background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .card.trick { --c: var(--trick); } .card.knurren { --c: var(--knurren); } .card.hund { --c: var(--hund); }
+    .meta { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--c); font-weight: 700; }
+    .meta span:last-child { color: var(--muted); font-weight: 400; }
+    .name { font-weight: 700; font-size: 16px; line-height: 1.25; }
+    .rule { font-size: 14px; }
+    .quip { font-style: italic; color: var(--muted); font-size: 14px; margin-top: auto; }
+    .vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .val { border: 1px dashed var(--line); border-radius: 8px; text-align: center; padding: 3px 0; font-size: 12px; color: var(--muted); }
+    .val b { display: block; font-size: 17px; color: var(--muted); }
+    .val.set { border-style: solid; background: var(--chip); }
+    .val.set b { color: var(--ink); }
+    .val.pos b { color: var(--plus); } .val.neg b { color: var(--minus); }
+    .swatch { width: 18px; height: 18px; border-radius: 50%; display: inline-block; vertical-align: -3px; margin-right: 6px; border: 1px solid var(--line); }
+    .legend { color: var(--muted); font-size: 13px; margin: 0; }
+    @media (max-width: 600px) { header { position: static; } .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+    .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="./">🔥 Hellhound</a> · Karten</h1>
+    <div class="bar" id="phaseBar"></div>
+    <div class="bar" id="typeBar" style="margin-top:6px"></div>
+    <div class="bar" style="margin-top:6px"><input id="q" type="search" placeholder="Suchen …" aria-label="Karten durchsuchen"></div>
+    <div class="count" id="count"></div>
+  </header>
+  <main>
+    <p class="legend">Werte: 🔥 Glut · 🦷 Biss · 🐾 Sturkopf · 🌑 Rudel. Rot = höllisch, blau = brav. Gestrichelte Felder bleiben frei – dort scheint der alte Wert durch.</p>
+    <div id="out"></div>
+  </main>
+  <script src="./cards.js?v=20261019-eigen"></script>
+  <script src="./cards/de.js?v=20261012f"></script>
+  <script>
+  (function () {
+    "use strict";
+    var C = window.HH_CARDS, T = window.HH_TEXT.de;
+    var PHASES = { 1: "Welpe", 2: "Junghund", 3: "Höllenhund" };
+    var TYPES = { dressur: "Dressur", trick: "Trick", knurren: "Knurren" };
+    var ICON = { glut: "🔥", biss: "🦷", stur: "🐾", rudel: "🌑" };
+    var state = { phase: "all", type: "all", q: "" };
+    try { var saved = JSON.parse(localStorage.getItem("hellhound.gallery") || "{}"); if (saved.phase) state.phase = saved.phase; if (saved.type) state.type = saved.type; } catch (e) {}
+
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); }
+    function bar(el, key, opts) {
+      el.innerHTML = opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(state[key]) === String(o[0])) + '">' + esc(o[1]) + "</button>"; }).join("");
+      el.onclick = function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        state[key] = b.dataset.v; save(); draw();
+      };
+    }
+    function save() { try { localStorage.setItem("hellhound.gallery", JSON.stringify({ phase: state.phase, type: state.type })); } catch (e) {} }
+
+    function cardHtml(c) {
+      var t = T[c.id] || {};
+      var body;
+      if (c.type === "dressur") {
+        body = '<div class="vals">' + C.FIELDS.map(function (f) {
+          if (!(f in c.v)) return '<div class="val" title="frei"><b>·</b>' + ICON[f] + "</div>";
+          var v = c.v[f];
+          return '<div class="val set ' + (v > 0 ? "pos" : v < 0 ? "neg" : "") + '"><b>' + (v > 0 ? "+" : "") + v + "</b>" + ICON[f] + "</div>";
+        }).join("") + "</div>";
+      } else body = '<div class="rule">' + esc(t.t || "") + "</div>";
+      return '<article class="card ' + c.type + '"><div class="meta"><span>' + TYPES[c.type] + "</span><span>" + c.id + "</span></div>" +
+        '<div class="name">' + esc(t.n || c.id) + "</div>" + body + (t.d ? '<div class="quip">' + esc(t.d) + "</div>" : "") + "</article>";
+    }
+    function houndHtml(h) {
+      var t = T[h.id] || {};
+      return '<article class="card hund"><div class="meta"><span>Hund</span><span>' + h.id + "</span></div>" +
+        '<div class="name"><span class="swatch" style="background:' + h.color + '"></span>' + esc(t.n || h.id) + "</div>" +
+        (t.d ? '<div class="quip">' + esc(t.d) + "</div>" : "") + "</article>";
+    }
+    function match(id) {
+      if (!state.q) return true;
+      var t = T[id] || {};
+      return ((t.n || "") + " " + (t.t || "") + " " + (t.d || "")).toLowerCase().indexOf(state.q) >= 0;
+    }
+
+    function draw() {
+      bar(document.getElementById("phaseBar"), "phase", [["all", "Alle"], ["1", "Welpe"], ["2", "Junghund"], ["3", "Höllenhund"], ["h", "Hunde"]]);
+      bar(document.getElementById("typeBar"), "type", [["all", "Alle Typen"], ["dressur", "Dressur"], ["trick", "Trick"], ["knurren", "Knurren"]]);
+      document.getElementById("typeBar").style.display = state.phase === "h" ? "none" : "";
+      var html = "", n = 0;
+      if (state.phase === "all" || state.phase === "h") {
+        var hs = C.hounds.filter(function (h) { return match(h.id); });
+        if (hs.length && (state.phase === "h" || state.type === "all")) { n += hs.length; html += "<h2>Hunde (" + hs.length + ")</h2><div class=\"grid\">" + hs.map(houndHtml).join("") + "</div>"; }
+      }
+      if (state.phase !== "h") {
+        [1, 2, 3].forEach(function (p) {
+          if (state.phase !== "all" && String(p) !== state.phase) return;
+          Object.keys(TYPES).forEach(function (ty) {
+            if (state.type !== "all" && ty !== state.type) return;
+            var list = C.cards.filter(function (c) { return c.phase === p && c.type === ty && match(c.id); });
+            if (!list.length) return;
+            n += list.length;
+            html += "<h2>" + PHASES[p] + " · " + TYPES[ty] + " (" + list.length + ")</h2><div class=\"grid\">" + list.map(cardHtml).join("") + "</div>";
+          });
+        });
+      }
+      document.getElementById("out").innerHTML = html || '<p class="empty">Keine Karten gefunden.</p>';
+      document.getElementById("count").textContent = n + " Karten angezeigt · insgesamt " + C.cards.length + " Spielkarten + " + C.hounds.length + " Hunde";
+    }
+    document.getElementById("q").addEventListener("input", function () { state.q = this.value.trim().toLowerCase(); draw(); });
+    draw();
+  })();
+  </script>
+</body>
+</html>

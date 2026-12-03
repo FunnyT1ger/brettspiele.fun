@@ -1,0 +1,50 @@
+/* BFMinispiele — Oberfläche für den eigenständigen Minispiel-Modus (BFMinispiele.modus/starten)
+   und Grundstil der Bühne. Farben per Variablen überschreibbar (z. B. am Ziel-Element). */
+.bfmini{ --bfmini-bg:#16121c; --bfmini-karte:#221b2b; --bfmini-ink:#f3ecdf; --bfmini-leise:#a99fb5; --bfmini-akzent:#ff2d4a; --bfmini-rand:rgba(255,255,255,.12);
+  position:relative; display:flex; align-items:center; justify-content:center; min-height:100%; width:100%;
+  background:var(--bfmini-bg); color:var(--bfmini-ink); font:600 16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; box-sizing:border-box; padding:16px; }
+.bfmini *{ box-sizing:border-box }
+.bfmini-karte{ width:min(460px,100%); background:var(--bfmini-karte); border:1px solid var(--bfmini-rand); border-radius:18px; padding:22px; text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.35) }
+.bfmini-karte.breit{ width:min(820px,100%) }
+.bfmini-karte h2{ margin:4px 0 10px; font-size:24px }
+.bfmini-karte p{ color:var(--bfmini-leise); margin:0 0 14px }
+.bfmini-ico{ font-size:46px; line-height:1 }
+.bfmini-dran{ display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; font-weight:800 }
+.bfmini-dran i,.bfmini-tabelle i{ display:inline-block; width:14px; height:14px; border-radius:50%; flex:none }
+.bfmini-quelle{ font-size:12px; color:var(--bfmini-leise); margin-bottom:12px }
+.bfmini-knopf{ display:block; width:100%; margin-top:10px; padding:15px; border:0; border-radius:14px; cursor:pointer;
+  background:var(--bfmini-akzent); color:#fff; font-weight:800; font-size:18px; line-height:1; font-family:inherit }
+.bfmini-knopf.leise{ background:transparent; border:1px solid var(--bfmini-rand); color:var(--bfmini-ink); font-size:15px }
+.bfmini-wahl{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:6px 0 14px }
+.bfmini-kachel{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 10px; border-radius:14px; cursor:pointer;
+  border:1px solid var(--bfmini-rand); background:rgba(255,255,255,.04); color:var(--bfmini-ink); font-family:inherit }
+.bfmini-kachel:hover,.bfmini-kachel:focus-visible{ border-color:var(--bfmini-akzent); outline:none; transform:translateY(-2px) }
+.bfmini-kachel b{ font-size:16px } .bfmini-kachel small{ color:var(--bfmini-leise); font-size:12px }
+.bfmini-tabelle{ display:flex; flex-direction:column; gap:6px; text-align:left; margin:6px 0 4px }
+.bfmini-tabelle > div{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.05) }
+.bfmini-tabelle small{ color:var(--bfmini-leise); margin-left:4px }
+.bfmini-tabelle span{ margin-left:auto; font-weight:800 }
+.bfmini-cd{ font-size:min(30vw,180px); font-weight:900; animation:bfminiPop .6s ease }
+.bfmini-cd.los{ color:var(--bfmini-akzent) }
+@keyframes bfminiPop{ from{ transform:scale(1.6); opacity:0 } to{ transform:scale(1); opacity:1 } }
+.bfmini-flaeche{ position:absolute; inset:0 }
+
+/* Bühne: in diese Fläche zeichnet das Minispiel (auch in Gruftgesindel) */
+.bfmini-buehne{ overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  color:var(--bfmini-ink,#f3ecdf); font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
+.bfmini-cv{ position:absolute; inset:0; width:100%; height:100%; display:block }
+/* kleine Bausteine, die Minispiele benutzen dürfen */
+.bfmini-hud{ position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top,0px) + 10px); display:flex; justify-content:center; gap:14px;
+  font-weight:800; font-size:18px; pointer-events:none; z-index:3; text-shadow:0 2px 6px rgba(0,0,0,.6) }
+.bfmini-hud > span{ background:rgba(0,0,0,.35); padding:6px 12px; border-radius:999px }
+.bfmini-mitte{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:70px 16px 20px }
+.bfmini-gross{ padding:18px 28px; min-width:180px; border:0; border-radius:18px; background:var(--bfmini-akzent,#ff2d4a); color:#fff;
+  font:900 22px/1 system-ui,sans-serif; cursor:pointer; touch-action:manipulation }
+.bfmini-gross:disabled{ opacity:.45; cursor:default }
+.bfmini-meldung{ min-height:1.4em; font-weight:800; font-size:18px; text-align:center }
+/* Kurzmodus: das echte Spiel als iframe über die ganze Bühne + Abbrechen-Knopf */
+.bfmini-kurz{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000 }
+.bfmini-kurz-raus{ position:absolute; z-index:5; left:calc(env(safe-area-inset-left,0px) + 10px); top:calc(env(safe-area-inset-top,0px) + 10px);
+  width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.55); color:#fff;
+  font:800 18px/1 system-ui,sans-serif; cursor:pointer; touch-action:manipulation }

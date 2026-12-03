@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de" data-game="augury">
+<head>
+<meta charset="utf-8">
+  <!-- three.js sofort mitladen (Wartezeit am Handy), gleiche URL wie im Import von tisch3d/three-global.js -->
+  <script src="../../assets/nachladen.js?v=20261018-3x"></script><link rel="modulepreload" href="../../assets/vendor/three/three.module.min-0.164.1.js"><link rel="modulepreload" href="../../assets/vendor/three/GLTFLoader-0.164.1.js">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="augur.pageTitle">Augury – brettspiele.fun</title>
+<meta name="description" content="Augury – Stichspiel am 3D-Tisch: Sag voraus, wie viele Stiche du machst. Mit Sehern, Nebel und Omen, online mit Freunden oder gegen KI, 3–6 Spieler.">
+<link rel="icon" href="./button.svg" type="image/svg+xml">
+<script>try{let m=localStorage.getItem('brettspiele.themeMode')||'auto';let d=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=m==='auto'?(d?'dark':'light'):m}catch(e){document.documentElement.dataset.theme='dark'}</script>
+
+<script src="../../assets/runtime-config.js?v=20261001"></script>
+<script src="../../assets/i18n/de.js?v=20261018-laedt"></script><script src="../../assets/i18n/en.js?v=20261018-laedt"></script><script src="../../assets/i18n/fr.js?v=20261018-laedt"></script><script src="../../assets/i18n/es.js?v=20261018-laedt"></script><script src="../../assets/i18n/it.js?v=20261018-laedt"></script><script src="../../assets/i18n/ru.js?v=20261018-laedt"></script><script src="../../assets/i18n/zh.js?v=20261018-laedt"></script><script src="../../assets/i18n/ja.js?v=20261018-laedt"></script>
+<script src="i18n/de.js?v=20261026k"></script><script src="i18n/en.js?v=20261026k"></script><script src="i18n/fr.js?v=20261026k"></script><script src="i18n/es.js?v=20261026k"></script><script src="i18n/it.js?v=20261026k"></script><script src="i18n/ru.js?v=20261026k"></script><script src="i18n/zh.js?v=20261026k"></script><script src="i18n/ja.js?v=20261026k"></script>
+<script src="../../assets/menu/i18n.js?v=20261017m"></script>
+<script src="../../assets/i18n.js?v=20261001"></script>
+<script src="../../assets/auth.js?v=20261001"></script>
+<script src="../../assets/consent.js?v=20261017-unten"></script>
+
+<link rel="stylesheet" href="../../assets/game-chrome.css?v=20261111-dropdown3">
+<link rel="stylesheet" href="../../assets/menu/menu.css?v=20261123-lobby">
+<link rel="stylesheet" href="../../assets/menu/klapp.css?v=20261017r11">
+<link rel="stylesheet" href="../../assets/tisch3d/ansicht.css?v=20261018-unten">
+<link rel="stylesheet" href="../../assets/tisch3d/karten-hand.css?v=20261019-hand">
+<link rel="stylesheet" href="./styles.css?v=20261026i">
+</head>
+<body>
+
+<div class="game-top-actions">
+  <select class="game-language-select" data-language-select aria-label="Sprache"></select>
+  <button class="game-theme-toggle" id="themeToggle" type="button">Theme</button>
+</div>
+
+<div class="app">
+  <!-- Kopfzeile der Spielansicht (BFAnsicht, nur im Spiel sichtbar) -->
+  <header class="top au-top">
+    <div class="brand"><div class="logo"><img src="./button.svg" alt=""></div>
+      <div><h1 data-i18n="augur.title">Augury</h1><div class="subtitle" data-i18n="augur.subtitle">Deute die Zeichen – sag deine Stiche voraus.</div></div>
+    </div>
+    <div id="klappLeiste" class="klapp-host"></div>
+  </header>
+
+  <!-- Menü / Lobby / Ergebnis: gemeinsame Bibliothek (BFRaum, assets/menu/) -->
+  <section id="menu" class="au-menu"></section>
+
+  <!-- Spiel -->
+  <section id="spiel" class="au-spiel hidden">
+    <div id="tisch" class="au-tisch">
+      <canvas id="table3d" aria-label="3D-Tisch"></canvas>
+      <div id="wertung" class="au-wertung" hidden></div>
+    </div>
+    <div id="spielerListe" class="au-liste"></div>
+    <div id="infoLeiste" class="au-info"></div>
+    <p id="status" class="au-status"></p>
+    <div id="aktionen" class="au-aktionen" hidden></div>
+    <button type="button" class="au-fs" id="fsBtn" aria-pressed="false" title="Vollbild" data-i18n-title="augur.fullscreen" aria-label="Vollbild" data-i18n-aria="augur.fullscreen">⛶</button>
+  </section>
+
+  <!-- Inhalte der Ausklapp-Leiste (Regel 11) -->
+  <div class="au-ablage">
+    <div id="blatt" class="au-blatt-box"></div>
+    <div id="raumBox" class="au-raum">
+      <p><span data-i18n="augur.room">Raum</span> <strong id="raumOut">—</strong></p>
+      <button type="button" id="inviteBtn" data-i18n="augur.invite">🔗 Einladungslink kopieren</button>
+    </div>
+    <div id="regelnBox" class="au-regeln">
+      <h2 data-i18n="augur.rules.title">So geht Augury</h2>
+      <p data-i18n="augur.rules.goal">Sag in jeder Runde genau voraus, wie viele Stiche du machst. Treffer bringen Punkte, Abweichungen kosten.</p>
+      <h3 data-i18n="augur.rules.cardsT">Die Karten (64)</h3>
+      <ul>
+        <li data-i18n="augur.rules.cards">52 Zahlenkarten in vier Farben – Sonne, Mond, Sterne, Wolken – mit den Werten 1 bis 13.</li>
+        <li data-i18n="augur.rules.seer">4 Seher: Der erste ausgespielte Seher gewinnt den Stich.</li>
+        <li data-i18n="augur.rules.mist">4 Nebel: verlieren immer. Liegen nur Nebel (und Omen) im Stich, gewinnt der erste Nebel.</li>
+        <li data-i18n="augur.rules.omen">4 Omen: verlieren den Stich. Wer ein Omen spielt, darf sofort seine Vorhersage um 1 erhöhen oder senken (nie unter 0, nie über die Kartenzahl).</li>
+      </ul>
+      <h3 data-i18n="augur.rules.roundT">Ablauf einer Runde</h3>
+      <ul>
+        <li data-i18n="augur.rules.pyramid">Pyramide: Runde 1 mit 1 Karte, dann jede Runde eine mehr bis zum Maximum (64 ÷ Spielerzahl), danach wieder abwärts bis 1.</li>
+        <li data-i18n="augur.rules.trump">Trumpf: Die oberste Karte des Reststapels wird aufgedeckt und bestimmt die Trumpffarbe. Ist sie eine Sonderkarte oder bleibt kein Stapel übrig, gibt es keinen Trumpf.</li>
+        <li data-i18n="augur.rules.bid">Vorhersage: reihum links vom Geber. Der Geber sagt zuletzt an und darf nicht so ansagen, dass die Summe aller Ansagen der Kartenzahl entspricht.</li>
+        <li data-i18n="augur.rules.play">Stiche: Wer links vom Geber sitzt, spielt aus; danach der Gewinner des letzten Stichs. Farbe muss bedient werden, Sonderkarten dürfen immer gespielt werden.</li>
+        <li data-i18n="augur.rules.win">Die höchste Karte der ausgespielten Farbe gewinnt, Trumpf schlägt Farbe. Beginnt ein Stich mit Sonderkarten, bestimmt die erste Zahlenkarte die Farbe.</li>
+      </ul>
+      <h3 data-i18n="augur.rules.scoreT">Wertung</h3>
+      <ul>
+        <li data-i18n="augur.rules.hit">Getroffen: 10 Punkte + 5 je Stich.</li>
+        <li data-i18n="augur.rules.miss">Daneben: −5 Punkte je Stich Abweichung.</li>
+        <li data-i18n="augur.rules.bonus">Bonus +5: In Runden ab 5 Karten 0 angesagt (und nicht per Omen geändert) und keinen Stich gemacht.</li>
+        <li data-i18n="augur.rules.end">Nach der letzten Pyramidenrunde gewinnt, wer die meisten Punkte hat.</li>
+      </ul>
+      <p class="muted" data-i18n="augur.rules.players">3–6 Spieler; freie Plätze übernehmen KI-Gegner.</p>
+    </div>
+  </div>
+</div>
+
+<div class="au-toast" id="toast" role="status"></div>
+
+<script src="../../assets/sounds/sound.js?v=20261001"></script>
+<script src="../../assets/game-chrome.js?v=20261018-klick"></script>
+<script src="../../assets/tisch3d/tisch3d.js?v=20261026-augur"></script>
+<script src="../../assets/netz.js?v=20261016y"></script>
+<script src="../../assets/gamekit.js?v=20261016y"></script>
+<script src="../../assets/menu/menu.js?v=20261123-lobby"></script>
+<script src="../../assets/menu/raum.js?v=20261017m"></script>
+<script src="../../assets/tisch3d/vollbild.js?v=20261018-platz"></script>
+<script src="../../assets/menu/klapp.js?v=20261017r11"></script>
+<script src="../../assets/tisch3d/ansicht.js?v=20261017r12c"></script>
+<script src="../../assets/tisch3d/karten-ziehen.js?v=20261019-hand"></script>
+<script src="../../assets/tisch3d/karten-anim.js?v=20261014ka"></script>
+<script src="../../assets/tisch3d/karten-hand.js?v=20261019-hand"></script>
+<script src="../../assets/tisch3d/karten.js?v=20261017kh"></script>
+<!-- Augury: Regeln, KI, Kartenbilder (in dieser Reihenfolge) -->
+<script src="./logic.js?v=20261026i"></script>
+<script src="./ki.js?v=20261026i"></script>
+<script src="./karten/bilder.js?v=20261026i"></script>
+<script src="./karten/gesicht.js?v=20261026i"></script>
+<!-- three.js über die gemeinsame Bibliothek, danach 3D-Tisch und Spiel -->
+<script type="module" src="../../assets/tisch3d/three-global.js?v=20261018-nachladen" data-danach="render3d.js?v=20261026k game.js?v=20261026k"></script>
+</body>
+</html>

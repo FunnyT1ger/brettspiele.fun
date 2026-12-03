@@ -1,0 +1,96 @@
+{
+  "comingSoon": false,
+  "title": {
+    "de": "Tessera",
+    "en": "Tessera",
+    "fr": "Tessera",
+    "es": "Tessera",
+    "it": "Tessera",
+    "ru": "Tessera",
+    "zh": "Tessera",
+    "ja": "Tessera"
+  },
+  "subtitle": {
+    "de": "Plättchen-Legespiel in vier 3D-Welten",
+    "en": "Tile-laying game in four 3D worlds"
+  },
+  "description": {
+    "de": "Lege Plättchen an und lass eine echte 3D-Welt wachsen – als Inselwelt, Weltraumkolonie, Märchenwald oder Unterwasserreich. Setze deine Figuren klug, vollende Siedlungen, Wege und Wahrzeichen und punkte. 2–6 Spieler, online oder gegen Bots.",
+    "en": "Place tiles and grow a real 3D world – an island realm, a space colony, an enchanted forest or an underwater kingdom. Place your figures wisely, complete settlements, routes and landmarks and score. 2–6 players, online or against bots."
+  },
+  "players": {
+    "de": "2–6 Spieler",
+    "en": "2–6 players"
+  },
+  "minutes": "30–45",
+  "category": "Community",
+  "tags": [
+    "3D",
+    "Bots",
+    "Online",
+    "Legespiel"
+  ],
+  "image": "button.svg",
+  "accent": "#22b8c8",
+  "theme": "tessera",
+  "order": 999,
+  "license": {
+    "inherit": true,
+    "holder": "b4mb3l",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  },
+  "chromeCheck": [
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3500
+      }
+    ],
+    [
+      {
+        "wait": 2500
+      },
+      {
+        "click": "[data-bfm=erstellen]"
+      },
+      {
+        "wait": 3000
+      },
+      {
+        "click": "[data-bfm=los]"
+      },
+      {
+        "wait": 5000
+      }
+    ]
+  ],
+  "models": [
+    "meeple-01-zauberer-stand",
+    "meeple-02-roboter-stand",
+    "meeple-03-pirat-stand",
+    "meeple-04-astronaut-stand",
+    "meeple-05-koch-stand",
+    "meeple-06-ninja-stand",
+    "meeple-07-wikinger-stand",
+    "meeple-08-ritter-stand",
+    "meeple-09-cowgirl-stand",
+    "meeple-10-alien-stand",
+    "meeple-11-detektiv-stand",
+    "meeple-12-taucher-stand",
+    "meeple-13-koenigin-stand",
+    "meeple-14-rockstar-stand",
+    "meeple-15-feuerwehr-stand",
+    "meeple-16-yeti-stand",
+    "meeple-17-pharao-stand",
+    "meeple-18-pilot-stand",
+    "meeple-19-vampir-stand",
+    "meeple-20-superheldin-stand"
+  ]
+}

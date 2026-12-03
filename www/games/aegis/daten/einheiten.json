@@ -1,0 +1,603 @@
+{
+ "_info": "Einheiten von Aegis. schaden = Grundschaden Rang 1 / Stufe 1, tempo = Angriffe pro Sekunde, reichweite in Feldern. aktiv:false = entworfen, aber noch nicht im Spiel. deckpunkte = Kosten im Punktebudget-Modus.",
+ "lanze": {
+  "aktiv": true,
+  "rolle": "einzel",
+  "symbol": "🗡️",
+  "farbe": "#e0b04a",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Lanzenträgerin",
+   "en": "Lancer"
+  },
+  "text": {
+   "de": "Wirft Lanzen auf den vordersten Gegner. Zuverlässig in jeder Lage.",
+   "en": "Hurls lances at the foremost foe. Reliable in any situation."
+  },
+  "synergie": {
+   "de": "Profitiert stark vom Herold.",
+   "en": "Benefits greatly from the Herald."
+  },
+  "schaden": 24,
+  "tempo": 1.0,
+  "reichweite": 5.5
+ },
+ "titan": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "🏹",
+  "farbe": "#c2632f",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Titanenjägerin",
+   "en": "Titan Hunter"
+  },
+  "text": {
+   "de": "Schwere Pfeile: dreieinhalbfacher Schaden gegen Bosse, durchschlägt Rüstung.",
+   "en": "Heavy arrows: three and a half times damage to bosses, pierces armour."
+  },
+  "synergie": {
+   "de": "Mit Frostorakel bleibt der Boss länger in Reichweite.",
+   "en": "With the Frost Oracle, bosses stay in range longer."
+  },
+  "schaden": 18,
+  "tempo": 0.8,
+  "reichweite": 6,
+  "boss": {
+   "faktor": 3.5,
+   "durchschlag": true
+  }
+ },
+ "glut": {
+  "aktiv": true,
+  "rolle": "flaeche",
+  "symbol": "🔥",
+  "farbe": "#ff6a2a",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Glutmagier",
+   "en": "Ember Mage"
+  },
+  "text": {
+   "de": "Feuerkugeln, die auch Gegner in der Nähe treffen.",
+   "en": "Fireballs that also scorch nearby foes."
+  },
+  "synergie": {
+   "de": "Stark gegen Irrlicht-Schwärme und Schwarmmutter.",
+   "en": "Strong against wisp swarms and the Brood Mother."
+  },
+  "schaden": 16,
+  "tempo": 0.7,
+  "reichweite": 4.8,
+  "flaeche": {
+   "radius": 1.3,
+   "anteil": 0.7
+  }
+ },
+ "frost": {
+  "aktiv": true,
+  "rolle": "kontrolle",
+  "symbol": "❄️",
+  "farbe": "#7fd4ff",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Frostorakel",
+   "en": "Frost Oracle"
+  },
+  "text": {
+   "de": "Verlangsamt Gegner. Höherer Rang friert stärker.",
+   "en": "Slows enemies. Higher ranks chill harder."
+  },
+  "synergie": {
+   "de": "Gift und Glut wirken länger, wenn Gegner langsamer sind.",
+   "en": "Poison and fire work longer on slowed foes."
+  },
+  "schaden": 8,
+  "tempo": 0.9,
+  "reichweite": 4.2,
+  "verlangsamen": {
+   "faktor": 0.22,
+   "proRang": 0.05,
+   "max": 0.6,
+   "dauer": 2.0
+  }
+ },
+ "schlange": {
+  "aktiv": true,
+  "rolle": "gift",
+  "symbol": "🐍",
+  "farbe": "#5fcf5a",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Vipernpriesterin",
+   "en": "Viper Priestess"
+  },
+  "text": {
+   "de": "Vergiftet Gegner. Gift ignoriert Rüstung und stapelt sich von mehreren Priesterinnen.",
+   "en": "Poisons enemies. Poison ignores armour and stacks across priestesses."
+  },
+  "synergie": {
+   "de": "Ideal gegen Panzerkäfer, stark mit Frostorakel.",
+   "en": "Ideal against Shellbacks, strong with the Frost Oracle."
+  },
+  "schaden": 5,
+  "tempo": 0.9,
+  "reichweite": 5,
+  "gift": {
+   "dps": 12,
+   "dauer": 4
+  }
+ },
+ "donner": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "⚡",
+  "farbe": "#b98cff",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Donnerweber",
+   "en": "Stormweaver"
+  },
+  "text": {
+   "de": "Kettenblitz: springt auf weitere Gegner, mit jedem zweiten Rang einen mehr.",
+   "en": "Chain lightning: jumps to more foes, one more every second rank."
+  },
+  "synergie": {
+   "de": "Je dichter die Gegner, desto besser – Frostorakel staut sie.",
+   "en": "The denser the crowd the better – the Frost Oracle bunches them up."
+  },
+  "schaden": 14,
+  "tempo": 0.75,
+  "reichweite": 5,
+  "kette": {
+   "spruenge": 2,
+   "abfall": 0.8,
+   "radius": 2.4
+  }
+ },
+ "herold": {
+  "aktiv": true,
+  "rolle": "unterstuetzung",
+  "symbol": "🎺",
+  "farbe": "#f5d36b",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Herold",
+   "en": "Herald"
+  },
+  "text": {
+   "de": "Greift nicht an. Benachbarte Einheiten (oben, unten, links, rechts) greifen schneller an.",
+   "en": "Does not attack. Adjacent units (up, down, left, right) attack faster."
+  },
+  "synergie": {
+   "de": "In die Mitte stellen – bis zu vier Nachbarn profitieren.",
+   "en": "Place in the middle – up to four neighbours benefit."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 0,
+  "unterstuetzung": {
+   "tempo": 0.14,
+   "proRang": 0.05
+  }
+ },
+ "brunnen": {
+  "aktiv": true,
+  "rolle": "mana",
+  "symbol": "💧",
+  "farbe": "#4fb3ff",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Brunnengeist",
+   "en": "Wellspring"
+  },
+  "text": {
+   "de": "Greift nicht an, erzeugt aber regelmäßig Mana.",
+   "en": "Does not attack but generates mana regularly."
+  },
+  "synergie": {
+   "de": "Früh beschwören, später Verstärken bezahlen.",
+   "en": "Summon early, pay for empowering later."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 0,
+  "mana": {
+   "menge": 3,
+   "proRang": 3,
+   "intervall": 5
+  }
+ },
+ "bolzen": {
+  "aktiv": true,
+  "rolle": "einzel",
+  "symbol": "🎯",
+  "farbe": "#9b8a6a",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Bolzenwerk",
+   "en": "Bolt Engine"
+  },
+  "text": {
+   "de": "Langsame, schwere Bolzen mit Chance auf vierfachen Schaden.",
+   "en": "Slow, heavy bolts with a chance for quadruple damage."
+  },
+  "synergie": {
+   "de": "Runenstein erhöht die Krit-Chance.",
+   "en": "The Runestone raises its crit chance."
+  },
+  "schaden": 60,
+  "tempo": 0.35,
+  "reichweite": 6.5,
+  "krit": {
+   "chance": 0.2,
+   "mult": 4
+  }
+ },
+ "sturm": {
+  "aktiv": true,
+  "rolle": "einzel",
+  "symbol": "🌪️",
+  "farbe": "#a6e3c7",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Windschützin",
+   "en": "Gale Archer"
+  },
+  "text": {
+   "de": "Sehr schnell; wird beim Dauerfeuer immer schneller.",
+   "en": "Very fast; keeps speeding up under sustained fire."
+  },
+  "synergie": {
+   "de": "Herold und Schmied machen sie zur Hauptwaffe.",
+   "en": "Herald and Forgemaster turn her into a main weapon."
+  },
+  "schaden": 8,
+  "tempo": 2.4,
+  "reichweite": 5,
+  "wirbel": {
+   "proSchuss": 0.08,
+   "max": 0.8,
+   "abbau": 1.5
+  }
+ },
+ "erdbrecher": {
+  "aktiv": true,
+  "rolle": "flaeche",
+  "symbol": "🪨",
+  "farbe": "#a0703c",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Erdbrecher",
+   "en": "Earthbreaker"
+  },
+  "text": {
+   "de": "Stampft: Flächenschaden und kurzes Betäuben, doppelt gegen Verlangsamte.",
+   "en": "Stomps: area damage and a short stun, double against slowed foes."
+  },
+  "synergie": {
+   "de": "Mit Frostorakel oder Eisgolem.",
+   "en": "With Frost Oracle or Rime Golem."
+  },
+  "schaden": 20,
+  "tempo": 0.5,
+  "reichweite": 3.5,
+  "flaeche": {
+   "radius": 1.2,
+   "anteil": 1.0
+  },
+  "betaeuben": {
+   "dauer": 0.5
+  },
+  "gegenLangsam": 2
+ },
+ "glutwurm": {
+  "aktiv": true,
+  "rolle": "flaeche",
+  "symbol": "🐉",
+  "farbe": "#e8452c",
+  "deckpunkte": 4,
+  "name": {
+   "de": "Glutwurm",
+   "en": "Cinder Wyrm"
+  },
+  "text": {
+   "de": "Feueratem: setzt eine Fläche in Brand (Schaden über Zeit).",
+   "en": "Fire breath: sets an area ablaze (damage over time)."
+  },
+  "synergie": {
+   "de": "Brand und Gift stapeln sich.",
+   "en": "Burn and poison stack."
+  },
+  "schaden": 10,
+  "tempo": 0.6,
+  "reichweite": 4,
+  "brand": {
+   "radius": 1.3,
+   "dps": 8,
+   "dauer": 3
+  }
+ },
+ "eisgolem": {
+  "aktiv": true,
+  "rolle": "kontrolle",
+  "symbol": "🧊",
+  "farbe": "#b9e8ff",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Eisgolem",
+   "en": "Rime Golem"
+  },
+  "text": {
+   "de": "Chance, Gegner kurz komplett einzufrieren.",
+   "en": "Chance to freeze foes solid for a moment."
+  },
+  "synergie": {
+   "de": "Eingefrorene nehmen vom Erdbrecher doppelten Schaden.",
+   "en": "Frozen foes take double damage from the Earthbreaker."
+  },
+  "schaden": 12,
+  "tempo": 0.7,
+  "reichweite": 4,
+  "frieren": {
+   "chance": 0.15,
+   "proRang": 0.03,
+   "dauer": 1.2
+  }
+ },
+ "zeitweberin": {
+  "aktiv": true,
+  "rolle": "kontrolle",
+  "symbol": "⏳",
+  "farbe": "#d7b3ff",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Zeitweberin",
+   "en": "Chronoweaver"
+  },
+  "text": {
+   "de": "Aura: alle Gegner in Reichweite sind langsamer.",
+   "en": "Aura: all foes in range are slowed."
+  },
+  "synergie": {
+   "de": "Verlängert die Zeit für Gift und Kettenblitz.",
+   "en": "Buys time for poison and chain lightning."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 3,
+  "aura": {
+   "faktor": 0.15,
+   "proRang": 0.04
+  }
+ },
+ "pestkessel": {
+  "aktiv": true,
+  "rolle": "gift",
+  "symbol": "🧪",
+  "farbe": "#8bc34a",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Pestkessel",
+   "en": "Plague Cauldron"
+  },
+  "text": {
+   "de": "Giftwolke: vergiftet alle Gegner in einer Fläche.",
+   "en": "Poison cloud: poisons every foe in an area."
+  },
+  "synergie": {
+   "de": "Mit Vipernpriesterin zusammen stapelt das Gift.",
+   "en": "Poison stacks with the Viper Priestess."
+  },
+  "schaden": 0,
+  "tempo": 0.5,
+  "reichweite": 4,
+  "giftwolke": {
+   "radius": 1.4,
+   "dps": 7,
+   "dauer": 4
+  }
+ },
+ "schmied": {
+  "aktiv": true,
+  "rolle": "unterstuetzung",
+  "symbol": "⚒️",
+  "farbe": "#c9853a",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Schmiedemeister",
+   "en": "Forgemaster"
+  },
+  "text": {
+   "de": "Nachbarn verursachen mehr Schaden.",
+   "en": "Neighbours deal more damage."
+  },
+  "synergie": {
+   "de": "Mit Herold: schneller UND stärker.",
+   "en": "With the Herald: faster AND stronger."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 0,
+  "unterstuetzung": {
+   "schaden": 0.12,
+   "proRang": 0.04
+  }
+ },
+ "rune": {
+  "aktiv": true,
+  "rolle": "unterstuetzung",
+  "symbol": "🔷",
+  "farbe": "#5ac8e8",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Runenstein",
+   "en": "Runestone"
+  },
+  "text": {
+   "de": "Nachbarn treffen kritisch (doppelter Schaden).",
+   "en": "Neighbours land critical hits (double damage)."
+  },
+  "synergie": {
+   "de": "Am besten neben dem Bolzenwerk.",
+   "en": "Best next to the Bolt Engine."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 0,
+  "unterstuetzung": {
+   "krit": 0.12,
+   "proRang": 0.04
+  }
+ },
+ "schatz": {
+  "aktiv": true,
+  "rolle": "mana",
+  "symbol": "🪲",
+  "farbe": "#e8c547",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Schatzkäfer",
+   "en": "Treasure Beetle"
+  },
+  "text": {
+   "de": "Gegner, die in seiner Reichweite sterben, geben extra Mana.",
+   "en": "Foes dying in its range drop extra mana."
+  },
+  "synergie": {
+   "de": "Neben Flächenschaden stellen.",
+   "en": "Place beside area damage."
+  },
+  "schaden": 0,
+  "tempo": 0,
+  "reichweite": 3.5,
+  "schatz": {
+   "menge": 1,
+   "proRang": 1
+  }
+ },
+ "fluch": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "🪬",
+  "farbe": "#9b3fb5",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Fluchwirker",
+   "en": "Hexbinder"
+  },
+  "text": {
+   "de": "Verflucht Gegner: sie nehmen von allem mehr Schaden.",
+   "en": "Curses foes: they take more damage from everything."
+  },
+  "synergie": {
+   "de": "Verstärkt jedes Deck, besonders gegen Bosse.",
+   "en": "Strengthens every deck, especially against bosses."
+  },
+  "schaden": 6,
+  "tempo": 0.8,
+  "reichweite": 5,
+  "fluch": {
+   "faktor": 0.15,
+   "proRang": 0.03,
+   "dauer": 4
+  }
+ },
+ "klinge": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "🌑",
+  "farbe": "#3a3550",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Schattenklinge",
+   "en": "Shadowblade"
+  },
+  "text": {
+   "de": "Richtet geschwächte Gegner sofort hin (Bosse nicht).",
+   "en": "Instantly executes weakened foes (not bosses)."
+  },
+  "synergie": {
+   "de": "Mit Gift und Flächenschaden.",
+   "en": "With poison and area damage."
+  },
+  "schaden": 16,
+  "tempo": 0.9,
+  "reichweite": 4.5,
+  "hinrichten": {
+   "schwelle": 0.08,
+   "proRang": 0.02
+  }
+ },
+ "wandler": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "🎭",
+  "farbe": "#e07ad0",
+  "deckpunkte": 3,
+  "name": {
+   "de": "Formwandler",
+   "en": "Shapeshifter"
+  },
+  "text": {
+   "de": "Verschmilzt mit jeder Einheit gleichen Rangs und wird zu ihrer Kopie.",
+   "en": "Merges with any unit of the same rank and becomes a copy of it."
+  },
+  "synergie": {
+   "de": "Macht jedes Deck flexibler.",
+   "en": "Makes every deck more flexible."
+  },
+  "schaden": 10,
+  "tempo": 0.8,
+  "reichweite": 4.5,
+  "wandler": true
+ },
+ "sternseherin": {
+  "aktiv": true,
+  "rolle": "einzel",
+  "symbol": "🔭",
+  "farbe": "#6a7bff",
+  "deckpunkte": 4,
+  "name": {
+   "de": "Sternseherin",
+   "en": "Stargazer"
+  },
+  "text": {
+   "de": "Wird mit jeder überstandenen Welle stärker, solange sie steht.",
+   "en": "Grows stronger with every wave survived while she stands."
+  },
+  "synergie": {
+   "de": "Früh setzen und nicht verschmelzen.",
+   "en": "Place early and don't merge her."
+  },
+  "schaden": 10,
+  "tempo": 0.9,
+  "reichweite": 5.5,
+  "wachstum": 0.06
+ },
+ "bannritter": {
+  "aktiv": true,
+  "rolle": "spezial",
+  "symbol": "🛡️",
+  "farbe": "#d0d7e5",
+  "deckpunkte": 2,
+  "name": {
+   "de": "Bannritter",
+   "en": "Ward Knight"
+  },
+  "text": {
+   "de": "Zweieinhalbfacher Schaden gegen Echo- und Sabotage-Monster.",
+   "en": "Two and a half times damage to echo and sabotage monsters."
+  },
+  "synergie": {
+   "de": "Die Antwort auf Mitspieler, die dich ins Visier nehmen.",
+   "en": "The answer to players who target you."
+  },
+  "schaden": 18,
+  "tempo": 0.9,
+  "reichweite": 5,
+  "bann": {
+   "faktor": 2.5
+  }
+ }
+}

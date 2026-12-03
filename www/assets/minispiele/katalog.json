@@ -1,0 +1,22 @@
+{
+ "minispiele": [
+  {
+   "id": "wurfwerk-kurz",
+   "art": "kurzmodus",
+   "spiel": "Wurfwerk",
+   "slug": "wurfwerk",
+   "seite": "games/wurfwerk/index.html",
+   "v": "202611221409",
+   "name": "Wurfwerk-Blitz",
+   "ico": "🎲",
+   "kurz": "Wurfwerk kurz: 4 Kategorien · ~2 Min",
+   "modus": "zusammen",
+   "beschreibung": "Eine schnelle Partie Wurfwerk: Dreierpasch, Full House, kleine Straße und Fünferpasch – wer am Ende die meisten Punkte hat, gewinnt.",
+   "bot": [
+    20,
+    90
+   ],
+   "dauer": "~2 Min"
+  }
+ ]
+}
