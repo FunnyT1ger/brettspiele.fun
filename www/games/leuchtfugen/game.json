@@ -1,0 +1,50 @@
+{
+  "title": "Leuchtfugen",
+  "subtitle": {
+    "de": "Lokales Strategiespiel",
+    "en": "Local strategy game",
+    "fr": "Jeu de stratégie local",
+    "es": "Juego de estrategia local",
+    "it": "Gioco di strategia locale",
+    "ru": "Локальная стратегическая игра",
+    "zh": "本地策略游戏",
+    "ja": "ローカル対戦の戦略ゲーム"
+  },
+  "description": {
+    "de": "Zwei Personen an einem Bildschirm. Richtet euer Licht auf fünf Türme.",
+    "en": "Two players sharing one screen. Send your light to five towers.",
+    "fr": "Deux personnes sur un écran. Dirigez votre lumière vers cinq tours.",
+    "es": "Dos personas en una pantalla. Envía luz a cinco torres.",
+    "it": "Due persone sullo stesso schermo. Dirigete la luce verso cinque torri.",
+    "ru": "Два игрока на одном экране. Направляйте свет на пять башен.",
+    "zh": "两人共用一个屏幕，将灯光射向五座塔。",
+    "ja": "1つの画面を2人で使い、5つの塔に光を送ろう。"
+  },
+  "players": {
+    "de": "2 Personen",
+    "en": "2 players",
+    "fr": "2 personnes",
+    "es": "2 personas",
+    "it": "2 persone",
+    "ru": "2 игрока",
+    "zh": "2 人",
+    "ja": "2人"
+  },
+  "minutes": "5–10 min",
+  "category": "Strategie",
+  "tags": [
+    "hotseat",
+    "strategy"
+  ],
+  "image": "button.svg",
+  "accent": "#296a80",
+  "theme": "leuchtfugen",
+  "order": 997,
+  "license": {
+    "inherit": true,
+    "holder": "PlayDrop Team",
+    "year": "2026",
+    "contribute": true,
+    "thirdParty": []
+  }
+}

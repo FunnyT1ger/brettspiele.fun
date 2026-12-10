@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-game="leuchtfugen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zwei Personen lenken Licht zu fünf Türmen. Kurzes lokales Strategiespiel für Tastatur, Maus und Touch.">
+  <title data-i18n="lf.title">Leuchtfugen</title>
+  <link rel="canonical" href="https://brettspiele.fun/games/leuchtfugen/">
+  <link rel="icon" href="button.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../assets/i18n/de.js"></script>
+  <script src="../../assets/i18n/en.js"></script>
+  <script src="../../assets/i18n/fr.js"></script>
+  <script src="../../assets/i18n/es.js"></script>
+  <script src="../../assets/i18n/it.js"></script>
+  <script src="../../assets/i18n/ru.js"></script>
+  <script src="../../assets/i18n/zh.js"></script>
+  <script src="../../assets/i18n/ja.js"></script>
+  <script src="i18n/de.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/fr.js"></script>
+  <script src="i18n/es.js"></script>
+  <script src="i18n/it.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/zh.js"></script>
+  <script src="i18n/ja.js"></script>
+  <script src="../../assets/i18n.js"></script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="../../" data-i18n="lf.catalogue"></a>
+    <select data-language-select></select>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-i18n="lf.title">Leuchtfugen</h1>
+      <p data-i18n="lf.intro"></p>
+    </div>
+    <div class="layout">
+      <div class="controls">
+        <p id="turn" class="turn" role="status"></p>
+        <dl class="score">
+          <div class="sun"><dt data-i18n="lf.sun"></dt><dd id="sun-score">0</dd></div>
+          <div class="moon"><dt data-i18n="lf.moon"></dt><dd id="moon-score">0</dd></div>
+        </dl>
+        <fieldset id="direction">
+          <legend data-i18n="lf.direction"></legend>
+          <div class="direction">
+            <button type="button" data-direction="0" data-i18n-aria="lf.north">↑</button>
+            <button type="button" data-direction="1" data-i18n-aria="lf.east">→</button>
+            <button type="button" data-direction="2" data-i18n-aria="lf.south">↓</button>
+            <button type="button" data-direction="3" data-i18n-aria="lf.west">←</button>
+          </div>
+        </fieldset>
+        <details>
+          <summary data-i18n="lf.rules"></summary>
+          <p data-i18n="lf.rule1"></p>
+          <p data-i18n="lf.rule2"></p>
+        </details>
+        <button type="button" id="reset" class="reset" data-i18n="lf.reset"></button>
+      </div>
+      <div id="board" class="board" role="group" data-i18n-aria="lf.board"></div>
+    </div>
+    <footer>© 2026 PlayDrop Team</footer>
+  </main>
+</body>
+</html>
